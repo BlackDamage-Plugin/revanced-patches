@@ -50,7 +50,7 @@ public class OfflineCaptionChoicesTest {
         var list = CaptionTrackList.newBuilder().addCaptionTracks(track("en")).addCaptionTracks(track("fr"))
                 .addTranslationLanguages(target("fr")).addTranslationLanguages(target("de")).build();
         var choices = OfflineCaptionChoices.from(list);
-        assertEquals(4, choices.size());
+        assertEquals(5, choices.size());
         assertEquals(".fr", choices.get(1).key());
         assertEquals("translate:fr", choices.get(2).key());
         assertEquals("fr", choices.get(2).translation());
@@ -73,7 +73,7 @@ public class OfflineCaptionChoicesTest {
                 .addDefaultTranslationSourceTrackIndices(0).addTranslationLanguages(german)
                 .addTranslationLanguages(invalid).build();
         var choices = OfflineCaptionChoices.from(list);
-        assertEquals(3, choices.size());
+        assertEquals(4, choices.size());
         assertEquals("fr", choices.get(2).language());
         assertEquals("de", choices.get(2).translation());
     }
@@ -93,6 +93,52 @@ public class OfflineCaptionChoicesTest {
                 .addCaptionTracks(track("en").toBuilder().setIsTranslatable(false))
                 .addTranslationLanguages(target("fr")).build();
         assertEquals(1, OfflineCaptionChoices.from(blocked).size());
+    }
+
+    @Test
+    public void missingTurkishIsOfferedWithAnEligiblePreferredSource() {
+        var list = CaptionTrackList.newBuilder().addCaptionTracks(track("fr")).addCaptionTracks(track("en"))
+                .addDefaultTranslationSourceTrackIndices(1).addTranslationLanguages(target("de")).build();
+        var turkish = OfflineCaptionChoices.from(list).stream()
+                .filter(choice -> choice.key().equals("translate:tr")).findFirst().orElseThrow();
+        assertEquals("en", turkish.language());
+        assertEquals("tr", turkish.translation());
+        assertEquals("Turkish", turkish.name());
+        assertEquals(track("en").getBaseUrl(), turkish.url());
+        Set<String> selected = new LinkedHashSet<>();
+        OfflineCaptionChoices.restoreRemembered(selected, OfflineCaptionChoices.from(list),
+                new String[]{"translate:tr"});
+        assertEquals(Set.of("translate:tr"), selected);
+    }
+
+    @Test
+    public void advertisedTurkishIsNotDuplicatedOrInventedWhenItsSourcesAreInvalid() {
+        var turkish = target("tr").toBuilder().addTranslationSourceTrackIndices(0).build();
+        var list = CaptionTrackList.newBuilder().addCaptionTracks(track("en"))
+                .addTranslationLanguages(turkish).build();
+        assertEquals(1, OfflineCaptionChoices.from(list).stream()
+                .filter(choice -> choice.key().equals("translate:tr")).count());
+        var blocked = list.toBuilder().setTranslationLanguages(0,
+                turkish.toBuilder().clearTranslationSourceTrackIndices().addTranslationSourceTrackIndices(99))
+                .build();
+        assertFalse(OfflineCaptionChoices.from(blocked).stream()
+                .anyMatch(choice -> choice.key().equals("translate:tr")));
+    }
+
+    @Test
+    public void missingTurkishRequiresTranslationMetadataAndANonTurkishTranslatableSource() {
+        var noMetadata = CaptionTrackList.newBuilder().addCaptionTracks(track("en")).build();
+        assertFalse(OfflineCaptionChoices.from(noMetadata).stream()
+                .anyMatch(choice -> choice.key().equals("translate:tr")));
+        var nonTranslatable = CaptionTrackList.newBuilder()
+                .addCaptionTracks(track("en").toBuilder().setIsTranslatable(false))
+                .addTranslationLanguages(target("de")).build();
+        assertFalse(OfflineCaptionChoices.from(nonTranslatable).stream()
+                .anyMatch(choice -> choice.key().equals("translate:tr")));
+        var turkishOnly = CaptionTrackList.newBuilder().addCaptionTracks(track("tr"))
+                .addTranslationLanguages(target("de")).build();
+        assertFalse(OfflineCaptionChoices.from(turkishOnly).stream()
+                .anyMatch(choice -> choice.key().equals("translate:tr")));
     }
 
     @Test public void barePlaylistLanguagesPreferUploadedTracksAndKeepExactKeysFirst() {

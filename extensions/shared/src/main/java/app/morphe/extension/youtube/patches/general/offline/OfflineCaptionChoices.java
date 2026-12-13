@@ -63,14 +63,28 @@ final class OfflineCaptionChoices {
                     name(track.getName(), track.getLanguageCode()), track.getBaseUrl()));
         }
         if (result.isEmpty()) return result;
+        boolean hasTurkish = false;
         for (CaptionTranslationLanguage language : list.getTranslationLanguagesList()) {
             String target = language.getLanguageCode();
             if (target.isEmpty()) continue;
+            if (target.equals("tr")) hasTurkish = true;
             int sourceIndex = sourceIndex(list, language);
             if (sourceIndex < 0) continue;
             CaptionTrack source = list.getCaptionTracks(sourceIndex);
             result.add(new Track("translate:" + target, source.getLanguageCode(), "translated", target,
                     name(language.getLanguageName(), target), source.getBaseUrl()));
+        }
+        // If a player response exposes a limited set of translation targets, offer Turkish as a
+        // best-effort target when translation metadata exists and there is an eligible source.
+        // The timedtext request can still fail if YouTube does not support it for this video.
+        if (!hasTurkish && list.getTranslationLanguagesCount() > 0) {
+            CaptionTranslationLanguage turkish = CaptionTranslationLanguage.newBuilder().setLanguageCode("tr").build();
+            int sourceIndex = sourceIndex(list, turkish);
+            if (sourceIndex >= 0) {
+                CaptionTrack source = list.getCaptionTracks(sourceIndex);
+                result.add(new Track("translate:tr", source.getLanguageCode(), "translated", "tr",
+                        "Turkish", source.getBaseUrl()));
+            }
         }
         return result;
     }
