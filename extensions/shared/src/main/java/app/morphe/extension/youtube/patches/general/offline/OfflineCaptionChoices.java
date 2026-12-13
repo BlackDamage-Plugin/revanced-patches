@@ -76,7 +76,7 @@ final class OfflineCaptionChoices {
         }
         // If a player response exposes a limited set of translation targets, offer Turkish as a
         // best-effort target when translation metadata exists and there is an eligible source.
-        // The timedtext request can still fail if YouTube does not support it for this video.
+        // The timedtext request can still fail or return no cues, so a download is not guaranteed.
         if (!hasTurkish && list.getTranslationLanguagesCount() > 0) {
             CaptionTranslationLanguage turkish = CaptionTranslationLanguage.newBuilder().setLanguageCode("tr").build();
             int sourceIndex = sourceIndex(list, turkish);
