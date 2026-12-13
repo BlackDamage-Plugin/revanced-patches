@@ -143,6 +143,15 @@ public class OfflineCaptionChoicesTest {
     }
 
     @Test
+    public void advertisedTurkishWithOnlyASameLanguageExplicitSourceIsNotInvented() {
+        var turkish = target("tr").toBuilder().addTranslationSourceTrackIndices(0).build();
+        var list = CaptionTrackList.newBuilder().addCaptionTracks(track("tr")).addCaptionTracks(track("en"))
+                .addTranslationLanguages(turkish).build();
+        assertFalse(OfflineCaptionChoices.from(list).stream()
+                .anyMatch(choice -> choice.key().equals("translate:tr")));
+    }
+
+    @Test
     public void missingTurkishRequiresTranslationMetadataAndANonTurkishTranslatableSource() {
         var noMetadata = CaptionTrackList.newBuilder().addCaptionTracks(track("en")).build();
         assertFalse(OfflineCaptionChoices.from(noMetadata).stream()
