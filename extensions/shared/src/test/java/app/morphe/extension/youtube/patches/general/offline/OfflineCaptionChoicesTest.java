@@ -112,6 +112,23 @@ public class OfflineCaptionChoicesTest {
     }
 
     @Test
+    public void screenshotSizedTranslationListGainsTurkishAndKeepsEveryOtherLanguage() {
+        // This represents the 17 choices shown in the reported picker, not a captured player response.
+        String[] shown = {"ar", "zh-Hant", "nl", "en", "fr", "de", "hi", "id", "it", "ja",
+                "ko", "pt", "ru", "es", "th", "uk", "vi"};
+        var list = CaptionTrackList.newBuilder().addCaptionTracks(track("en")).addCaptionTracks(track("fr"));
+        for (String code : shown) list.addTranslationLanguages(target(code));
+        var choices = OfflineCaptionChoices.from(list.build());
+        assertEquals(18, choices.stream().filter(choice -> !choice.translation().isEmpty()).count());
+        for (String code : shown) {
+            assertEquals(1, choices.stream().filter(choice -> choice.translation().equals(code)).count());
+        }
+        var turkish = choices.stream().filter(choice -> choice.translation().equals("tr")).findFirst().orElseThrow();
+        assertEquals("translate:tr", turkish.key());
+        assertEquals("en", turkish.language());
+    }
+
+    @Test
     public void advertisedTurkishIsNotDuplicatedOrInventedWhenItsSourcesAreInvalid() {
         var turkish = target("tr").toBuilder().addTranslationSourceTrackIndices(0).build();
         var list = CaptionTrackList.newBuilder().addCaptionTracks(track("en"))
