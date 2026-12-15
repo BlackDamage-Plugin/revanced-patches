@@ -19,7 +19,8 @@ internal enum class PatchList(
     ),
     AMBIENT_MODE_CONTROL(
         "Ambient mode control",
-        "Adds Enhanced Ambient mode and controls for stock Ambient mode, including power saving and fullscreen."
+        "Adds Enhanced Ambient mode, ambient colors for Home, Subscriptions and channel pages, and controls for " +
+                "stock Ambient mode, including power saving and fullscreen."
     ),
     BYPASS_IMAGE_REGION_RESTRICTIONS(
         "Bypass image region restrictions",
@@ -134,6 +135,10 @@ internal enum class PatchList(
         "Enable gradient loading screen",
         "Adds an option to enable the gradient loading screen."
     ),
+    ENABLE_SHORTS_INCOGNITO_SCROLLING(
+        "Enable Shorts scrolling in incognito",
+        "Adds an option to scroll through Shorts while in incognito mode."
+    ),
     FEED_CARD_LAYOUT(
         "Feed card layout",
         "Adds an option to show or hide the card layout of feed videos, which YouTube sends as an A/B test."
@@ -157,7 +162,8 @@ internal enum class PatchList(
     ),
     FORCE_ANIMATIONS(
         "Force animations",
-        "Adds an option to always turn on or off the app animations that YouTube can turn off, such as the player transitions."
+        "Adds an option to always turn on or off the app animations that YouTube can turn off, " +
+            "such as the player transitions, and to animate the floating menus."
     ),
     FORCE_ORIGINAL_AUDIO(
         "Force original audio",
@@ -232,6 +238,10 @@ internal enum class PatchList(
     HIDE_STATUS_BAR(
         "Hide status bar",
         "Adds an option to hide the system status bar. Swipe down from the top edge to show it for a moment."
+    ),
+    HOLD_GESTURE(
+        "Hold gesture",
+        "Adds options to change the playback speed, to keep it and to run actions by dragging after tapping and holding the video player."
     ),
     HOOK_DOWNLOAD_ACTIONS(
         "Hook download actions",
@@ -324,6 +334,10 @@ internal enum class PatchList(
         "Restore Cast Play/Queue",
         "Adds an option to restore the Play/Queue prompt when selecting another video during an active Cast session."
     ),
+    RESTORE_PLAYBACK_SESSION(
+        "Continue watching on startup",
+        "Adds an option to reopen the last watched video, paused, in the miniplayer when the app starts."
+    ),
     RESTORE_ORIGINAL_TITLES(
         "Restore original titles",
         "Adds an option to show the original video titles, video descriptions and channel descriptions instead of the auto-translated ones."
@@ -343,7 +357,7 @@ internal enum class PatchList(
     PLAYLIST_IMPROVEMENTS(
         "Playlist improvements",
         "Adds options to widen playlist drag handles, reorder videos by long press, " +
-                "and hide removal confirmations."
+                "hide removal confirmations, and restore the old button that opens the playlist below the player."
     ),
     SAVE_TO_WATCH_LATER(
         "Save to Watch later",
@@ -432,6 +446,11 @@ internal enum class PatchList(
     VIDEO_DELAY(
         "Video delay",
         "Adds an option to delay the video, to keep it in sync with laggy Bluetooth audio."
+    ),
+    VIDEO_EFFECTS(
+        "Video effects",
+        "Adds an option to change the colors of videos or add visual effects, such as black and white. " +
+                "This patch works with YouTube 20.51 and newer."
     ),
     VIDEO_PLAYBACK(
         "Video playback",

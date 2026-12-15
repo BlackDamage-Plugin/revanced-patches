@@ -12,6 +12,7 @@
  * Original author(s):
  * - anddea (https://github.com/anddea)
  * - COOLak (https://github.com/COOLak)
+ * Modified by lavinhoque33, 2026-12-10.
  * Modified by lavinhoque33, 2026-11-30.
  */
 
@@ -34,6 +35,7 @@ import android.widget.Toolbar;
 import androidx.annotation.NonNull;
 
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.settings.preference.LogBufferManager;
 import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
@@ -118,6 +120,8 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
 
             setPreferenceScreenToolbar(preferenceScreen);
             bindSeekbarThumbPreferences();
+            setMiniplayerTypeSummary();
+            setOpenVideosFullscreenSummary();
 
             // Import / Export
             setBackupRestorePreference();
@@ -145,6 +149,30 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
             thumb.resetThumb();
             return true;
         });
+    }
+
+    /**
+     * YouTube 21.29+ offers fewer miniplayer types. A list summary is replaced by the selected entry
+     * when the settings are synced, unless it is static.
+     */
+    private void setMiniplayerTypeSummary() {
+        if (!ExtendedUtils.IS_21_29_OR_GREATER) {
+            return;
+        }
+
+        if (findPreference(Settings.MINIPLAYER_TYPE.key) instanceof CustomDialogListPreference typePreference) {
+            typePreference.setStaticSummary(str("revanced_miniplayer_type_summary"));
+        }
+    }
+
+    /**
+     * The summary explains that the chosen orientation applies regardless of how the device is held.
+     * It must be static, otherwise the selected entry replaces it.
+     */
+    private void setOpenVideosFullscreenSummary() {
+        if (findPreference(Settings.OPEN_VIDEOS_FULLSCREEN.key) instanceof CustomDialogListPreference preference) {
+            preference.setStaticSummary(str("morphe_open_videos_fullscreen_summary"));
+        }
     }
 
     @Override
@@ -188,6 +216,14 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
                 && setting == Settings.NAVIGATION_BAR_ORDER) {
             if (applySettingToPreference) {
                 navigationBarOrderPreference.updateSummary();
+            }
+            return;
+        }
+
+        if (pref instanceof OverlayButtonOrderPreference overlayButtonOrderPreference
+                && setting == Settings.OVERLAY_BUTTONS_ORDER) {
+            if (applySettingToPreference) {
+                overlayButtonOrderPreference.updateSummary();
             }
             return;
         }
