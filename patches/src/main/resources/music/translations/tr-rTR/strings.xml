@@ -1710,4 +1710,15 @@ Yapay zekadan daha kısa kod isteyin veya kodu parçalar halinde yapıştırın.
     <string name="rvx_export_progress">%2$d kayıttan %1$d işlendi · %3$d dışa aktarıldı</string>
     <string name="rvx_export_ready">%1$s\nKopyalanacak %2$d kayıt. Orijinal dosyalar yerinde kalır.</string>
     <string name="rvx_export_use_previous">Önceki klasörü kullan</string>
+    <string name="morphe_music_jam_open_layer">Jam Layer\'ı aç</string>
+    <string name="morphe_music_jam_pairing_denied">Eşleştirme iptal edildi. Yeniden denemek için Jam Layer\'ı kur seçeneğine dokunun.</string>
+    <string name="morphe_music_jam_root_official_layer">Root yöntemiyle bağlanan Music, resmî Jam Layer uygulamasını kullanır.</string>
+    <string name="morphe_music_jam_runtime_layer_unavailable">Jam Layer\'ı açın ve izinlerini kontrol edin.</string>
+    <string name="morphe_music_jam_runtime_operation_failed">Jam bu işlemi tamamlayamadı.</string>
+    <string name="morphe_music_jam_runtime_pairing_required">Yeniden bağlanmak için Jam Layer\'ı tekrar kurun.</string>
+    <string name="morphe_music_jam_runtime_unavailable">Root kurulumunda Jam kullanmak için RVX Runtime\'ı kurun veya güncelleyin.</string>
+    <string name="morphe_music_navigation_bar_glass_full_width_title">Tam genişlikte cam gezinme çubuğu</string>
+    <string name="morphe_music_navigation_bar_glass_full_width_summary">Düğme sayısı az olsa bile cam gezinme çubuğunu boyut ayarında belirlenen genişliğe uzatır; yüzde 100 olarak ayarlandığında mini oynatıcıyla aynı genişlikte olur</string>
+    <string name="morphe_music_navigation_bar_glass_round_title">Yuvarlak cam gezinme çubuğu</string>
+    <string name="morphe_music_navigation_bar_glass_round_summary">Cam gezinme çubuğunun uçlarını, cam mini oynatıcıdaki gibi köşeli değil yuvarlak yapar</string>
 </resources>

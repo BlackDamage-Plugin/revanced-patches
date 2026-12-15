@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright (C) 2026 lavin33
+    Licensed under the GNU General Public License v3.0.
+    Modified by lavin33, 2026-12-04.
+-->
+<resources>
+    <string name="rvx_runtime_status_summary">Yardımcı modül, bağlantı durumu ve kullanılabilir özellikler</string>
+    <string name="rvx_runtime_version">Yüklü sürüm: %1$s</string>
+    <string name="rvx_runtime_version_unknown">Algılanmadı</string>
+    <string name="rvx_runtime_connection">Bağlantı: %1$s</string>
+    <string name="rvx_runtime_state_missing">Modül bulunamadı</string>
+    <string name="rvx_runtime_state_untrusted">Güvenilir değil</string>
+    <string name="rvx_runtime_state_incompatible">Uyumsuz</string>
+    <string name="rvx_runtime_state_connecting">Bağlanıyor…</string>
+    <string name="rvx_runtime_state_connected">Bağlandı</string>
+    <string name="rvx_runtime_state_disconnected">Bağlantı kesildi</string>
+    <string name="rvx_runtime_capability">%1$s: %2$s</string>
+    <string name="rvx_runtime_capability_available">Kullanılabilir</string>
+    <string name="rvx_runtime_capability_unavailable">Kullanılamıyor</string>
+    <string name="rvx_runtime_video_delay">Video gecikmesi</string>
+    <string name="rvx_runtime_ghost">Hayalet modunda bağlantı paylaşımı</string>
+    <string name="rvx_runtime_music_target">Music düğmelerinin yönlendirilmesi</string>
+    <string name="rvx_runtime_discord">Discord uygulaması entegrasyonu</string>
+    <string name="rvx_runtime_local_provider">Yerel PoToken sağlayıcısı</string>
+    <string name="rvx_runtime_automation">Otomasyonu yapılandır</string>
+    <string name="rvx_runtime_automation_unavailable">
+        Otomasyon açılamadı. Bağlantıyı ve modül sürümünü kontrol edin.
+    </string>
+    <string name="rvx_runtime_module">Modül bilgileri</string>
+    <string name="rvx_runtime_browser_unavailable">Modül bilgileri bağlantısını açabilecek bir uygulama yok.</string>
+    <string name="rvx_runtime_install_guidance">
+        Resmî RVX Runtime modülünü root yöneticinize kurup etkinleştirin, ardından cihazı yeniden başlatın.
+    </string>
+    <string name="rvx_runtime_untrusted_guidance">
+        Yüklü yardımcı modül RVX tarafından imzalanmamış. Resmî modülle değiştirin ve cihazı yeniden başlatın.
+    </string>
+    <string name="rvx_runtime_update_guidance">
+        Resmî RVX Runtime modülünü ve yamalı uygulamanızı uyumlu sürümlere güncelleyin,
+        ardından cihazı yeniden başlatın.
+    </string>
+    <string name="rvx_runtime_reconnect_guidance">
+        RVX Runtime modülünün root yöneticinizde etkin olduğunu kontrol edin ve uygulamayı yeniden açın.
+        Modüllerde değişiklik yaptıysanız cihazı yeniden başlatın.
+    </string>
+    <string name="rvx_runtime_capability_guidance">
+        Bazı özellikler için RVX Runtime 1.1 veya üzeri ve bu uygulamadaki ilgili yamalar gerekir.
+    </string>
+</resources>

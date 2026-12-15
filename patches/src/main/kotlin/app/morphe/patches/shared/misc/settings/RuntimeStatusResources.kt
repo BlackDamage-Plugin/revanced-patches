@@ -11,7 +11,7 @@ import app.morphe.patcher.patch.ResourcePatchContext
 import app.morphe.util.copyXmlNode
 
 internal fun ResourcePatchContext.copyRuntimeStatusResources() {
-    for (directory in listOf("values", "values-es", "values-pt-rBR")) {
+    for (directory in listOf("values", "values-es", "values-pt-rBR", "values-tr")) {
         copyXmlNode("shared/settings/runtime", "$directory/strings.xml", "resources")
     }
 }

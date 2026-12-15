@@ -4191,4 +4191,27 @@ Short’un açıklamasını açmak için buna dokunun; Shorts menüsündeki Aç�
     <string name="revanced_overlay_buttons_order_item_whitelist">Beyaz liste</string>
     <string name="revanced_overlay_buttons_order_summary">Oynatıcının altındaki butonları yeniden sıralamak için sürükleyin</string>
     <string name="revanced_overlay_buttons_order_title">Buton sırası</string>
+    <string name="morphe_navigation_bar_glass_bottom_margin_summary">Cam gezinme çubuğu ile ekranın alt kenarı veya sistem gezinme alanı arasındaki boşluğu ayarlayın. Bu değer, alt boşluğa ve sistem gezinme düğmeleri için ayrılan alana eklenir</string>
+    <string name="morphe_navigation_bar_glass_bottom_margin_title">Cam gezinme çubuğu alt boşluğu</string>
+    <string name="morphe_navigation_bar_glass_edge_summary">Cam gezinme çubuğunun çevresine ışıklı bir kenarlık çizer</string>
+    <string name="morphe_navigation_bar_glass_edge_title">Cam gezinme çubuğu kenarlığı</string>
+    <string name="morphe_navigation_bar_glass_round_summary">Cam gezinme çubuğunun uçlarını, cam mini oynatıcıdaki gibi köşeli değil yuvarlak yapar</string>
+    <string name="morphe_navigation_bar_glass_round_title">Yuvarlak cam gezinme çubuğu</string>
+    <string name="morphe_vot_custom_test_dialog_title">Bağlantı testi</string>
+    <string name="morphe_vot_custom_test_empty">(boş)</string>
+    <string name="morphe_vot_custom_test_error">Hata:</string>
+    <string name="morphe_vot_custom_test_host">Sunucu: %s</string>
+    <string name="morphe_vot_custom_test_model">Model: %s</string>
+    <string name="morphe_vot_custom_test_not_chat_completion">Sunucu yanıt verdi ancak yanıt bir sohbet tamamlama yanıtı değil</string>
+    <string name="morphe_vot_custom_test_provider_note">Seslendirme çevirisi özel sağlayıcı yerine %s kullanıyor. Bu ayarları seslendirme çevirisinde kullanmak için çeviri sağlayıcısı olarak Özel (OpenAI uyumlu) seçeneğini belirleyin</string>
+    <string name="morphe_vot_custom_test_response">Yanıt:</string>
+    <string name="morphe_vot_custom_test_running">Test ediliyor…</string>
+    <string name="morphe_vot_custom_test_status">HTTP durumu: %s</string>
+    <string name="morphe_vot_custom_test_status_none">HTTP durumu: yok</string>
+    <string name="morphe_vot_custom_test_summary">Yukarıdaki taban URL, API anahtarı ve model ile küçük bir istek gönderir; modeli, HTTP durumunu, süreyi ve yanıtı gösterir</string>
+    <string name="morphe_vot_custom_test_time">Süre: %s ms</string>
+    <string name="morphe_vot_custom_test_title">Bağlantıyı test et</string>
+    <string name="morphe_vot_custom_test_unexpected">Test beklenmedik şekilde başarısız oldu. Hata ayıklama günlüğüne bakın</string>
+    <string name="morphe_ghost_play_external_links_share_mounted_summary">Paylaşılan YouTube bağlantılarını yukarıdaki seçime göre açar. RVX Runtime 1.1 veya üzeri gerektirir</string>
+    <string name="morphe_ghost_play_external_links_unavailable">Bu bağlantının nasıl açılacağı sorulamadı. Bağlantı açılmadı</string>
 </resources>
