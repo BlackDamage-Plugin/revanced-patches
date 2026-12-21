@@ -11,14 +11,17 @@ echo "ANDROID_HOME=$ANDROID_HOME"
 KS=/tmp/apk-signing/trsub-release.keystore
 KP=$(openssl rand -hex 16)
 KA="trsub"
-KKP=$(openssl rand -hex 16)
 rm -f "$KS"
+# PKCS12 + farklı keypass JDK21 keytool'da BadPadding üretti; store ve key parolası AYNI olmalı.
 keytool -genkeypair -v -keystore "$KS" -alias "$KA" -keyalg RSA -keysize 2048 -validity 10000 \
-  -storepass "$KP" -keypass "$KKP" -dname "CN=TRSub CI, O=TRSub, C=TR" \
+  -storetype PKCS12 \
+  -storepass "$KP" -keypass "$KP" -dname "CN=TRSub CI, O=TRSub, C=TR" \
   > "$OUT/keytool.log" 2>&1
 echo "keytool rc=$?"
+keytool -list -keystore "$KS" -alias "$KA" -storepass "$KP" >> "$OUT/keytool.log" 2>&1
+echo "keytool -list rc=$?"
 SIGN_PROPS=(-Pkeystore.file="$KS" -Pkeystore.password="$KP" -Psigning.key.alias="$KA" \
-            -Psigning.key.password="$KKP" -Pjellyfin.version=1.4.0)
+            -Psigning.key.password="$KP" -Pjellyfin.version=1.4.0)
 
 # ---------------- TV ----------------
 tar -xzf "$WS/.arena_apk_ci/tv-src.tar.gz" -C /tmp/atv-src

@@ -66,7 +66,7 @@ def build_and_install_plugin():
     obj_dir = Path("/tmp/obj-net10-apk")
     r = subprocess.run(
         ["dotnet", "build", "Jellyfin.Plugin.TRSub.csproj", "-c", "Release",
-         "-o", str(out_dir), f"-p:BaseIntermediateOutputPath={obj_dir}", "--nologo"],
+         "-o", str(out_dir), f"-p:BaseIntermediateOutputPath={obj_dir}/", "--nologo"],
         cwd=str(src), capture_output=True, text=True, timeout=900)
     (OUT / "plugin-build.log").write_text((r.stdout or "") + "\n--- STDERR ---\n" + (r.stderr or ""),
                                           encoding="utf-8", errors="replace")
