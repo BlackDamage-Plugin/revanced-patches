@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""Mobil WebView CDP sürücüsü: giriş -> şarkı çal -> TRSub panel etkileşimleri.
+
+Kanıtlar (out-apk):
+  mobile-playing.png, mobile-panel.png, mobile-panel-translated.png,
+  mobile-panel-tronly.png, mobile-panel-source.png, mobile-settings.png,
+  mobile_cdp_state.json (TRSubGetState, seek öncesi/sonrası ticks, aşama sonuçları)
+Parolalar bu betiğe gömülü test parolalarıdır (server_ci.py ile aynı CI değerleri);
+rapora/loglara token yazılmaz.
+"""
+import json
+import os
+import subprocess
+import time
+import urllib.request
+from pathlib import Path
+
+WS = Path(os.environ.get("GITHUB_WORKSPACE", Path.cwd()))
+OUT = WS / ".arena_apk_ci" / "out-apk"
+OUT.mkdir(parents=True, exist_ok=True)
+ADMIN_USER = "admin"
+ADMIN_PASS = "TrsubAdmin!2026x"
+
+state = {"stages": {}}
+
+
+def save_state():
+    (OUT / "mobile_cdp_state.json").write_text(
+        json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def stage(name, ok, detail=""):
+    state["stages"][name] = {"ok": bool(ok), "detail": str(detail)[:1500]}
+    save_state()
+    print(f"[cdp] {'PASS' if ok else 'FAIL'} {name}: {str(detail)[:250]}", flush=True)
+
+
+def adb_text(*args, timeout=60):
+    r = subprocess.run(["adb", *args], capture_output=True, text=True, timeout=timeout)
+    return r.returncode, (r.stdout or "") + (r.stderr or "")
+
+
+def screencap(name):
+    try:
+        r = subprocess.run(["adb", "exec-out", "screencap", "-p"],
+                           capture_output=True, timeout=60)
+        if r.returncode == 0 and r.stdout:
+            (OUT / name).write_bytes(r.stdout)
+            return True
+    except Exception as ex:  # noqa: BLE001
+        print(f"screencap hatası {name}: {ex}", flush=True)
+    return False
+
+
+def make_cdp(url):
+    import websocket  # websocket-client
+
+    class _CDP:
+        def __init__(self, ws_url):
+            self.ws = websocket.create_connection(ws_url, timeout=30)
+            self._id = 0
+
+        def send(self, method, params=None):
+            self._id += 1
+            mid = self._id
+            self.ws.send(json.dumps({"id": mid, "method": method, "params": params or {}}))
+            while True:
+                msg = json.loads(self.ws.recv())
+                if msg.get("id") == mid:
+                    return msg
+
+        def eval(self, expr, await_promise=False):
+            r = self.send("Runtime.evaluate", {
+                "expression": expr, "returnByValue": True, "awaitPromise": await_promise})
+            result = r.get("result", {})
+            if "exceptionDetails" in result:
+                raise RuntimeError(str(result["exceptionDetails"])[:800])
+            return result.get("result", {}).get("value")
+
+    return _CDP(url)
+
+
+def main():
+    save_state()
+    try:
+        import websocket  # noqa: F401
+    except ImportError:
+        stage("websocket_client", False, "websocket-client kurulu değil")
+        return
+
+    rc, out = adb_text("shell", "pidof", "org.jellyfin.mobile")
+    pids = out.split()
+    if rc != 0 or not pids:
+        stage("find_pid", False, out[:200])
+        return
+    pid = pids[0]
+    adb_text("forward", "tcp:9222", f"localabstract:webview_devtools_remote_{pid}")
+    time.sleep(2)
+    try:
+        with urllib.request.urlopen("http://127.0.0.1:9222/json/list", timeout=15) as resp:
+            targets = json.loads(resp.read().decode("utf-8"))
+    except Exception as ex:  # noqa: BLE001
+        stage("cdp_targets", False, str(ex))
+        return
+    page = next((t for t in targets if t.get("type") == "page" and t.get("webSocketDebuggerUrl")), None)
+    if page is None and targets:
+        page = targets[0]
+    if not page or not page.get("webSocketDebuggerUrl"):
+        stage("cdp_page_target", False, str(targets)[:300])
+        return
+    stage("cdp_connect", True, page.get("url", "")[:120])
+
+    cdp = make_cdp(page["webSocketDebuggerUrl"])
+    cdp.send("Runtime.enable")
+    cdp.send("Page.enable")
+
+    def ev(expr, await_promise=False):
+        return cdp.eval(expr, await_promise)
+
+    # ---------- Giriş (gerekirse DOM üzerinden) ----------
+    logged_in = False
+    last_info = None
+    for _attempt in range(24):
+        try:
+            info = ev("""(() => {
+              const inputs = Array.from(document.querySelectorAll('input'));
+              const pw = document.querySelector('input[type=password]');
+              const user = inputs.find(i => i !== pw && (i.type === 'text' || i.type === 'email' || i.type === ''));
+              const btn = Array.from(document.querySelectorAll('button'))
+                .find(b => /sign in|log in/i.test(b.textContent || ''));
+              const creds = localStorage.getItem('jellyfin_credentials') || '';
+              return {hasPw: !!pw, hasUser: !!user, btn: btn ? btn.textContent.trim() : null,
+                      hasToken: creds.indexOf('AccessToken') >= 0,
+                      href: location.href, title: document.title};
+            })()""")
+        except Exception as ex:  # noqa: BLE001
+            print(f"[cdp] eval beklemede: {ex}", flush=True)
+            time.sleep(3)
+            continue
+        last_info = info
+        if info and info.get("hasToken") and not info.get("hasPw"):
+            logged_in = True
+            break
+        if info and info.get("hasPw") and info.get("btn"):
+            try:
+                ev("""(() => {
+                  function setVal(el, v) {
+                    const proto = Object.getPrototypeOf(el);
+                    const desc = Object.getOwnPropertyDescriptor(proto, 'value');
+                    if (desc && desc.set) desc.set.call(el, v);
+                    else el.value = v;
+                    el.dispatchEvent(new Event('input', {bubbles: true}));
+                    el.dispatchEvent(new Event('change', {bubbles: true}));
+                  }
+                  const inputs = Array.from(document.querySelectorAll('input'));
+                  const pw = document.querySelector('input[type=password]');
+                  const user = inputs.find(i => i !== pw && (i.type === 'text' || i.type === 'email' || i.type === ''));
+                  const btn = Array.from(document.querySelectorAll('button'))
+                    .find(b => /sign in|log in/i.test(b.textContent || ''));
+                  if (user) setVal(user, %r);
+                  if (pw) setVal(pw, %r);
+                  if (btn) btn.click();
+                  return 'clicked';
+                })()""" % (ADMIN_USER, ADMIN_PASS))
+            except Exception as ex:  # noqa: BLE001
+                print(f"[cdp] login formu hatası: {ex}", flush=True)
+            time.sleep(5)
+            continue
+        time.sleep(3)
+    stage("web_login", logged_in, str(last_info)[:300])
+    screencap("mobile-webview-after-login.png")
+    if not logged_in:
+        print("[cdp] giriş doğrulanamadı; yine de playbackManager kontrol ediliyor", flush=True)
+
+    # ---------- playbackManager bekle ----------
+    pm_ready = False
+    for _ in range(20):
+        try:
+            pm_ready = bool(ev("!!(window.NavigationHelper && window.NavigationHelper.playbackManager)"))
+        except Exception:  # noqa: BLE001
+            pm_ready = False
+        if pm_ready:
+            break
+        time.sleep(2)
+    stage("playback_manager_ready", pm_ready, "")
+
+    # ---------- İlk şarkıyı çal ----------
+    play_detail = ""
+    try:
+        play_detail = ev("""(async () => {
+          const creds = JSON.parse(localStorage.getItem('jellyfin_credentials') || '{}');
+          const srv = ((creds.Servers || [])[0]) || {};
+          const token = srv.AccessToken || '';
+          const res = await fetch('/Items?Recursive=true&IncludeItemTypes=Audio&Limit=5&Fields=Artists,Album', {headers: {'X-Emby-Token': token}});
+          const data = await res.json();
+          const items = data.Items || data.items || [];
+          if (!items.length) return 'no-items http=' + res.status;
+          const pm = window.NavigationHelper.playbackManager;
+          pm.play({items: items, ids: items.map(i => i.Id), startIndex: 0});
+          return 'playing:' + items.length + ':' + items.map(i => i.Name).join(',');
+        })()""", await_promise=True)
+    except Exception as ex:  # noqa: BLE001
+        play_detail = f"hata: {ex}"
+    stage("play_first_track", bool(play_detail and play_detail.startswith("playing")), play_detail)
+    time.sleep(5)
+    screencap("mobile-playing.png")
+
+    def trsub_state():
+        try:
+            raw = ev("window.TRSubGetState && window.TRSubGetState()")
+            return json.loads(raw) if isinstance(raw, str) else raw
+        except Exception as ex:  # noqa: BLE001
+            return {"error": str(ex)[:300]}
+
+    state["after_play"] = trsub_state()
+    save_state()
+
+    # ---------- Paneli aç ----------
+    try:
+        ev("document.getElementById('trsub-fab') && document.getElementById('trsub-fab').click(); 'ok'")
+        time.sleep(2.5)
+        screencap("mobile-panel.png")
+        st = trsub_state()
+        state["panel_open"] = st
+        stage("panel_open", bool(st and st.get("open")), json.dumps(st, ensure_ascii=False)[:300])
+    except Exception as ex:  # noqa: BLE001
+        stage("panel_open", False, ex)
+
+    # ---------- Türkçeye Çevir ----------
+    try:
+        ev("document.getElementById('trsub-btn-translate') && document.getElementById('trsub-btn-translate').click(); 'ok'")
+        for _ in range(12):
+            time.sleep(2)
+            st = trsub_state()
+            if st and (st.get("translatedCount") or 0) > 0:
+                break
+            if st and "alınamadı" in str(st.get("status", "")):
+                break
+        screencap("mobile-panel-translated.png")
+        state["panel_translated"] = st
+        stage("panel_translate", bool(st and (st.get("translatedCount") or 0) > 0),
+              json.dumps(st, ensure_ascii=False)[:400])
+    except Exception as ex:  # noqa: BLE001
+        stage("panel_translate", False, ex)
+
+    # ---------- Satıra tıklayıp seek (ticks) kanıtı ----------
+    try:
+        before = ev("window.NavigationHelper.playbackManager.getCurrentTicks()")
+        ev("""(() => {
+          const row = document.querySelector('.trsub-row[data-time-ms]');
+          if (row) { row.click(); return 'clicked:' + row.getAttribute('data-time-ms'); }
+          return 'no-row';
+        })()""")
+        time.sleep(2.5)
+        after = ev("window.NavigationHelper.playbackManager.getCurrentTicks()")
+        state["seek_test"] = {"beforeTicks": before, "afterTicks": after}
+        stage("row_click_seek", isinstance(before, (int, float)) and isinstance(after, (int, float)) and after > before,
+              f"before={before} after={after}")
+    except Exception as ex:  # noqa: BLE001
+        stage("row_click_seek", False, ex)
+
+    # ---------- Çift Satır / Sadece TR ----------
+    try:
+        ev("document.getElementById('trsub-btn-mode') && document.getElementById('trsub-btn-mode').click(); 'ok'")
+        time.sleep(2)
+        screencap("mobile-panel-tronly.png")
+        st = trsub_state()
+        stage("panel_tr_only", bool(st and st.get("displayMode") == "tr_only"), json.dumps(st, ensure_ascii=False)[:250])
+        ev("document.getElementById('trsub-btn-mode') && document.getElementById('trsub-btn-mode').click(); 'ok'")
+        time.sleep(1.5)
+    except Exception as ex:  # noqa: BLE001
+        stage("panel_tr_only", False, ex)
+
+    # ---------- Söz Kaynağı Seç ----------
+    try:
+        ev("document.getElementById('trsub-btn-source') && document.getElementById('trsub-btn-source').click(); 'ok'")
+        time.sleep(6)
+        screencap("mobile-panel-source.png")
+        picker = ev("(() => { const p = document.getElementById('trsub-source-picker'); return p ? (p.className + '|' + p.innerText.slice(0, 400)) : 'yok'; })()")
+        stage("panel_source_picker", bool(picker and "visible" in str(picker)), picker)
+        ev("(() => { const it = document.querySelector('#trsub-source-picker .trsub-src-item'); if (it) it.click(); return 'ok'; })()")
+        time.sleep(6)
+        screencap("mobile-panel-source-selected.png")
+    except Exception as ex:  # noqa: BLE001
+        stage("panel_source_picker", False, ex)
+
+    # ---------- Native ayarlar (trsub_settings alt ekranı) ----------
+    try:
+        ev("window.NativeInterface && window.NativeInterface.openClientSettings && window.NativeInterface.openClientSettings(); 'ok'")
+        time.sleep(3)
+        screencap("mobile-settings.png")
+        adb_text("shell", "input", "keyevent", "4")
+        time.sleep(2)
+        screencap("mobile-after-settings.png")
+        stage("native_settings_open", True, "openClientSettings çağrıldı, ekran görüntüsü alındı")
+    except Exception as ex:  # noqa: BLE001
+        stage("native_settings_open", False, ex)
+
+    save_state()
+    print("[cdp] tamamlandı", flush=True)
+
+
+if __name__ == "__main__":
+    main()

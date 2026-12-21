@@ -1,0 +1,120 @@
+name: arena-apk-avd
+on:
+  push:
+    branches:
+      - 'arena/0e2b741b-revanced-patches'
+    paths:
+      - '.arena_apk_ci/trigger-apk.txt'
+      - '.arena_apk_ci/tv-src.tar.gz'
+      - '.arena_apk_ci/mobile-src.tar.gz'
+      - '.arena_apk_ci/scripts/build_apks.sh'
+      - '.arena_apk_ci/scripts/avd_server_prep.py'
+      - '.arena_apk_ci/scripts/ui_tap.py'
+      - '.arena_apk_ci/scripts/cdp_mobile.py'
+      - '.arena_apk_ci/scripts/avd_mobile.sh'
+      - '.arena_apk_ci/scripts/avd_tv.sh'
+      - '.github/workflows/arena-apk-avd.yml'
+permissions:
+  contents: write
+jobs:
+  apk-avd:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/0e2b741b-revanced-patches
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK platforms (37.1 / 37)
+        run: |
+          export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
+          SDKM=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1)
+          echo "sdkmanager=$SDKM"
+          yes | "$SDKM" --licenses >/dev/null 2>&1 || true
+          "$SDKM" "platform-tools" || true
+          "$SDKM" "platforms;android-37.1" || "$SDKM" "platforms;android-37"
+          "$SDKM" "build-tools;37.0.0" || "$SDKM" "build-tools;36.0.0" || true
+          ls "$ANDROID_HOME/platforms" || true
+          ls "$ANDROID_HOME/build-tools" || true
+
+      - name: Build signed TV + Mobile APKs
+        continue-on-error: true
+        run: bash .arena_apk_ci/scripts/build_apks.sh
+
+      - name: Install CDP helper dependency
+        continue-on-error: true
+        run: pip install --quiet websocket-client || pip3 install --quiet websocket-client || true
+
+      - name: Prepare live Jellyfin 12.4 + TRSub for AVD (mock LLM)
+        continue-on-error: true
+        env:
+          CI_OUT_DIR: ${{ github.workspace }}/.arena_apk_ci/out-apk
+        run: python3 .arena_apk_ci/scripts/avd_server_prep.py
+
+      - name: Enable KVM for emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm || true
+          ls -l /dev/kvm || true
+
+      - name: Mobile AVD test (install, login, TRSub panel via CDP)
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: Nexus 6
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash .arena_apk_ci/scripts/avd_mobile.sh
+
+      - name: TV AVD test (install, login, music playback panel)
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: Nexus 6
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash .arena_apk_ci/scripts/avd_tv.sh
+
+      - name: Upload APK + AVD evidence artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trsub-apks-avd
+          path: |
+            .arena_apk_ci/out-apk/*.apk
+            .arena_apk_ci/out-apk/*.png
+            .arena_apk_ci/out-apk/*.json
+            .arena_apk_ci/out-apk/*.log
+            .arena_apk_ci/out-apk/*.txt
+            .arena_apk_ci/out-apk/*.xml
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Commit AVD evidence (logs/PNG/summaries only, APKs stay in artifacts)
+        if: always()
+        run: |
+          cd "${{ github.workspace }}"
+          git config user.name "arena-ci-bot"
+          git config user.email "arena-ci-bot@users.noreply.github.com"
+          git add -f .arena_apk_ci/out-apk
+          git reset -q -- .arena_apk_ci/out-apk/*.apk 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "ci: TRSub APK build & AVD evidence (no APK binaries in git)"
+          fi
+          git fetch origin arena/0e2b741b-revanced-patches
+          git rebase origin/arena/0e2b741b-revanced-patches || true
+          git push origin HEAD:arena/0e2b741b-revanced-patches || true

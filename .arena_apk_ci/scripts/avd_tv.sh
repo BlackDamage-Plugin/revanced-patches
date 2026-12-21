@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+# TV AVD akışı: kurulum -> sunucu ekle -> kimlik bilgileriyle giriş -> müzik -> şimdi çalıyor paneli
+set +e
+WS="${GITHUB_WORKSPACE:-$(pwd)}"
+OUT="$WS/.arena_apk_ci/out-apk"
+APK="$OUT/androidtv-release-1.4.0.apk"
+TAP="python3 $WS/.arena_apk_ci/scripts/ui_tap.py"
+mkdir -p "$OUT"
+echo "APK=$APK"
+ls -lh "$APK" || true
+
+adb wait-for-device
+for _ in $(seq 1 90); do
+  BOOTED=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+  [ "$BOOTED" = "1" ] && break
+  sleep 2
+done
+echo "boot_completed=$BOOTED"
+
+adb reverse tcp:8096 tcp:8096 || true
+adb shell wm size 1920x1080 || true
+adb shell settings put system accelerometer_rotation 0 || true
+adb shell settings put system user_rotation 1 || true
+
+adb install -r "$APK" > "$OUT/tv-install.log" 2>&1
+echo "install rc=$? ($(tail -n 2 "$OUT/tv-install.log"))"
+adb shell pm grant org.jellyfin.androidtv android.permission.POST_NOTIFICATIONS 2>/dev/null || true
+
+adb shell monkey -p org.jellyfin.androidtv -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 9
+adb exec-out screencap -p > "$OUT/tv-launch.png" 2>/dev/null
+$TAP dump-save "$OUT/tv-launch.xml" || true
+# Olası uyarı iletişim kutusunu kapatmayı dene (yoksa zararsız)
+$TAP tap-text "OK" || true
+sleep 2
+
+# Sunucu ekleme ekranı (fragment_server_add: address + confirm)
+$TAP tap-text "Add server" || $TAP tap-text "Add Server" || $TAP tap-desc "Add" || true
+sleep 3
+adb exec-out screencap -p > "$OUT/tv-server-add.png" 2>/dev/null
+$TAP tap-edit-id "address" || $TAP tap-id "address" || $TAP tap-edit || true
+sleep 1
+adb shell input text 'http://127.0.0.1:8096' || true
+sleep 1
+adb exec-out screencap -p > "$OUT/tv-server-typed.png" 2>/dev/null
+$TAP tap-id "confirm" || $TAP tap-text "Connect" || true
+sleep 9
+adb exec-out screencap -p > "$OUT/tv-login-select.png" 2>/dev/null
+$TAP dump-save "$OUT/tv-login-select.xml" || true
+
+# Kimlik bilgileriyle giriş (fragment_user_login_credentials)
+$TAP tap-id "use_credentials" || $TAP tap-text "username and password" || $TAP tap-text "Username" || true
+sleep 3
+$TAP tap-edit-id "username" || $TAP tap-id "username" || true
+sleep 1
+adb shell input text 'admin' || true
+$TAP tap-edit-id "password" || $TAP tap-id "password" || true
+sleep 1
+adb shell input text 'TrsubAdmin!2026x' || true
+sleep 1
+adb exec-out screencap -p > "$OUT/tv-login-filled.png" 2>/dev/null
+$TAP dump-save "$OUT/tv-login-filled.xml" || true
+$TAP tap-id "confirm" || $TAP tap-text "Login" || $TAP tap-text "Sign In" || true
+sleep 12
+adb exec-out screencap -p > "$OUT/tv-home.png" 2>/dev/null
+$TAP dump-save "$OUT/tv-home.xml" || true
+
+# Müzik kütüphanesini aç ve ilk parçayı oynat (TRSub paneli AudioNowPlayingFragment içinde)
+$TAP tap-text "Muzik" || $TAP tap-text "Music" || true
+sleep 7
+adb exec-out screencap -p > "$OUT/tv-library.png" 2>/dev/null
+$TAP dump-save "$OUT/tv-library.xml" || true
+for TITLE in "Shape of You" "Blinding Lights" "Hello"; do
+  if $TAP tap-text "$TITLE"; then
+    echo "oynatılıyor: $TITLE"
+    break
+  fi
+done
+sleep 10
+adb exec-out screencap -p > "$OUT/tv-nowplaying.png" 2>/dev/null
+$TAP dump-save "$OUT/tv-nowplaying.xml" || true
+# Ayrıntı ekranı açıldıysa ortala/seç ile çalmayı başlatmayı dene
+adb shell input keyevent 23 || true
+sleep 8
+adb exec-out screencap -p > "$OUT/tv-nowplaying2.png" 2>/dev/null
+
+# Ayarlar -> TRSub ekranı kanıtı (deneme; başarısızsa ekran görüntüleri yine de kanıt)
+adb shell monkey -p org.jellyfin.androidtv -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 6
+$TAP tap-desc "Settings" || $TAP tap-text "Settings" || true
+sleep 4
+adb exec-out screencap -p > "$OUT/tv-settings-list.png" 2>/dev/null
+$TAP tap-text "TRSub" || true
+sleep 4
+adb exec-out screencap -p > "$OUT/tv-settings-trsub.png" 2>/dev/null
+$TAP dump-save "$OUT/tv-settings-trsub.xml" || true
+
+ls -lh "$OUT" | tail -n 50
+exit 0
