@@ -9,8 +9,12 @@
       "detail": "Jellyfin 12.4.0 localhost:8096 üzerinde başladı (hedef 12.4 doğrulandı=True)"
     },
     "wizard_auth": {
+      "ok": true,
+      "detail": "Admin oluşturuldu, normal kullanıcı (SubtitleManagement yetkisiz) hazırlanıyor"
+    },
+    "plugin_loaded": {
       "ok": false,
-      "detail": "Admin token alınamadı (bkz. startup_error.log / wizard_flow.json)"
+      "detail": "Plugin Active değil: []"
     },
     "music_library": {
       "ok": false,
@@ -31,7 +35,7 @@
     },
     "lyrics_settings_separated": {
       "ok": false,
-      "detail": "DisabledProviders'a söz kaynağı göndermek reddedildi (HTTP 404, beklenen 400); DisabledLyricsProviders ayrı çalıştı (HTTP 404)"
+      "detail": "DisabledProviders'a söz kaynağı göndermek reddedildi (HTTP 401, beklenen 400); DisabledLyricsProviders ayrı çalıştı (HTTP 401)"
     },
     "translate_itemId_fallback_and_overrides": {
       "ok": false,

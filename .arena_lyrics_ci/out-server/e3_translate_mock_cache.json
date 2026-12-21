@@ -1,26 +1,26 @@
 {
   "gemini": {
     "ok": false,
-    "reason": "Config HTTP 404"
+    "reason": "Config HTTP 401"
   },
   "openrouter": {
     "ok": false,
-    "reason": "Config HTTP 404"
+    "reason": "Config HTTP 401"
   },
   "openai": {
     "ok": false,
-    "reason": "Config HTTP 404"
+    "reason": "Config HTTP 401"
   },
   "groq": {
     "ok": false,
-    "reason": "Config HTTP 404"
+    "reason": "Config HTTP 401"
   },
   "deepseek": {
     "ok": false,
-    "reason": "Config HTTP 404"
+    "reason": "Config HTTP 401"
   },
   "custom": {
     "ok": false,
-    "reason": "Config HTTP 404"
+    "reason": "Config HTTP 401"
   }
 }

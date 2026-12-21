@@ -1,4 +1,7 @@
 [server-ci] Jellyfin canlı (wizard): 12.4.0
 [server-ci] PASS jellyfin_start_wizard: Jellyfin 12.4.0 localhost:8096 üzerinde başladı (hedef 12.4 doğrulandı=True)
-[server-ci] Wizard akışı: {'postConfigurationHttp': 503, 'getUserHttp': 503, 'getFirstUserHttp': 503, 'postUserHttp': 503, 'postUserBody': '\ufeff<!DOCTYPE html>\n<html lang="en">\n\n<head>\n    <meta charset="UTF-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <meta name="color-scheme" content="dark" />\n    <meta name="theme-color" content="#202020" />\n    <title>\n        \n        Jellyfin\n    </title>\n    <', 'postCompleteHttp': 503, 'postCompleteBody': '\ufeff<!DOCTYPE html>\n<html lang="en">\n\n<head>\n    <meta charset="UTF-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1" />\n    <meta name="color-scheme" content="dark" />\n    <meta name="theme-color" content="#202020" />\n    <title>\n        \n        Jellyfin\n    </title>\n    <'}
-[server-ci] FAIL wizard_auth: Admin token alınamadı (bkz. startup_error.log / wizard_flow.json)
+[server-ci] Wizard akışı: {'startupReadyPolls': 2, 'postConfigurationHttp': 204, 'getUserHttp': 200, 'getUserName': 'jellyfin', 'postUserHttp': 204, 'postUserBody': '', 'postCompleteHttp': 204, 'postCompleteBody': '', 'wizardRetryAttempts': 0}
+[server-ci] Normal kullanıcı oluşturma HTTP 200
+[server-ci] PASS wizard_auth: Admin oluşturuldu, normal kullanıcı (SubtitleManagement yetkisiz) hazırlanıyor
+[server-ci] Jellyfin canlı (plugins): 12.4.0
+[server-ci] FAIL plugin_loaded: Plugin Active değil: []
