@@ -1,0 +1,80 @@
+{
+  "Shape of You": {
+    "http": 404,
+    "raw": "",
+    "perSource": {
+      "lrclib": {
+        "http": 404,
+        "raw": ""
+      },
+      "netease": {
+        "http": 404,
+        "raw": ""
+      },
+      "kugou": {
+        "http": 404,
+        "raw": ""
+      },
+      "genius": {
+        "http": 404,
+        "raw": ""
+      },
+      "musixmatch": {
+        "http": 404,
+        "raw": ""
+      }
+    }
+  },
+  "Blinding Lights": {
+    "http": 404,
+    "raw": "",
+    "perSource": {
+      "lrclib": {
+        "http": 404,
+        "raw": ""
+      },
+      "netease": {
+        "http": 404,
+        "raw": ""
+      },
+      "kugou": {
+        "http": 404,
+        "raw": ""
+      },
+      "genius": {
+        "http": 404,
+        "raw": ""
+      },
+      "musixmatch": {
+        "http": 404,
+        "raw": ""
+      }
+    }
+  },
+  "Hello": {
+    "http": 404,
+    "raw": "",
+    "perSource": {
+      "lrclib": {
+        "http": 404,
+        "raw": ""
+      },
+      "netease": {
+        "http": 404,
+        "raw": ""
+      },
+      "kugou": {
+        "http": 404,
+        "raw": ""
+      },
+      "genius": {
+        "http": 404,
+        "raw": ""
+      },
+      "musixmatch": {
+        "http": 404,
+        "raw": ""
+      }
+    }
+  }
+}

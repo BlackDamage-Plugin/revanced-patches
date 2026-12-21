@@ -59,6 +59,32 @@
       "ok": true,
       "detail": "Admin ve normal kullanıcı (musicfan) oturum açtı"
     },
+    "live_3_sources_ok": {
+      "ok": false,
+      "detail": "Gerçek canlı söz (ok) dönen kaynaklar: [] (beklenen: lrclib, netease, kugou hepsi ok)",
+      "okSources": [],
+      "bestPerSource": {}
+    },
+    "lyrics_sources_endpoint": {
+      "ok": false,
+      "detail": "GET /TRSub/Lyrics/Sources → 0 kaynak döndü (normal kullanıcı HTTP 404)"
+    },
+    "auth_policy_split": {
+      "ok": false,
+      "detail": "Normal kullanıcı: Lyrics=404, Sources=404, Translate=404; Admin uçlarına normal kullanıcı: TestTranslate=404, ClearCache=404; Anonim Lyrics=404"
+    },
+    "standard_lyrics_flow": {
+      "ok": false,
+      "detail": "Standart Jellyfin akışı: RemoteSearch=0 sonuç, indirme HTTP None (None satır), GET /Audio/{id}/Lyrics HTTP 404 (0 satır), .lrc sidecar=[]"
+    },
+    "lyrics_response_always_five_sources": {
+      "ok": false,
+      "detail": "Tüm /TRSub/Lyrics yanıtlarında (tümü ve ?source= tek kaynak) sources 5 kaynağı içeriyor (doğrulandı=False); DisabledLyricsProviders ile kapatılan musixmatch status=off & enabled=false (doğrulandı=False, HTTP 404)"
+    },
+    "genius_ok_lyrics_ovh_and_musixmatch_risk": {
+      "ok": false,
+      "detail": "Genius canlı durumu None (None satır, synced=None, detail=None); Musixmatch tüm sorgularda dürüst risk (doğrulandı=False)"
+    },
     "translate_timeMs_and_cache": {
       "ok": false,
       "detail": "Çeviri/cache testinde hata var: ['gemini', 'openrouter', 'openai', 'groq', 'deepseek', 'custom']"
@@ -76,6 +102,5 @@
       "detail": "itemId satır çözümü 0 satır timeMs korundu=False; override provider=None/model=None; cold mock=0, warm=0 (fromCache=None), style override'a geçince mock=0 (fromCache=None); flags=(False,False,False)"
     }
   },
-  "ok": false,
-  "fatal": "Traceback (most recent call last):\n  File \"/home/runner/work/revanced-patches/revanced-patches/.arena_lyrics_ci/scripts/server_ci.py\", line 1323, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/home/runner/work/revanced-patches/revanced-patches/.arena_lyrics_ci/scripts/server_ci.py\", line 1315, in main\n    return 0 if phase2(items) else 1\n                ^^^^^^^^^^^^^\n  File \"/home/runner/work/revanced-patches/revanced-patches/.arena_lyrics_ci/scripts/server_ci.py\", line 776, in phase2\n    sources_all[m[\"title\"]] = {\"http\": st, **summary_item}\n                ~^^^^^^^^^\nKeyError: 'title'\n"
+  "ok": false
 }
