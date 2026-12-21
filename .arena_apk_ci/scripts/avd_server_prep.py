@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """AVD testleri için runner üzerinde canlı Jellyfin 12.4 + TRSub kurulumu.
 
-server_ci.py modülü yeniden kullanılır (install/start/wizard/prepare_music).
-Çeviri için yerel mock LLM (127.0.0.1:18099) ayrı süreçte başlatılır ve
-eklenti yapılandırması bu mock'a yönlendirilir. Sunucu ve mock, script
-bittiğinde de çalışmaya devam eder (emülatör adımları bunlara bağlanır).
-Hiçbir token/secret bu dosyaya veya prep JSON'una yazılmaz.
+Tek başlatma düzeni: eklenti dosyaları İLK başlatmadan önce yerleştirilir
+(böylece yorucu yeniden başlatma/bind yarışı hiç olmaz), sonra wizard,
+kullanıcılar, müzik kütüphanesi hazırlanır. Çeviri için yerel mock LLM
+(127.0.0.1:18099) ayrı süreçte başlatılır ve yapılandırma ona yönlendirilir.
+Sunucu ve mock, script bittiğinde de çalışmaya devam eder (emülatör adımları
+bunlara adb reverse ile bağlanır). Hiçbir token/secret bu dosyaya veya
+prep JSON'una yazılmaz.
 """
 import json
 import os
@@ -44,18 +46,44 @@ def wizard():
     m.http("POST", "/Startup/Configuration", body={
         "UICulture": "en-US", "MetadataCountryCode": "US", "PreferredMetadataLanguage": "en",
         "uiCulture": "en-US", "metadataCountryCode": "US", "preferredMetadataLanguage": "en"})
-    st, ubody, _ = m.http("GET", "/Startup/User")
+    st, _, _ = m.http("GET", "/Startup/User")
     if st != 200:
         m.http("GET", "/Startup/FirstUser")
     m.http("POST", "/Startup/User", body={"Name": m.ADMIN_NAME, "name": m.ADMIN_NAME,
                                           "Password": m.ADMIN_PASS, "password": m.ADMIN_PASS})
     m.http("POST", "/Startup/Complete")
     time.sleep(3)
-    for _ in range(45):
-        m.admin_token, _ = m.authenticate(m.ADMIN_NAME, m.ADMIN_PASS)
-        if m.admin_token:
-            break
-        time.sleep(2)
+    m.admin_token, _ = m.authenticate_retry(m.ADMIN_NAME, m.ADMIN_PASS, tries=45, delay=2)
+
+
+def build_and_install_plugin():
+    work = Path("/tmp/server-work-apk")
+    work.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(WS / ".arena_lyrics_ci" / "server-src.tar.gz", "r:gz") as tf:
+        tf.extractall(work)
+    src = work / "jellyfin-plugin-trsub"
+    out_dir = Path("/tmp/out-net10-apk")
+    obj_dir = Path("/tmp/obj-net10-apk")
+    r = subprocess.run(
+        ["dotnet", "build", "Jellyfin.Plugin.TRSub.csproj", "-c", "Release",
+         "-o", str(out_dir), f"-p:BaseIntermediateOutputPath={obj_dir}", "--nologo"],
+        cwd=str(src), capture_output=True, text=True, timeout=900)
+    (OUT / "plugin-build.log").write_text((r.stdout or "") + "\n--- STDERR ---\n" + (r.stderr or ""),
+                                          encoding="utf-8", errors="replace")
+    step("plugin_build", r.returncode == 0, f"rc={r.returncode}")
+    if r.returncode != 0:
+        return False
+
+    pdir = m.JF_LIVE / "data" / "plugins" / "TRSub_1.4.0"
+    pdir.mkdir(parents=True, exist_ok=True)
+    for dll in sorted(out_dir.glob("*.dll")):
+        (pdir / dll.name).write_bytes(dll.read_bytes())
+    meta = src / "meta.json"
+    if meta.exists():
+        (pdir / "meta.json").write_bytes(meta.read_bytes())
+    files = sorted(x.name for x in pdir.iterdir())
+    step("plugin_preinstall", (pdir / "Jellyfin.Plugin.TRSub.dll").exists(), ",".join(files)[:200])
+    return True
 
 
 def main():
@@ -65,21 +93,8 @@ def main():
         if not ok_install:
             return
 
-        ok_start = m.start_jellyfin("avd")
-        step("start_wizard", ok_start, "")
-        if not ok_start:
-            return
-
-        wizard()
-        step("admin_auth", bool(m.admin_token), "")
-        if not m.admin_token:
-            return
-
-        st_mu, _, _ = m.http("POST", "/Users/New",
-                             body={"Name": m.MUSIC_NAME, "name": m.MUSIC_NAME,
-                                   "Password": m.MUSIC_PASS, "password": m.MUSIC_PASS},
-                             token=m.admin_token)
-        step("music_user", st_mu in (200, 201), f"HTTP {st_mu}")
+        # Eklenti İLK başlatmadan önce yerleştirilir (yeniden başlatma yok)
+        build_and_install_plugin()
 
         # Mock LLM (ayrı süreç; script sonrası da yaşamaya devam eder)
         mock_code = (
@@ -97,61 +112,37 @@ def main():
         time.sleep(1.5)
         step("mock_llm_started", proc.poll() is None, f"pid={proc.pid}")
 
+        ok_start = m.start_jellyfin("avd")
+        step("start_server", ok_start, "")
+        if not ok_start:
+            return
+
+        wizard()
+        step("admin_auth", bool(m.admin_token), "")
+        if not m.admin_token:
+            return
+
+        st_mu, _, _ = m.http("POST", "/Users/New",
+                             body={"Name": m.MUSIC_NAME, "name": m.MUSIC_NAME,
+                                   "Password": m.MUSIC_PASS, "password": m.MUSIC_PASS},
+                             token=m.admin_token)
+        step("music_user", st_mu in (200, 201), f"HTTP {st_mu}")
+
+        m.music_token, _ = m.authenticate_retry(m.MUSIC_NAME, m.MUSIC_PASS, tries=20, delay=3)
+        step("music_auth", bool(m.music_token), "")
+
         # Müzik kütüphanesi (prepare_music admin_token globalini kullanır)
         items = m.prepare_music()
         step("prepare_music", len(items) > 0, f"{len(items)} items")
 
-        # Eklenti build'i (net10) ve kurulumu
-        work = Path("/tmp/server-work-apk")
-        work.mkdir(parents=True, exist_ok=True)
-        with tarfile.open(WS / ".arena_lyrics_ci" / "server-src.tar.gz", "r:gz") as tf:
-            tf.extractall(work)
-        src = work / "jellyfin-plugin-trsub"
-        out_dir = Path("/tmp/out-net10-apk")
-        obj_dir = Path("/tmp/obj-net10-apk")
-        r = subprocess.run(
-            ["dotnet", "build", "Jellyfin.Plugin.TRSub.csproj", "-c", "Release",
-             "-o", str(out_dir), f"-p:BaseIntermediateOutputPath={obj_dir}", "--nologo"],
-            cwd=str(src), capture_output=True, text=True, timeout=900)
-        (OUT / "plugin-build.log").write_text((r.stdout or "") + "\n--- STDERR ---\n" + (r.stderr or ""),
-                                              encoding="utf-8", errors="replace")
-        step("plugin_build", r.returncode == 0, f"rc={r.returncode}")
-        if r.returncode != 0:
-            return
-
-        m.stop_jellyfin()
-        pdir = m.JF_LIVE / "data" / "plugins" / "TRSub_1.4.0"
-        pdir.mkdir(parents=True, exist_ok=True)
-        for dll in sorted(out_dir.glob("*.dll")):
-            (pdir / dll.name).write_bytes(dll.read_bytes())
-        meta = src / "meta.json"
-        if meta.exists():
-            (pdir / "meta.json").write_bytes(meta.read_bytes())
-
-        ok_start2 = m.start_jellyfin("avd2")
-        step("start_with_plugin", ok_start2, "")
-        if not ok_start2:
-            return
-
-        for _ in range(30):
-            m.admin_token, _ = m.authenticate(m.ADMIN_NAME, m.ADMIN_PASS)
-            if m.admin_token:
-                break
-            time.sleep(3)
-        for _ in range(30):
-            m.music_token, _ = m.authenticate(m.MUSIC_NAME, m.MUSIC_PASS)
-            if m.music_token:
-                break
-            time.sleep(3)
-        step("auth_after_plugin", bool(m.admin_token and m.music_token), "")
-
+        # Eklenti durumu (aynı başlatma üzerinde)
         st_pl, plugins, _ = m.http("GET", "/Plugins", token=m.admin_token)
         trsub_info = []
         if isinstance(plugins, list):
-            trsub_info = [{"Name": p.get("Name") or p.get("name"),
-                           "Status": p.get("Status") or p.get("status"),
-                           "Version": p.get("Version") or p.get("version")}
-                          for p in plugins if (p.get("Name") or p.get("name")) == "TRSub"]
+            trsub_info = [{"Name": m.get_ci(p, "Name", "name"),
+                           "Status": m.get_ci(p, "Status", "status"),
+                           "Version": m.get_ci(p, "Version", "version")}
+                          for p in plugins if isinstance(p, dict) and m.get_ci(p, "Name", "name") == "TRSub"]
         (OUT / "avd_plugins.json").write_text(json.dumps(trsub_info, ensure_ascii=False, indent=2),
                                               encoding="utf-8")
         active = any(t.get("Status") == "Active" for t in trsub_info)

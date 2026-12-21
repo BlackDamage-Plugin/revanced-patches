@@ -472,6 +472,25 @@ def phase1():
     if not (OUT_DIR / "jellyfin_paths.json").exists():
         save_step("jellyfin_start_wizard", False, "jellyfin_paths.json yok — install_jellyfin başarısız olduğu için canlı başlatma atlandı")
         return False
+    # Plugin dosyalarını İLK başlatmadan önce yerleştir: yeniden başlatma yarışını (bind/SIGTERM)
+    # tamamen ortadan kaldırır; tek başlatma hem wizard hem plugin'i hazır eder.
+    try:
+        pdir = JF_LIVE / "data" / "plugins" / "TRSub_1.4.0"
+        pdir.mkdir(parents=True, exist_ok=True)
+        out_net10 = Path("/tmp/out-net10")
+        import shutil
+        shutil.copy2(out_net10 / "Jellyfin.Plugin.TRSub.dll", pdir / "Jellyfin.Plugin.TRSub.dll")
+        sc_out = out_net10 / "SharpCompress.dll"
+        sys_sc = Path("/usr/lib/jellyfin/bin/SharpCompress.dll")
+        if sc_out.exists() and not sys_sc.exists():
+            shutil.copy2(sc_out, pdir / "SharpCompress.dll")
+        src_meta = Path(os.environ.get("SRC_DIR", "/tmp/server-work/jellyfin-plugin-trsub")) / "meta.json"
+        shutil.copy2(src_meta, pdir / "meta.json")
+        write_json("plugin_preinstall.json", {"ok": True, "files": sorted(x.name for x in pdir.iterdir())})
+    except Exception as _ex:
+        write_json("plugin_preinstall.json", {"ok": False, "error": str(_ex)[:400]})
+        log(f"Plugin ön kurulum hatası: {_ex}")
+
     if not start_jellyfin("wizard"):
         save_step("jellyfin_start_wizard", False, "Jellyfin wizard başlangıcı zaman aşımına uğradı")
         return False
@@ -574,27 +593,8 @@ def phase1():
                                    "Password": MUSIC_PASS, "password": MUSIC_PASS}, token=admin_token)
     log(f"Normal kullanıcı oluşturma HTTP {st_mu}")
     save_step("wizard_auth", True, "Admin oluşturuldu, normal kullanıcı (SubtitleManagement yetkisiz) hazırlanıyor")
-    stop_jellyfin()
 
-    # Plugin dosyalarını data/plugins altına yerleştir
-    pdir = JF_LIVE / "data" / "plugins" / "TRSub_1.4.0"
-    pdir.mkdir(parents=True, exist_ok=True)
-    out_net10 = Path("/tmp/out-net10")
-    import shutil
-    shutil.copy2(out_net10 / "Jellyfin.Plugin.TRSub.dll", pdir / "Jellyfin.Plugin.TRSub.dll")
-    # SharpCompress: sunucuda yoksa eklenti build çıktısındaki DLL'i kopyala
-    sc_out = out_net10 / "SharpCompress.dll"
-    sys_sc = Path("/usr/lib/jellyfin/bin/SharpCompress.dll")
-    if sc_out.exists() and not sys_sc.exists():
-        shutil.copy2(sc_out, pdir / "SharpCompress.dll")
-    src_meta = Path(os.environ.get("SRC_DIR", "/tmp/server-work/jellyfin-plugin-trsub")) / "meta.json"
-    shutil.copy2(src_meta, pdir / "meta.json")
-
-    # Plugin'i yüklemek için tekrar başlat
-    if not start_jellyfin("plugins"):
-        save_step("plugin_loaded", False, "Plugin kurulumu sonrası Jellyfin başlamadı")
-        return False
-
+    # Plugin ilk başlatmadan önce yerleştirildiği için yeniden başlatma gerekmez.
     admin_token, _ = authenticate_retry(ADMIN_NAME, ADMIN_PASS, tries=30, delay=3)
     deadline = time.time() + 60
     plugins = []
