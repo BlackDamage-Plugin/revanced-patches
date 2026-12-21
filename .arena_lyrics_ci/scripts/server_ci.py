@@ -310,7 +310,16 @@ def start_jellyfin(label):
         if st == 200:
             log(f"Jellyfin canlı ({label}): {body if isinstance(body, str) else (body.get('Version') or body.get('version'))}")
             write_json(f"jellyfin_server_info_{label}.json", body if isinstance(body, (dict, list)) else {"raw": body})
-            return True
+            # ServerStartupMessageMiddleware çekirdek hazır olana kadar 503 döner; hazır olana kadar bekle
+            ready_deadline = time.time() + 120
+            while time.time() < ready_deadline:
+                if proc.poll() is not None:
+                    break
+                st_mw, _, _ = http("GET", "/Startup/User", timeout=5)
+                if st_mw != 503:
+                    break
+                time.sleep(2)
+            return proc.poll() is None
         time.sleep(2)
 
     try:
@@ -339,19 +348,44 @@ def start_jellyfin(label):
 
 
 def stop_jellyfin():
-    for pf in OUT_DIR.glob("jellyfin_pid_*.txt"):
+    def _pid_alive(pid):
+        try:
+            os.kill(pid, 0)
+            return True
+        except Exception:
+            return False
+
+    def _port_listening():
+        import socket as _sock
+        try:
+            c = _sock.create_connection(("127.0.0.1", 8096), timeout=2)
+            c.close()
+            return True
+        except Exception:
+            return False
+
+    for pf in sorted(OUT_DIR.glob("jellyfin_pid_*.txt")):
         try:
             pid = int(pf.read_text().strip())
-            os.kill(pid, signal.SIGTERM)
         except Exception:
-            pass
-    deadline = time.time() + 25
-    while time.time() < deadline:
-        st, _, _ = http("GET", "/System/Info/Public", timeout=3)
-        if st == 0:
-            break
-        time.sleep(1)
+            continue
+        for sig in (signal.SIGTERM, signal.SIGKILL):
+            if not _pid_alive(pid):
+                break
+            try:
+                os.killpg(os.getpgid(pid), sig)
+            except Exception:
+                try:
+                    os.kill(pid, sig)
+                except Exception:
+                    pass
+            deadline = time.time() + 15
+            while time.time() < deadline and _pid_alive(pid):
+                time.sleep(0.5)
     run("sudo fuser -k 8096/tcp || true")
+    deadline = time.time() + 30
+    while time.time() < deadline and _port_listening():
+        time.sleep(1)
     time.sleep(2)
 
 
@@ -366,6 +400,15 @@ def authenticate(user, password):
         token = get_ci(body, "AccessToken", "accessToken")
         user_obj = get_ci(body, "User", "user", default={}) or {}
         return token, get_ci(user_obj, "Id", "id")
+    return None, None
+
+
+def authenticate_retry(user, password, tries=30, delay=3):
+    for _ in range(tries):
+        tok, uid = authenticate(user, password)
+        if tok:
+            return tok, uid
+        time.sleep(delay)
     return None, None
 
 
@@ -497,25 +540,32 @@ def phase1():
         save_step("plugin_loaded", False, "Plugin kurulumu sonrası Jellyfin başlamadı")
         return False
 
-    _auth_deadline = time.time() + 90
-    while time.time() < _auth_deadline and not admin_token:
-        admin_token, _ = authenticate(ADMIN_NAME, ADMIN_PASS)
-        if not admin_token:
-            time.sleep(3)
+    admin_token, _ = authenticate_retry(ADMIN_NAME, ADMIN_PASS, tries=30, delay=3)
     deadline = time.time() + 60
     plugins = []
     while time.time() < deadline:
         st, plugins, _ = http("GET", "/Plugins", token=admin_token)
         if st == 200 and isinstance(plugins, list):
-            trsubs = [p for p in plugins if p.get("Id", "").lower() == PLUGIN_GUID.replace("-", "") or p.get("Name") == "TRSub"]
+            trsubs = [p for p in plugins if str(get_ci(p, "Id", "id", default="")).lower() == PLUGIN_GUID.replace("-", "") or get_ci(p, "Name", "name") == "TRSub"]
             if trsubs:
                 break
         time.sleep(3)
 
     st, plugins, _ = http("GET", "/Plugins", token=admin_token)
-    trsub = [p for p in (plugins if isinstance(plugins, list) else []) if p.get("Name") == "TRSub"]
-    info = [{"Id": p.get("Id"), "Name": p.get("Name"), "Version": p.get("Version"), "Status": p.get("Status")} for p in trsub]
+    if isinstance(plugins, list):
+        write_json("e1_plugins_raw.json", [
+            {"Id": get_ci(p, "Id", "id"), "Name": get_ci(p, "Name", "name"),
+             "Version": get_ci(p, "Version", "version"), "Status": get_ci(p, "Status", "status")}
+            for p in plugins if isinstance(p, dict)])
+    trsub = [p for p in (plugins if isinstance(plugins, list) else []) if get_ci(p, "Name", "name") == "TRSub"]
+    info = [{"Id": get_ci(p, "Id", "id"), "Name": get_ci(p, "Name", "name"),
+             "Version": get_ci(p, "Version", "version"), "Status": get_ci(p, "Status", "status")} for p in trsub]
     write_json("e1_plugins.json", info)
+    _st_info, _info_body, _ = http("GET", "/System/Info/Public")
+    write_json("plugin_start_flow.json", {
+        "pluginsHttp": st, "authOk": bool(admin_token),
+        "startupWizardCompleted": get_ci(_info_body, "StartupWizardCompleted", "startupWizardCompleted")
+        if isinstance(_info_body, dict) else None})
     if not info or info[0]["Status"] != "Active":
         # Hata loglarını topla (bütün secret-benzeri satırları filtrele)
         all_logs = ""
@@ -685,8 +735,8 @@ def summarize_lyric_resp(res, limit_lines=8):
 
 def phase2(matched):
     global admin_token, music_token
-    admin_token, _ = authenticate(ADMIN_NAME, ADMIN_PASS)
-    music_token, _ = authenticate(MUSIC_NAME, MUSIC_PASS)
+    admin_token, _ = authenticate_retry(ADMIN_NAME, ADMIN_PASS, tries=20, delay=3)
+    music_token, _ = authenticate_retry(MUSIC_NAME, MUSIC_PASS, tries=20, delay=3)
     if not admin_token or not music_token:
         save_step("auth_tokens", False, "Admin veya musicfan token alınamadı")
         return False
@@ -954,7 +1004,7 @@ def apply_config(body):
 
 def phase3():
     global admin_token
-    admin_token, _ = authenticate(ADMIN_NAME, ADMIN_PASS)
+    admin_token, _ = authenticate_retry(ADMIN_NAME, ADMIN_PASS, tries=20, delay=3)
     srv = ThreadingHTTPServer(("127.0.0.1", 0), LLMHandler)
     port = srv.server_address[1]
     t = threading.Thread(target=srv.serve_forever, daemon=True)
@@ -1234,7 +1284,7 @@ def main():
     elif mode == "phase2":
         # Müzik kütüphanesi önce kurulur sonra testler koşulur.
         # phase2 ayrı süreç olduğu için admin token burada yeniden alınır.
-        admin_token, _ = authenticate(ADMIN_NAME, ADMIN_PASS)
+        admin_token, _ = authenticate_retry(ADMIN_NAME, ADMIN_PASS, tries=30, delay=3)
         if not admin_token:
             log("phase2: admin token alınamadı — prepare_music token'sız denenecek")
         items = prepare_music()
