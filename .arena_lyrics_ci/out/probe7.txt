@@ -1,0 +1,132 @@
+lyrics.ovh Adele Hello: st=200 len=1737 body='{"lyrics":"Hello,\\nit\'s me\\nI was wondering if after all these years\\nYou\'d like to meet,\\nto go over\\nEverything\\n\\nThey say that time\'s supposed to heal ya\\nBut I ain\'t done much healing\\nHello, can you hear me?\\nI\'m i'
+lyrics.ovh Ed Sheeran Shape of You: st=200 len=3929 body='{"lyrics":"The club isn\'t the best place to find a lover\\nSo the bar is where I go\\nMe and my friends at the table doing shots\\nDrinking fast and then we talk slow\\ncome over and start up a conversation with just me\\nAnd'
+MXM app=web-desktop-app-v1.0 cookieTok=False search status=200 count=5
+   -> 147905071 Casual | Doja Cat | restricted= 0
+   -> 147950400 Casual | Doja Cat | restricted= 0
+   -> 258090810 Casual Backdrops for Kitty Cats | Calming Cat Music | restricted= 0
+MXM app=mac-desktop-app-v1.0 cookieTok=False search status=200 count=5
+   -> 147905071 Casual | Doja Cat | restricted= 0
+   -> 147950400 Casual | Doja Cat | restricted= 0
+   -> 258090810 Casual Backdrops for Kitty Cats | Calming Cat Music | restricted= 0
+MXM app=web-desktop-app-v1.0 cookieTok=True search status=200 count=5
+   -> 147905071 Casual | Doja Cat | restricted= 0
+   -> 147950400 Casual | Doja Cat | restricted= 0
+   -> 258090810 Casual Backdrops for Kitty Cats | Calming Cat Music | restricted= 0
+   track.subtitle.get(lrc) body={
+  "message": {
+    "header": {
+      "status_code": 404,
+      "execute_time": 0.018648147583008,
+      "instrumental": 0
+    },
+    "body": {}
+  }
+}
+   track.subtitle.get(lrc) body={
+  "message": {
+    "header": {
+      "status_code": 404,
+      "execute_time": 0.018648147583008,
+      "instrumental": 0
+    },
+    "body": {}
+  }
+}
+   track.subtitle.get(lrc) body={
+  "message": {
+    "header": {
+      "status_code": 404,
+      "execute_time": 0.018648147583008,
+      "instrumental": 0
+    },
+    "body": {}
+  }
+}
+   track.subtitle.get(mxm) body={
+  "message": {
+    "header": {
+      "status_code": 404,
+      "execute_time": 0.018648147583008,
+      "instrumental": 0
+    },
+    "body": {}
+  }
+}
+   track.lyrics.get body={
+  "message": {
+    "header": {
+      "status_code": 200,
+      "execute_time": 0.051215171813965
+    },
+    "body": {
+      "lyrics": {
+        "lyrics_id": 35776330,
+        "can_edit": 1,
+        "check_validation_overridable": 1,
+        "locked": 0,
+        "published_status": 6,
+        "action_requested": "",
+        "verified": 0,
+        "restricted": 0,
+        "instrumental": 0,
+        "explicit": 0,
+   
+   track.subtitle.get(mxm) body={
+  "message": {
+    "header": {
+      "status_code": 404,
+      "execute_time": 0.018648147583008,
+      "instrumental": 0
+    },
+    "body": {}
+  }
+}
+   track.subtitle.get(mxm) body={
+  "message": {
+    "header": {
+      "status_code": 404,
+      "execute_time": 0.018648147583008,
+      "instrumental": 0
+    },
+    "body": {}
+  }
+}
+   track.lyrics.get body={
+  "message": {
+    "header": {
+      "status_code": 200,
+      "execute_time": 0.051215171813965
+    },
+    "body": {
+      "lyrics": {
+        "lyrics_id": 35776330,
+        "can_edit": 1,
+        "check_validation_overridable": 1,
+        "locked": 0,
+        "published_status": 6,
+        "action_requested": "",
+        "verified": 0,
+        "restricted": 0,
+        "instrumental": 0,
+        "explicit": 0,
+   
+   track.lyrics.get body={
+  "message": {
+    "header": {
+      "status_code": 200,
+      "execute_time": 0.051215171813965
+    },
+    "body": {
+      "lyrics": {
+        "lyrics_id": 35776330,
+        "can_edit": 1,
+        "check_validation_overridable": 1,
+        "locked": 0,
+        "published_status": 6,
+        "action_requested": "",
+        "verified": 0,
+        "restricted": 0,
+        "instrumental": 0,
+        "explicit": 0,
+   
+DONE
