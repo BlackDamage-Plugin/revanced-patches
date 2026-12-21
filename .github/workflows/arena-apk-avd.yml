@@ -31,8 +31,18 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Set up Android SDK (runner preinstalled)
+        run: |
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          if [ ! -d "$ANDROID_HOME/cmdline-tools" ] && [ -d /usr/local/lib/android/sdk/cmdline-tools ]; then
+            export ANDROID_HOME=/usr/local/lib/android/sdk
+          fi
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/emulator" >> "$GITHUB_PATH"
+          ls "$ANDROID_HOME" || true
+          find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1 || true
 
       - name: Install SDK platforms (37.1 / 37)
         run: |
@@ -110,7 +120,8 @@ jobs:
           cd "${{ github.workspace }}"
           git config user.name "arena-ci-bot"
           git config user.email "arena-ci-bot@users.noreply.github.com"
-          git add -f .arena_apk_ci/out-apk
+          mkdir -p .arena_apk_ci/out-apk
+          git add -fA .arena_apk_ci/out-apk || true
           git reset -q -- .arena_apk_ci/out-apk/*.apk 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "ci: TRSub APK build & AVD evidence (no APK binaries in git)"
