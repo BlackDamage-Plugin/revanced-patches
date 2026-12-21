@@ -185,9 +185,11 @@ def install_jellyfin():
     srv_st = [x for x in stanzas if x.get("Package") == "jellyfin-server" and "12.4" in x.get("Version", "")]
     srv_st.sort(key=lambda x: (1 if "ubu2404" in x.get("Version", "") else 0, x.get("Version", "")), reverse=True)
     web_st = [x for x in stanzas if x.get("Package") == "jellyfin-web" and "12.4" in x.get("Version", "")]
+    ff_st = [x for x in stanzas if x.get("Package") == "jellyfin-ffmpeg8"]
+    ff_st.sort(key=lambda x: x.get("Version", ""), reverse=True)
     write_json("jellyfin_pool_list.json", [
         {"package": x.get("Package"), "version": x.get("Version"), "filename": x.get("Filename")}
-        for x in (srv_st + web_st)
+        for x in (srv_st + web_st + ff_st[:3])
     ])
 
     urls = {}
@@ -202,6 +204,9 @@ def install_jellyfin():
             if wfn:
                 urls["web"] = f"{repo_root}/" + wfn.lstrip("/")
 
+    if ff_st and ff_st[0].get("Filename"):
+        urls["ffmpeg"] = repo_root + "/" + ff_st[0]["Filename"].lstrip("/")
+
     # Yedek doğrudan 12.4+ubu2404 adayları (probe5 kanıtlı pool yolu)
     if not urls.get("server"):
         urls["server"] = f"{repo_root}/pool/main/j/jellyfin/jellyfin-server_12.4+ubu2404_amd64.deb"
@@ -212,7 +217,7 @@ def install_jellyfin():
     debs_dir = Path("/tmp/jf-debs")
     debs_dir.mkdir(parents=True, exist_ok=True)
     deb_paths = []
-    for key in ("server", "web"):
+    for key in ("server", "web", "ffmpeg"):
         url = urls.get(key)
         if not url:
             continue
@@ -246,37 +251,76 @@ def install_jellyfin():
 
 
 def start_jellyfin(label):
+    import shutil
+
     paths = json.loads((OUT_DIR / "jellyfin_paths.json").read_text(encoding="utf-8"))
     bin_path = paths["bin"]
     web_dir = paths["web"]
     for sub in ["data", "cache", "config", "log"]:
         (JF_LIVE / sub).mkdir(parents=True, exist_ok=True)
 
+    # Jellyfin 12.4 StartupOptions: web dizini seçeneği "--webdir" (webdirpath DEĞİL);
+    # "--noupdatecheck" diye bir seçenek yok — ikisi de CommandLineParser hatasıyla erken çıkışa yol açar.
     cmd = [
         bin_path,
         "--datadir", str(JF_LIVE / "data"),
         "--cachedir", str(JF_LIVE / "cache"),
         "--configdir", str(JF_LIVE / "config"),
         "--logdir", str(JF_LIVE / "log"),
-        "--webdirpath", web_dir or "/usr/share/jellyfin-web",
-        "--noupdatecheck",
     ]
-    f = open(f"/tmp/jellyfin-{label}.stdout.log", "w")
+    if web_dir:
+        cmd += ["--webdir", web_dir]
+
+    ffmpeg_path = None
+    for cand in ["/usr/lib/jellyfin-ffmpeg/ffmpeg", "/usr/lib/jellyfin/bin/ffmpeg"]:
+        if Path(cand).exists():
+            ffmpeg_path = cand
+            break
+    if not ffmpeg_path:
+        ffmpeg_path = shutil.which("ffmpeg")
+    if ffmpeg_path:
+        cmd += ["--ffmpeg", ffmpeg_path]
+
+    out_path = Path(f"/tmp/jellyfin-{label}.stdout.log")
+    f = open(out_path, "w")
     proc = subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT, cwd="/tmp", start_new_session=True)
     (OUT_DIR / f"jellyfin_pid_{label}.txt").write_text(str(proc.pid))
 
     deadline = time.time() + 180
+    exited = None
     while time.time() < deadline:
+        rc = proc.poll()
+        if rc is not None:
+            exited = rc
+            break
         st, body, _ = http("GET", "/System/Info/Public", timeout=4)
         if st == 200:
             log(f"Jellyfin canlı ({label}): {body if isinstance(body, str) else body.get('Version')}")
             write_json(f"jellyfin_server_info_{label}.json", body if isinstance(body, (dict, list)) else {"raw": body})
             return True
         time.sleep(2)
+
+    try:
+        f.flush()
+    except Exception:
+        pass
+    stdout_tail = ""
+    try:
+        stdout_tail = out_path.read_text(encoding="utf-8", errors="replace")[-12000:]
+    except Exception:
+        pass
+    try:
+        (OUT_DIR / f"jellyfin-{label}-stdout.log").write_text(stdout_tail, encoding="utf-8")
+    except Exception:
+        pass
+    if exited is not None:
+        log(f"Jellyfin erken çıktı (rc={exited}, etiket={label})")
     log("Jellyfin 180 sn içinde açılmadı! Son loglar:")
     tails = []
     for lp in sorted((JF_LIVE / "log").glob("*.log"))[-3:]:
         tails.append(lp.read_text(encoding="utf-8", errors="replace")[-12000:])
+    if stdout_tail:
+        tails.append("--- stdout ---\n" + stdout_tail)
     (OUT_DIR / f"jellyfin-fail-{label}.log").write_text("\n".join(tails), encoding="utf-8")
     return False
 
@@ -413,14 +457,16 @@ TRACKS = [
 def prepare_music():
     music_dir = Path("/tmp/music-lib")
     music_dir.mkdir(parents=True, exist_ok=True)
-    have_ffmpeg = run("command -v ffmpeg").returncode == 0
+    import shutil
+    ffmpeg_bin = shutil.which("ffmpeg") or ("/usr/lib/jellyfin-ffmpeg/ffmpeg" if Path("/usr/lib/jellyfin-ffmpeg/ffmpeg").exists() else None)
+    have_ffmpeg = ffmpeg_bin is not None
     log(f"ffmpeg mevcut: {have_ffmpeg}")
 
     for t in TRACKS:
         dest = music_dir / t["file"]
         if have_ffmpeg:
             cmd = (
-                f"ffmpeg -y -f lavfi -i anullsrc=r=22050:cl=mono -t {t['dur']} -c:a libmp3lame -b:a 32k "
+                f"'{ffmpeg_bin}' -y -f lavfi -i anullsrc=r=22050:cl=mono -t {t['dur']} -c:a libmp3lame -b:a 32k "
                 f"-metadata title=\"{t['title']}\" -metadata artist=\"{t['artist']}\" "
                 f"-metadata album=\"{t['album']}\" '{dest}'"
             )
@@ -1078,6 +1124,19 @@ def phase3():
 
 def main():
     mode = sys.argv[1]
+    global summary
+    if mode == "install":
+        summary = {"steps": {}, "ok": True}
+        write_json("e1_e4_summary.json", summary)
+    else:
+        _sp = OUT_DIR / "e1_e4_summary.json"
+        if _sp.exists():
+            try:
+                _loaded = json.loads(_sp.read_text(encoding="utf-8"))
+                if isinstance(_loaded, dict) and isinstance(_loaded.get("steps"), dict):
+                    summary = _loaded
+            except Exception:
+                pass
     if mode == "install":
         return 0 if install_jellyfin() else 1
     elif mode == "phase1":

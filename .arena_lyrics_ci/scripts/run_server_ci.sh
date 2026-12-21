@@ -54,9 +54,9 @@ python3 -c "import sys; sys.path.insert(0, '$WS/.arena_lyrics_ci/scripts'); impo
 # Canlı Jellyfin 12.4'te Active doğrulanmış eklenti klasörünün zip'ini al (deliverable için birebir aynı dosyalar)
 python3 - <<'PYZIP'
 from pathlib import Path
-import zipfile
+import os, zipfile
 pdir = Path("/tmp/jf-live/data/plugins/TRSub_1.4.0")
-out = Path("/home/runner/work/revanced-patches/revanced-patches/.arena_lyrics_ci/out-server/TRSub-1.4.0-plugin.zip")
+out = Path(os.environ.get("CI_OUT_DIR", "/tmp")) / "TRSub-1.4.0-plugin.zip"
 if pdir.exists():
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(pdir.rglob("*")):
