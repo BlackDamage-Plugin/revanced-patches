@@ -528,7 +528,7 @@ def phase1():
     # Plugin dosyalarını İLK başlatmadan önce yerleştir: yeniden başlatma yarışını (bind/SIGTERM)
     # tamamen ortadan kaldırır; tek başlatma hem wizard hem plugin'i hazır eder.
     try:
-        pdir = JF_LIVE / "data" / "plugins" / "TRSub_1.4.0"
+        pdir = JF_LIVE / "data" / "plugins" / "TRSub_1.4.12"
         pdir.mkdir(parents=True, exist_ok=True)
         out_net10 = Path("/tmp/out-net10")
         import shutil
@@ -893,7 +893,7 @@ def phase2(matched):
     stp, sres_probe, _ = http("GET", "/TRSub/Lyrics/Sources?probe=true", token=admin_token, timeout=30)
     write_json("e1_lyrics_sources_endpoint.json", {"userHttp": st, "userResponse": sres, "probeHttp": stp, "probeResponse": sres_probe})
     sources_count = len((sres or {}).get("sources") or []) if isinstance(sres, dict) else 0
-    save_step("lyrics_sources_endpoint", st == 200 and sources_count == 5, f"GET /TRSub/Lyrics/Sources → {sources_count} kaynak döndü (normal kullanıcı HTTP {st})")
+    save_step("lyrics_sources_endpoint", st == 200 and sources_count == 10, f"GET /TRSub/Lyrics/Sources → {sources_count} kaynak döndü (normal kullanıcı HTTP {st})")
 
     # 3) Normal kullanıcı yetkileri: kullanıcı uçları 200, admin uçları 403
     mid = matched[0]["Id"]
@@ -951,7 +951,7 @@ def phase2(matched):
               f"Standart Jellyfin akışı: RemoteSearch={bridge_log['count']} sonuç, indirme HTTP {bridge_log.get('downloadHttp')} ({bridge_log.get('downloadLinesCount')} satır), GET /Audio/{{id}}/Lyrics HTTP {st_getl} ({len(lines_std)} satır), .lrc sidecar={lrc_files[:3]}")
 
     # ---- Item 2 doğrulaması: sources her zaman 5 kaynak & allOrder sırası ----
-    five_sources = ["lrclib", "netease", "kugou", "genius", "musixmatch"]
+    five_sources = ["lrclib", "simpmusic", "netease", "kugou", "qq", "petitlyrics", "lyricsovh", "lyrist", "genius", "musixmatch"]
     order_ok_all = True
     sample_sources_shapes = []
     for title, pack in sources_all.items():
@@ -961,22 +961,22 @@ def phase2(matched):
         for pr in packs_to_check:
             srcs = pr.get("sources") or []
             names = [s.get("source") for s in srcs if isinstance(s, dict)]
-            if len(srcs) != 5 or sorted(names) != sorted(five_sources):
+            if len(srcs) != 10 or sorted(names) != sorted(five_sources):
                 order_ok_all = False
             if pr is pack:
                 sample_sources_shapes = srcs
     # Kapalı (DisabledLyricsProviders) kaynak da listede kalmalı ve status="off", enabled=False olmalı
-    apply_cfg_dis = http("POST", "/TRSub/Config", body={"DisabledLyricsProviders": "musixmatch", "LyricsProviderOrder": "lrclib,netease,kugou,genius,musixmatch"}, token=admin_token)
+    apply_cfg_dis = http("POST", "/TRSub/Config", body={"DisabledLyricsProviders": "musixmatch", "LyricsProviderOrder": "lrclib,simpmusic,netease,kugou,qq,petitlyrics,lyricsovh,lyrist,genius,musixmatch"}, token=admin_token)
     st_off, res_off, _ = http("GET", f"/TRSub/Lyrics/{mid}", token=music_token, timeout=45)
-    http("POST", "/TRSub/Config", body={"DisabledLyricsProviders": "", "LyricsProviderOrder": "lrclib,netease,kugou,genius,musixmatch"}, token=admin_token)
+    http("POST", "/TRSub/Config", body={"DisabledLyricsProviders": "", "LyricsProviderOrder": "lrclib,simpmusic,netease,kugou,qq,petitlyrics,lyricsovh,lyrist,genius,musixmatch"}, token=admin_token)
     mus_entry = None
     off_list = res_off.get("sources") if isinstance(res_off, dict) else []
     if isinstance(off_list, list):
         mus_entry = next((x for x in off_list if x.get("source") == "musixmatch"), None)
-    off_ok = st_off == 200 and isinstance(off_list, list) and len(off_list) == 5 and mus_entry is not None and mus_entry.get("status") == "off" and mus_entry.get("enabled") is False
+    off_ok = st_off == 200 and isinstance(off_list, list) and len(off_list) == 10 and mus_entry is not None and mus_entry.get("status") == "off" and mus_entry.get("enabled") is False
     write_json("e1_sources_five_and_off.json", {"sampleSources": sample_sources_shapes, "disabledMusixmatchResponse": {"http": st_off, "sources": off_list}})
     save_step("lyrics_response_always_five_sources", order_ok_all and off_ok,
-              f"Tüm /TRSub/Lyrics yanıtlarında (tümü ve ?source= tek kaynak) sources 5 kaynağı içeriyor (doğrulandı={order_ok_all}); DisabledLyricsProviders ile kapatılan musixmatch status=off & enabled=false (doğrulandı={off_ok}, HTTP {st_off})")
+              f"Tüm /TRSub/Lyrics yanıtlarında (tümü ve ?source= tek kaynak) sources 10 kaynağı içeriyor (doğrulandı={order_ok_all}); DisabledLyricsProviders ile kapatılan musixmatch status=off & enabled=false (doğrulandı={off_ok}, HTTP {st_off})")
 
     # ---- Genius (lyrics.ovh yedeğiyle gerçek düz metin) ve Musixmatch (dürüst risk) kanıtı ----
     g_pack = None
@@ -1314,7 +1314,7 @@ def phase3():
     # DisabledProviders whitelist'i (16 altyazı) karıştırılmıyor kontrolü:
     st_bad, body_bad, _ = apply_config({"DisabledProviders": "lrclib,netease"})
     st_ok_mix, body_ok_mix, _ = apply_config({"DisabledLyricsProviders": "musixmatch", "LyricsProviderOrder": "kugou,lrclib,netease,genius,musixmatch"})
-    apply_config({"DisabledLyricsProviders": "", "LyricsProviderOrder": "lrclib,netease,kugou,genius,musixmatch"})
+    apply_config({"DisabledLyricsProviders": "", "LyricsProviderOrder": "lrclib,simpmusic,netease,kugou,qq,petitlyrics,lyricsovh,lyrist,genius,musixmatch"})
     save_step("lyrics_settings_separated", st_bad == 400 and st_ok_mix == 200,
               f"DisabledProviders'a söz kaynağı göndermek reddedildi (HTTP {st_bad}, beklenen 400); DisabledLyricsProviders ayrı çalıştı (HTTP {st_ok_mix})")
 

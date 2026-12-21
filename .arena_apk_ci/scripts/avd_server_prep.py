@@ -74,7 +74,7 @@ def build_and_install_plugin():
     if r.returncode != 0:
         return False
 
-    pdir = m.JF_LIVE / "data" / "plugins" / "TRSub_1.4.0"
+    pdir = m.JF_LIVE / "data" / "plugins" / "TRSub_1.4.12"
     pdir.mkdir(parents=True, exist_ok=True)
     for dll in sorted(out_dir.glob("*.dll")):
         (pdir / dll.name).write_bytes(dll.read_bytes())
