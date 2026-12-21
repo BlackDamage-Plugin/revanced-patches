@@ -144,69 +144,104 @@ def find_jellyfin_bin_and_web():
 
 
 def install_jellyfin():
-    run("sudo systemctl stop jellyfin.service", timeout=60)
-    run("sudo systemctl disable jellyfin.service", timeout=60)
-    # runner üzerinde 8096 portunu işgal eden bir şey var mı?
+    run("sudo systemctl stop jellyfin.service || true", timeout=60)
+    run("sudo systemctl disable jellyfin.service || true", timeout=60)
     run("sudo fuser -k 8096/tcp || true")
 
+    repo_root = "https://repo.jellyfin.org/ubuntu"
+    pkgs_local = Path("/tmp/jf-Packages")
+    got_packages = False
+    for purl in [
+        f"{repo_root}/dists/noble/main/binary-amd64/Packages",
+        f"{repo_root}/dists/noble/main/binary-amd64/Packages.gz",
+    ]:
+        r = run(f"curl -A 'Debian APT-HTTP/1.3 (2.7.14)' -fsSL --max-time 60 '{purl}' -o '{pkgs_local}'", timeout=90)
+        log(f"Packages indirme ({purl}) rc={r.returncode}")
+        if r.returncode == 0 and pkgs_local.exists() and pkgs_local.stat().st_size > 1000:
+            raw = pkgs_local.read_bytes()
+            if purl.endswith(".gz"):
+                import gzip
+                try:
+                    raw = gzip.decompress(raw)
+                    pkgs_local.write_bytes(raw)
+                except Exception as ex:
+                    log(f"gzip çözümlenemedi: {ex}")
+                    continue
+            got_packages = True
+            break
+
+    stanzas = []
+    if got_packages:
+        txt = pkgs_local.read_text(encoding="utf-8", errors="replace")
+        for block in txt.split("\n\n"):
+            st = {}
+            for line in block.splitlines():
+                if ": " in line and not line.startswith(" "):
+                    k, v = line.split(": ", 1)
+                    st[k.strip()] = v.strip()
+            if st.get("Package"):
+                stanzas.append(st)
+
+    srv_st = [x for x in stanzas if x.get("Package") == "jellyfin-server" and "12.4" in x.get("Version", "")]
+    srv_st.sort(key=lambda x: (1 if "ubu2404" in x.get("Version", "") else 0, x.get("Version", "")), reverse=True)
+    web_st = [x for x in stanzas if x.get("Package") == "jellyfin-web" and "12.4" in x.get("Version", "")]
+    write_json("jellyfin_pool_list.json", [
+        {"package": x.get("Package"), "version": x.get("Version"), "filename": x.get("Filename")}
+        for x in (srv_st + web_st)
+    ])
+
     urls = {}
-    pool_base = "https://repo.jellyfin.org/ubuntu/pool/main/j/"
-    for sub in ["jellyfin/", "jellyfin-server/", "jellyfin-web/"]:
-        st, body, _ = http("GET", pool_base + sub, timeout=30)
-        if st != 200:
-            log(f"pool {sub} HTTP {st}")
-            continue
-        hrefs = re.findall(r'href="([^"]+\.deb)"', body)
-        log(f"{sub}: {len(hrefs)} deb adayı listelendi")
-        for h in hrefs:
-            name = os.path.basename(h)
-            if "12.4" not in name:
-                continue
-            if "ubu2404" not in name and "noble" not in name:
-                continue
-            if "server" in name and name.endswith("amd64.deb") and "web" not in name:
-                urls["server"] = pool_base + sub + h
-            elif "web" in name and "server" not in name and "ffmpeg" not in name and ("all.deb" in name or "amd64.deb" in name):
-                urls.setdefault("web", pool_base + sub + h)
+    if srv_st:
+        chosen_srv = srv_st[0]
+        sver = chosen_srv.get("Version")
+        fn = chosen_srv.get("Filename", "")
+        urls["server"] = f"{repo_root}/" + fn.lstrip("/") if fn else ""
+        w_match = [x for x in web_st if x.get("Version") == sver] or web_st
+        if w_match:
+            wfn = w_match[0].get("Filename", "")
+            if wfn:
+                urls["web"] = f"{repo_root}/" + wfn.lstrip("/")
 
-    # Eğer 12.4 birebir listede yoksa mevcut 12.x kararlılarını veya tüm listeyi raporla
-    if "server" not in urls:
-        st, body, _ = http("GET", pool_base + "jellyfin/", timeout=30)
-        all_debs = re.findall(r'href="([^"]+\.deb)"', body)
-        write_json("jellyfin_pool_list.json", all_debs[-200:])
-        log("ERROR: jellyfin-server 12.4+ubu2404 paketi pool'da bulunamadı! Mevcut sonlar: " + str([d for d in all_debs[-25:]]))
-        # Diğer olası pool dizinini de dene
-        st2, body2, _ = http("GET", pool_base + "jellyfin-server/", timeout=30)
-        if st2 == 200:
-            for h in re.findall(r'href="([^"]+\.deb)"', body2):
-                if "12.4" in h and h.endswith("amd64.deb") and "ubu2404" in h:
-                    urls["server"] = pool_base + "jellyfin-server/" + h
-        save_step("install_jellyfin", False, "12.4 jellyfin-server .deb pool'da bulunamadı")
-        return False
+    # Yedek doğrudan 12.4+ubu2404 adayları (probe5 kanıtlı pool yolu)
+    if not urls.get("server"):
+        urls["server"] = f"{repo_root}/pool/main/j/jellyfin/jellyfin-server_12.4+ubu2404_amd64.deb"
+    if not urls.get("web"):
+        urls["web"] = f"{repo_root}/pool/main/j/jellyfin/jellyfin-web_12.4+ubu2404_all.deb"
 
+    log(f"Kurulacak .deb URL'leri: {urls}")
     debs_dir = Path("/tmp/jf-debs")
     debs_dir.mkdir(parents=True, exist_ok=True)
     deb_paths = []
-    for key, url in urls.items():
+    for key in ("server", "web"):
+        url = urls.get(key)
+        if not url:
+            continue
         dest = debs_dir / os.path.basename(url)
-        log(f"İndiriliyor: {url}")
-        r = run(f"curl -fsSL --retry 3 '{url}' -o '{dest}'", timeout=300)
+        r = run(f"curl -A 'Debian APT-HTTP/1.3 (2.7.14)' -fsSL --retry 3 --max-time 300 '{url}' -o '{dest}'", timeout=320)
         if r.returncode != 0:
             save_step("install_jellyfin", False, f"İndirme başarısız ({key}): {url} -> {r.stderr[-300:]}")
             return False
         deb_paths.append(str(dest))
 
     run("sudo apt-get update -qq", timeout=300)
-    p = run("sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends " + " ".join(f"'{x}'" for x in deb_paths), timeout=600)
+    deb_args = " ".join(f"'{x}'" for x in deb_paths)
+    p = run(f"sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends {deb_args}", timeout=600)
     (OUT_DIR / "apt-install.log").write_text(p.stdout[-15000:] + "\n--- STDERR ---\n" + p.stderr[-8000:], encoding="utf-8")
     if p.returncode != 0:
-        save_step("install_jellyfin", False, f"apt-get install başarısız rc={p.returncode}", {"stderr": p.stderr[-500:]})
-        return False
+        log("apt-get install hata verdi, dpkg + apt-get -f yedeği deneniyor")
+        p2 = run(f"sudo dpkg -i {deb_args} || true", timeout=300)
+        p3 = run("sudo DEBIAN_FRONTEND=noninteractive apt-get install -f -y --no-install-recommends", timeout=600)
+        with (OUT_DIR / "apt-install.log").open("a", encoding="utf-8") as f:
+            f.write("\n--- dpkg ---\n" + p2.stdout[-8000:] + "\n" + p2.stderr[-4000:])
+            f.write("\n--- apt -f ---\n" + p3.stdout[-8000:] + "\n" + p3.stderr[-4000:])
+        if p3.returncode != 0:
+            save_step("install_jellyfin", False, f"apt-get install başarısız rc={p.returncode}, apt -f rc={p3.returncode}")
+            return False
 
     bin_path, web_dir = find_jellyfin_bin_and_web()
     write_json("jellyfin_paths.json", {"bin": bin_path, "web": web_dir, "urls": urls})
     ok = bin_path is not None and Path(bin_path).exists()
-    save_step("install_jellyfin", ok, f"bin={bin_path}, web={web_dir}")
+    save_step("install_jellyfin", ok, f"bin={bin_path}, web={web_dir}, urls={urls}")
     return ok
 
 
@@ -225,7 +260,6 @@ def start_jellyfin(label):
         "--logdir", str(JF_LIVE / "log"),
         "--webdirpath", web_dir or "/usr/share/jellyfin-web",
         "--noupdatecheck",
-        "--noautorunwebapp",
     ]
     f = open(f"/tmp/jellyfin-{label}.stdout.log", "w")
     proc = subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT, cwd="/tmp", start_new_session=True)
@@ -236,6 +270,7 @@ def start_jellyfin(label):
         st, body, _ = http("GET", "/System/Info/Public", timeout=4)
         if st == 200:
             log(f"Jellyfin canlı ({label}): {body if isinstance(body, str) else body.get('Version')}")
+            write_json(f"jellyfin_server_info_{label}.json", body if isinstance(body, (dict, list)) else {"raw": body})
             return True
         time.sleep(2)
     log("Jellyfin 180 sn içinde açılmadı! Son loglar:")
@@ -273,10 +308,18 @@ def authenticate(user, password):
 
 def phase1():
     global admin_token
+    if not (OUT_DIR / "jellyfin_paths.json").exists():
+        save_step("jellyfin_start_wizard", False, "jellyfin_paths.json yok — install_jellyfin başarısız olduğu için canlı başlatma atlandı")
+        return False
     if not start_jellyfin("wizard"):
         save_step("jellyfin_start_wizard", False, "Jellyfin wizard başlangıcı zaman aşımına uğradı")
         return False
-    save_step("jellyfin_start_wizard", True, "Jellyfin 12.4 localhost:8096 üzerinde başladı")
+    jver = None
+    st_v, body_v, _ = http("GET", "/System/Info/Public")
+    if st_v == 200 and isinstance(body_v, dict):
+        jver = body_v.get("Version")
+    ver_ok = bool(jver) and str(jver).startswith("12.4")
+    save_step("jellyfin_start_wizard", ver_ok, f"Jellyfin {jver} localhost:8096 üzerinde başladı (hedef 12.4 doğrulandı={ver_ok})")
 
     http("POST", "/Startup/Configuration", body={
         "UICulture": "en-US", "MetadataCountryCode": "US", "PreferredMetadataLanguage": "en",
@@ -399,6 +442,18 @@ def prepare_music():
     st, body, _ = http("POST", f"/Library/VirtualFolders?name=Muzik&collectionType=music&{paths_param}&refreshLibrary=true", token=admin_token)
     log(f"VirtualFolders POST HTTP {st}: {str(body)[:200]}")
     http("POST", "/Library/Refresh", token=admin_token)
+    time.sleep(2)
+    st_vf, vf_list, _ = http("GET", "/Library/VirtualFolders", token=admin_token)
+    if st_vf == 200 and isinstance(vf_list, list):
+        for vf in vf_list:
+            if vf.get("Name") == "Muzik" or vf.get("CollectionType") == "music":
+                vf_id = vf.get("ItemId") or vf.get("itemId")
+                opts = dict(vf.get("LibraryOptions") or vf.get("libraryOptions") or {})
+                opts["SaveLyricsWithMedia"] = True
+                opts["Enabled"] = True
+                st_lo, _, _ = http("POST", "/Library/VirtualFolders/LibraryOptions", body={"Id": vf_id, "LibraryOptions": opts}, token=admin_token)
+                log(f"SaveLyricsWithMedia=true ayarı HTTP {st_lo} (vf_id={vf_id})")
+                break
 
     items = []
     deadline = time.time() + 90
@@ -449,6 +504,16 @@ def prepare_music():
     save_step("music_library", len(matched) >= 1, f"Kütüphanede {len(matched)} test şarkısı oluşturuldu: {[m['Name'] for m in matched]}",
               {"items": matched})
     return matched
+
+
+def dto_lines(body):
+    if not isinstance(body, dict):
+        return []
+    for k in ("Lyrics", "lyrics", "Lines", "lines"):
+        v = body.get(k)
+        if isinstance(v, list):
+            return v
+    return []
 
 
 def summarize_lyric_resp(res, limit_lines=8):
@@ -551,14 +616,31 @@ def phase2(matched):
     st_r, rem_list, _ = http("GET", f"/Audio/{mid}/RemoteSearch/Lyrics", token=admin_token, timeout=60)
     bridge_log = {"remoteSearchHttp": st_r, "count": len(rem_list) if isinstance(rem_list, list) else -1}
     if isinstance(rem_list, list) and len(rem_list) > 0:
-        bridge_log["firstRemote"] = {k: rem_list[0].get(k) for k in list(rem_list[0].keys()) if k != "Lyrics"}
+        bridge_log["firstRemote"] = {k: rem_list[0].get(k) for k in list(rem_list[0].keys()) if k != "Lyrics" and k != "lyrics"}
         lid = rem_list[0].get("Id") or ""
+        bridge_log["remoteIdHasUnderscoreInOurPart"] = "_" in str(lid).split("_", 1)[-1]
         st_dl, dl_body, _ = http("POST", f"/Audio/{mid}/RemoteSearch/Lyrics/{urllib.parse.quote(str(lid), safe='')}", token=admin_token, timeout=60)
         bridge_log["downloadHttp"] = st_dl
-        lines_dl = (dl_body.get("Lines") or dl_body.get("lines") or []) if isinstance(dl_body, dict) else []
+        lines_dl = dto_lines(dl_body)
         bridge_log["downloadLinesCount"] = len(lines_dl)
-    st_getl, getl_body, _ = http("GET", f"/Audio/{mid}/Lyrics", token=admin_token, timeout=30)
-    lines_std = (getl_body.get("Lines") or getl_body.get("lines") or []) if isinstance(getl_body, dict) else []
+        bridge_log["downloadSample"] = lines_dl[:4]
+
+    # QueueRefresh / MediaInfo sidecar (.lrc) algılama taraması için gerçek ucu poll et
+    lines_std = []
+    st_getl = 0
+    getl_body = None
+    dl_deadline = time.time() + 32
+    refreshed_once = False
+    while time.time() < dl_deadline:
+        st_getl, getl_body, _ = http("GET", f"/Audio/{mid}/Lyrics", token=admin_token, timeout=20)
+        lines_std = dto_lines(getl_body)
+        if st_getl == 200 and len(lines_std) > 0:
+            break
+        if not refreshed_once and dl_deadline - time.time() < 24:
+            http("POST", f"/Items/{mid}/Refresh?MetadataRefreshMode=FullRefresh&ImageRefreshMode=None&ReplaceAllMetadata=false", token=admin_token, timeout=60)
+            refreshed_once = True
+        time.sleep(2)
+
     bridge_log["getLyricsHttp"] = st_getl
     bridge_log["getLyricsCount"] = len(lines_std)
     bridge_log["getLyricsSample"] = lines_std[:4] if isinstance(lines_std, list) else str(lines_std)[:200]
@@ -569,9 +651,81 @@ def phase2(matched):
     lrc_files = run("find /tmp/music-lib /tmp/jf-live/data -name '*.lrc' 2>/dev/null").stdout.splitlines()
     bridge_log["lrcSidecarFiles"] = lrc_files[:10]
     write_json("e2_standard_lyric_bridge.json", bridge_log)
-    bridge_ok = (bridge_log.get("downloadLinesCount", 0) > 0 and st_getl == 200 and len(lines_std) > 0) or (st_getl == 200 and len(lines_std) > 0 and len(lrc_files) > 0)
+    bridge_ok = (bridge_log.get("downloadLinesCount", 0) > 0 and st_getl == 200 and len(lines_std) > 0)
     save_step("standard_lyrics_flow", bridge_ok,
-              f"Standart Jellyfin akışı: RemoteSearch={bridge_log['count']} sonuç, indirme HTTP {bridge_log.get('downloadHttp')} ({bridge_log.get('downloadLinesCount')} satır), GET /Audio/{'{id}'}/Lyrics HTTP {st_getl} ({len(lines_std)} satır), .lrc sidecar={lrc_files[:3]}")
+              f"Standart Jellyfin akışı: RemoteSearch={bridge_log['count']} sonuç, indirme HTTP {bridge_log.get('downloadHttp')} ({bridge_log.get('downloadLinesCount')} satır), GET /Audio/{{id}}/Lyrics HTTP {st_getl} ({len(lines_std)} satır), .lrc sidecar={lrc_files[:3]}")
+
+    # ---- Item 2 doğrulaması: sources her zaman 5 kaynak & allOrder sırası ----
+    five_sources = ["lrclib", "netease", "kugou", "genius", "musixmatch"]
+    order_ok_all = True
+    sample_sources_shapes = []
+    for title, pack in sources_all.items():
+        if title.startswith("_") or not isinstance(pack, dict):
+            continue
+        packs_to_check = [pack] + list((pack.get("perSource") or {}).values())
+        for pr in packs_to_check:
+            srcs = pr.get("sources") or []
+            names = [s.get("source") for s in srcs if isinstance(s, dict)]
+            if len(srcs) != 5 or sorted(names) != sorted(five_sources):
+                order_ok_all = False
+            if pr is pack:
+                sample_sources_shapes = srcs
+    # Kapalı (DisabledLyricsProviders) kaynak da listede kalmalı ve status="off", enabled=False olmalı
+    apply_cfg_dis = http("POST", "/TRSub/Config", body={"DisabledLyricsProviders": "musixmatch", "LyricsProviderOrder": "lrclib,netease,kugou,genius,musixmatch"}, token=admin_token)
+    st_off, res_off, _ = http("GET", f"/TRSub/Lyrics/{mid}", token=music_token, timeout=45)
+    http("POST", "/TRSub/Config", body={"DisabledLyricsProviders": "", "LyricsProviderOrder": "lrclib,netease,kugou,genius,musixmatch"}, token=admin_token)
+    mus_entry = None
+    off_list = res_off.get("sources") if isinstance(res_off, dict) else []
+    if isinstance(off_list, list):
+        mus_entry = next((x for x in off_list if x.get("source") == "musixmatch"), None)
+    off_ok = st_off == 200 and isinstance(off_list, list) and len(off_list) == 5 and mus_entry is not None and mus_entry.get("status") == "off" and mus_entry.get("enabled") is False
+    write_json("e1_sources_five_and_off.json", {"sampleSources": sample_sources_shapes, "disabledMusixmatchResponse": {"http": st_off, "sources": off_list}})
+    save_step("lyrics_response_always_five_sources", order_ok_all and off_ok,
+              f"Tüm /TRSub/Lyrics yanıtlarında (tümü ve ?source= tek kaynak) sources 5 kaynağı içeriyor (doğrulandı={order_ok_all}); DisabledLyricsProviders ile kapatılan musixmatch status=off & enabled=false (doğrulandı={off_ok}, HTTP {st_off})")
+
+    # ---- Genius (lyrics.ovh yedeğiyle gerçek düz metin) ve Musixmatch (dürüst risk) kanıtı ----
+    g_pack = None
+    m_pack = None
+    for title, pack in sources_all.items():
+        if title.startswith("_") or not isinstance(pack, dict):
+            continue
+        ps = pack.get("perSource") or {}
+        cand_g = ps.get("genius") or {}
+        if cand_g.get("ok") or cand_g.get("synced") is False and cand_g.get("totalLines", 0) > 0:
+            for sitem in cand_g.get("sources") or []:
+                if sitem.get("source") == "genius" and sitem.get("status") == "ok":
+                    g_pack = cand_g
+                    break
+        if g_pack is not None:
+            g_track = title
+            break
+    if g_pack is None:
+        g_track = next((t for t in sources_all if not t.startswith("_")), "")
+        g_pack = (sources_all.get(g_track, {}).get("perSource", {}) or {}).get("genius") or {}
+    g_sources = g_pack.get("sources") or []
+    g_sitem = next((x for x in g_sources if x.get("source") == "genius"), {}) if isinstance(g_sources, list) else {}
+    g_lines = g_pack.get("sampleLines") or []
+    g_ok_flag = (
+        g_pack.get("http") == 200 and g_sitem.get("status") == "ok" and (g_sitem.get("lineCount") or 0) > 0
+        and g_sitem.get("synced") is False
+        and (not g_lines or all(l.get("timeMs") is None for l in g_lines))
+    )
+    m_statuses = []
+    for title, pack in sources_all.items():
+        if title.startswith("_") or not isinstance(pack, dict):
+            continue
+        for sitem in (pack.get("sources") or []):
+            if isinstance(sitem, dict) and sitem.get("source") == "musixmatch":
+                m_statuses.append(sitem)
+    m_all_risk = bool(m_statuses) and all(x.get("status") == "risk" and x.get("detail") for x in m_statuses)
+    write_json("e1_genius_and_musixmatch_evidence.json", {
+        "genius": {"track": g_track, "status": g_sitem.get("status"), "detail": g_sitem.get("detail"),
+                   "synced": g_sitem.get("synced"), "lineCount": g_sitem.get("lineCount"),
+                   "sampleLines": g_lines, "selectedSource": g_pack.get("selectedSource")},
+        "musixmatchSamples": m_statuses[:3],
+    })
+    save_step("genius_ok_lyrics_ovh_and_musixmatch_risk", g_ok_flag and m_all_risk,
+              f"Genius canlı durumu {g_sitem.get('status')} ({g_sitem.get('lineCount')} satır, synced={g_sitem.get('synced')}, detail={str(g_sitem.get('detail'))[:180]}); Musixmatch tüm sorgularda dürüst risk (doğrulandı={m_all_risk})")
     return True
 
 
@@ -868,6 +1022,53 @@ def phase3():
     apply_config({"DisabledLyricsProviders": "", "LyricsProviderOrder": "lrclib,netease,kugou,genius,musixmatch"})
     save_step("lyrics_settings_separated", st_bad == 400 and st_ok_mix == 200,
               f"DisabledProviders'a söz kaynağı göndermek reddedildi (HTTP {st_bad}, beklenen 400); DisabledLyricsProviders ayrı çalıştı (HTTP {st_ok_mix})")
+
+    # ---- Item 4 testi: lines boşsa itemId'den çöz + provider/model/style override kopyası + cache ayrımı ----
+    music_list = json.loads((OUT_DIR / "music_items.json").read_text(encoding="utf-8")) if (OUT_DIR / "music_items.json").exists() else []
+    real_mid = music_list[0]["Id"] if music_list else None
+    it4_ok = False
+    it4_detail = "music_items.json boş — itemId fallback testi yapılamadı"
+    if real_mid:
+        apply_config({"TranslateProvider": "openai", "TranslateModel": "cfg-model-x", "TranslateStyle": "lyric",
+                      "TranslateBaseUrl": f"{mock_base}/v1/item4-base", "TranslateApiKey": OPENAI_COMPAT_SECRET})
+        with MOCK.lock:
+            b_a = MOCK.total
+        st_a, r_a, _ = http("POST", "/TRSub/Lyrics/Translate", body={
+            "itemId": real_mid, "provider": "openrouter", "model": "override-model-xyz", "style": "poetic", "targetLang": "tr",
+        }, token=admin_token, timeout=90)
+        with MOCK.lock:
+            a_a = MOCK.total
+        with MOCK.lock:
+            b_w = MOCK.total
+        st_w, r_w, _ = http("POST", "/TRSub/Lyrics/Translate", body={
+            "itemId": real_mid, "provider": "openrouter", "model": "override-model-xyz", "style": "poetic", "targetLang": "tr",
+        }, token=admin_token, timeout=60)
+        with MOCK.lock:
+            a_w = MOCK.total
+        # Sadece style farklıysa cache hit olmamalı!
+        with MOCK.lock:
+            b_s = MOCK.total
+        st_s, r_s, _ = http("POST", "/TRSub/Lyrics/Translate", body={
+            "itemId": real_mid, "provider": "openrouter", "model": "override-model-xyz", "style": "literal", "targetLang": "tr",
+        }, token=admin_token, timeout=60)
+        with MOCK.lock:
+            a_s = MOCK.total
+
+        lines_a = r_a.get("lines") or [] if isinstance(r_a, dict) else []
+        tms_a = [l.get("timeMs") for l in lines_a]
+        times_present = len(lines_a) > 0 and all(t is not None for t in tms_a)
+        ok_a = (st_a == 200 and isinstance(r_a, dict) and r_a.get("ok") and r_a.get("provider") == "openrouter"
+                and r_a.get("model") == "override-model-xyz" and not r_a.get("fromCache") and times_present
+                and (a_a - b_a) > 0)
+        ok_w = st_w == 200 and isinstance(r_w, dict) and r_w.get("fromCache") is True and (a_w - b_w) == 0 and [l.get("timeMs") for l in (r_w.get("lines") or [])] == tms_a
+        ok_s = st_s == 200 and isinstance(r_s, dict) and r_s.get("ok") and r_s.get("fromCache") is False and (a_s - b_s) > 0
+        it4_ok = ok_a and ok_w and ok_s
+        it4_detail = (f"itemId satır çözümü {len(lines_a)} satır timeMs korundu={times_present}; override provider={r_a.get('provider') if isinstance(r_a, dict) else None}/"
+                      f"model={r_a.get('model') if isinstance(r_a, dict) else None}; cold mock={(a_a - b_a)}, warm={a_w - b_w} (fromCache={r_w.get('fromCache') if isinstance(r_w, dict) else None}), "
+                      f"style override'a geçince mock={(a_s - b_s)} (fromCache={r_s.get('fromCache') if isinstance(r_s, dict) else None}); flags=({ok_a},{ok_w},{ok_s})")
+        write_json("item4_itemid_and_overrides.json", {"cold": r_a, "warmFromCache": r_w.get("fromCache") if isinstance(r_w, dict) else None, "styleChangedFromCache": r_s.get("fromCache") if isinstance(r_s, dict) else None})
+    apply_config({"TranslateProvider": "gemini", "TranslateModel": "", "TranslateStyle": "lyric", "TranslateBaseUrl": "", "TranslateApiKey": ""})
+    save_step("translate_itemId_fallback_and_overrides", it4_ok, it4_detail)
 
     srv.shutdown()
     write_json("e1_e4_summary.json", summary)
