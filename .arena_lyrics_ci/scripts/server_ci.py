@@ -88,6 +88,19 @@ def run(cmd, timeout=300, check=False):
     return p
 
 
+def get_ci(d, *keys, default=None):
+    if not isinstance(d, dict):
+        return default
+    for k in keys:
+        if k in d and d[k] is not None:
+            return d[k]
+    lowered = {str(k).lower(): v for k, v in d.items()}
+    for k in keys:
+        if k.lower() in lowered and lowered[k.lower()] is not None:
+            return lowered[k.lower()]
+    return default
+
+
 def write_json(name, data):
     p = OUT_DIR / name
     p.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -295,7 +308,7 @@ def start_jellyfin(label):
             break
         st, body, _ = http("GET", "/System/Info/Public", timeout=4)
         if st == 200:
-            log(f"Jellyfin canlı ({label}): {body if isinstance(body, str) else body.get('Version')}")
+            log(f"Jellyfin canlı ({label}): {body if isinstance(body, str) else (body.get('Version') or body.get('version'))}")
             write_json(f"jellyfin_server_info_{label}.json", body if isinstance(body, (dict, list)) else {"raw": body})
             return True
         time.sleep(2)
@@ -343,10 +356,16 @@ def stop_jellyfin():
 
 
 def authenticate(user, password):
-    st, body, _ = http("POST", "/Users/AuthenticateByName", body={"Username": user, "Password": password},
+    # Jellyfin 12.4: AuthenticateUserByName DTO alanları Username + Pw; eski "Password" alanı null kalıyordu.
+    # Her iki yazımı da göndermek güvenli (DTO dışı alanlar yok sayılır).
+    st, body, _ = http("POST", "/Users/AuthenticateByName",
+                       body={"Username": user, "username": user, "Pw": password, "pw": password,
+                             "Password": password, "password": password},
                        headers={"Authorization": AUTH_HEADER}, timeout=20)
     if st == 200 and isinstance(body, dict):
-        return body.get("AccessToken"), (body.get("User") or {}).get("Id")
+        token = get_ci(body, "AccessToken", "accessToken")
+        user_obj = get_ci(body, "User", "user", default={}) or {}
+        return token, get_ci(user_obj, "Id", "id")
     return None, None
 
 
@@ -361,18 +380,35 @@ def phase1():
     jver = None
     st_v, body_v, _ = http("GET", "/System/Info/Public")
     if st_v == 200 and isinstance(body_v, dict):
-        jver = body_v.get("Version")
+        jver = body_v.get("Version") or body_v.get("version")
     ver_ok = bool(jver) and str(jver).startswith("12.4")
     save_step("jellyfin_start_wizard", ver_ok, f"Jellyfin {jver} localhost:8096 üzerinde başladı (hedef 12.4 doğrulandı={ver_ok})")
 
-    http("POST", "/Startup/Configuration", body={
+    wizard_flow = {}
+    st_cfg, _, _ = http("POST", "/Startup/Configuration", body={
         "UICulture": "en-US", "MetadataCountryCode": "US", "PreferredMetadataLanguage": "en",
+        "uiCulture": "en-US", "metadataCountryCode": "US", "preferredMetadataLanguage": "en",
     })
+    wizard_flow["postConfigurationHttp"] = st_cfg
     st, ubody, _ = http("GET", "/Startup/User")
+    wizard_flow["getUserHttp"] = st
+    if isinstance(ubody, dict):
+        wizard_flow["getUserName"] = get_ci(ubody, "Name", "name")
     if st != 200:
-        http("GET", "/Startup/FirstUser")
-    http("POST", "/Startup/User", body={"Name": ADMIN_NAME, "Password": ADMIN_PASS})
-    http("POST", "/Startup/Complete")
+        st_fu, ubody_fu, _ = http("GET", "/Startup/FirstUser")
+        wizard_flow["getFirstUserHttp"] = st_fu
+        if isinstance(ubody_fu, dict):
+            wizard_flow["getUserName"] = get_ci(ubody_fu, "Name", "name")
+    st_su, su_body, _ = http("POST", "/Startup/User",
+                             body={"Name": ADMIN_NAME, "name": ADMIN_NAME,
+                                   "Password": ADMIN_PASS, "password": ADMIN_PASS})
+    wizard_flow["postUserHttp"] = st_su
+    wizard_flow["postUserBody"] = str(su_body)[:300]
+    st_sc, sc_body, _ = http("POST", "/Startup/Complete")
+    wizard_flow["postCompleteHttp"] = st_sc
+    wizard_flow["postCompleteBody"] = str(sc_body)[:300]
+    write_json("wizard_flow.json", wizard_flow)
+    log(f"Wizard akışı: {wizard_flow}")
 
     # Startup/Complete sonrası server kısa süre yeniden başlatılabilir
     time.sleep(5)
@@ -384,12 +420,24 @@ def phase1():
         time.sleep(2)
 
     if not admin_token:
-        (OUT_DIR / "startup_error.log").write_text("Auth başarısız", encoding="utf-8")
-        save_step("wizard_auth", False, "Admin token alınamadı")
+        st_diag, body_diag, _ = http("POST", "/Users/AuthenticateByName",
+                                     body={"Username": ADMIN_NAME, "username": ADMIN_NAME,
+                                           "Pw": ADMIN_PASS, "pw": ADMIN_PASS,
+                                           "Password": ADMIN_PASS, "password": ADMIN_PASS},
+                                     headers={"Authorization": AUTH_HEADER}, timeout=20)
+        diag_token = get_ci(body_diag, "AccessToken", "accessToken") if isinstance(body_diag, dict) else None
+        (OUT_DIR / "startup_error.log").write_text(
+            f"Auth başarısız; diagnostic HTTP {st_diag}: {str(body_diag)[:800]}", encoding="utf-8")
+        if diag_token:
+            admin_token = diag_token
+    if not admin_token:
+        save_step("wizard_auth", False, "Admin token alınamadı (bkz. startup_error.log / wizard_flow.json)")
         return False
 
     # Müzik kullanıcısı (SubtitleManagement yetkisi YOK — normal kullanıcı!)
-    st_mu, body_mu, _ = http("POST", "/Users/New", body={"Name": MUSIC_NAME, "Password": MUSIC_PASS}, token=admin_token)
+    st_mu, body_mu, _ = http("POST", "/Users/New",
+                             body={"Name": MUSIC_NAME, "name": MUSIC_NAME,
+                                   "Password": MUSIC_PASS, "password": MUSIC_PASS}, token=admin_token)
     log(f"Normal kullanıcı oluşturma HTTP {st_mu}")
     save_step("wizard_auth", True, "Admin oluşturuldu, normal kullanıcı (SubtitleManagement yetkisiz) hazırlanıyor")
     stop_jellyfin()
@@ -492,12 +540,13 @@ def prepare_music():
     st_vf, vf_list, _ = http("GET", "/Library/VirtualFolders", token=admin_token)
     if st_vf == 200 and isinstance(vf_list, list):
         for vf in vf_list:
-            if vf.get("Name") == "Muzik" or vf.get("CollectionType") == "music":
+            if (vf.get("Name") or vf.get("name")) == "Muzik" or (vf.get("CollectionType") or vf.get("collectionType")) == "music":
                 vf_id = vf.get("ItemId") or vf.get("itemId")
                 opts = dict(vf.get("LibraryOptions") or vf.get("libraryOptions") or {})
                 opts["SaveLyricsWithMedia"] = True
                 opts["Enabled"] = True
-                st_lo, _, _ = http("POST", "/Library/VirtualFolders/LibraryOptions", body={"Id": vf_id, "LibraryOptions": opts}, token=admin_token)
+                st_lo, _, _ = http("POST", "/Library/VirtualFolders/LibraryOptions",
+                                   body={"Id": vf_id, "id": vf_id, "LibraryOptions": opts, "libraryOptions": opts}, token=admin_token)
                 log(f"SaveLyricsWithMedia=true ayarı HTTP {st_lo} (vf_id={vf_id})")
                 break
 
@@ -516,14 +565,14 @@ def prepare_music():
     for t in TRACKS:
         found = None
         for it in items:
-            nm = (it.get("Name") or "").lower()
+            nm = (it.get("Name") or it.get("name") or "").lower()
             if t["title"].lower() in nm:
                 found = it
                 break
         if found is None and items:
             found = items[0]
         if found:
-            item_id = found["Id"]
+            item_id = found.get("Id") or found.get("id")
             # Kimliği garantilemek için metadata alanlarını da açıkça set et
             http("POST", f"/Items/{item_id}", token=admin_token, body={
                 "Name": t["title"],
@@ -535,12 +584,13 @@ def prepare_music():
             http("POST", f"/Items/{item_id}/Refresh?MetadataRefreshMode=Default&ImageRefreshMode=None&ReplaceAllMetadata=false", token=admin_token)
             time.sleep(1)
             st2, updated, _ = http("GET", f"/Items/{item_id}?Fields=Album,Artists,RunTimeTicks", token=admin_token)
+            upd = updated if isinstance(updated, dict) else {}
             info = {
                 "Id": item_id,
-                "Name": (updated or {}).get("Name") or found.get("Name"),
-                "Artists": (updated or {}).get("Artists"),
-                "Album": (updated or {}).get("Album"),
-                "RunTimeTicks": (updated or {}).get("RunTimeTicks"),
+                "Name": upd.get("Name") or upd.get("name") or found.get("Name") or found.get("name"),
+                "Artists": upd.get("Artists") or upd.get("artists") or found.get("Artists") or found.get("artists"),
+                "Album": upd.get("Album") or upd.get("album") or found.get("Album") or found.get("album"),
+                "RunTimeTicks": upd.get("RunTimeTicks") or upd.get("runTimeTicks") or found.get("RunTimeTicks") or found.get("runTimeTicks"),
                 "expectedTitle": t["title"],
                 "expectedArtist": t["artist"],
             }
@@ -1124,7 +1174,7 @@ def phase3():
 
 def main():
     mode = sys.argv[1]
-    global summary
+    global summary, admin_token
     if mode == "install":
         summary = {"steps": {}, "ok": True}
         write_json("e1_e4_summary.json", summary)
@@ -1142,7 +1192,11 @@ def main():
     elif mode == "phase1":
         return 0 if phase1() else 1
     elif mode == "phase2":
-        # Müzik kütüphanesi önce kurulur sonra testler koşulur
+        # Müzik kütüphanesi önce kurulur sonra testler koşulur.
+        # phase2 ayrı süreç olduğu için admin token burada yeniden alınır.
+        admin_token, _ = authenticate(ADMIN_NAME, ADMIN_PASS)
+        if not admin_token:
+            log("phase2: admin token alınamadı — prepare_music token'sız denenecek")
         items = prepare_music()
         return 0 if phase2(items) else 1
     elif mode == "phase3":
