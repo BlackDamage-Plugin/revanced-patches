@@ -1,0 +1,118 @@
+=== DATE ===
+Mon Dec 21 16:49:13 UTC 2026
+=== KVM ===
+crw-rw---- 1 root kvm 10, 232 Dec 21 16:46 /dev/kvm
+=== JAVA ===
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+/usr/lib/jvm/temurin-11-jdk-amd64
+/usr/lib/jvm/temurin-17-jdk-amd64
+/usr/lib/jvm/temurin-21-jdk-amd64
+/usr/lib/jvm/temurin-25-jdk-amd64
+/usr/lib/jvm/temurin-8-jdk-amd64
+=== ANDROID ===
+ANDROID_HOME=/usr/local/lib/android/sdk ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
+/usr/local/lib/android/sdk:
+total 72
+drwxrwxrwx 11 root root  4096 Nov 29 21:41 .
+drwxr-xr-x  3 root root  4096 Nov 29 21:38 ..
+-rw-r--r--  1 root root    16 Nov 29 21:41 .knownPackages
+drwxrwxrwx  2 root root  4096 Nov 29 21:41 .temp
+drwxrwxrwx  8 root root  4096 Nov 29 21:38 build-tools
+drwxrwxrwx  4 root root  4096 Nov 29 21:41 cmake
+drwxrwxrwx  3 root root  4096 Nov 29 21:38 cmdline-tools
+drwxrwxrwx  4 root root  4096 Nov 29 21:41 extras
+drwxrwxrwx  2 root root  4096 Nov 29 21:38 licenses
+drwxrwxrwx  5 root root  4096 Nov 29 21:41 ndk
+-rw-r--r--  1 root root 23338 Nov 29 21:41 packages-list.txt
+drwxrwxrwx  3 root root  4096 Nov 29 21:38 platform-tools
+drwxrwxrwx 20 root root  4096 Nov 29 21:40 platforms
+
+/usr/local/lib/android/sdk/build-tools:
+total 32
+drwxrwxrwx  8 root root 4096 Nov 29 21:38 .
+drwxrwxrwx 11 root root 4096 Nov 29 21:41 ..
+drwxrwxrwx  6 root root 4096 Nov 29 21:38 34.0.0
+drwxrwxrwx  6 root root 4096 Nov 29 21:38 35.0.0
+drwxrwxrwx  6 root root 4096 Nov 29 21:38 35.0.1
+drwxrwxrwx  6 root root 4096 Nov 29 21:38 36.0.0
+drwxrwxrwx  6 root root 4096 Nov 29 21:38 36.1.0
+drwxrwxrwx  6 root root 4096 Nov 29 21:38 37.0.0
+
+/usr/local/lib/android/sdk/cmdline-tools:
+total 12
+drwxrwxrwx  3 root root 4096 Nov 29 21:38 .
+drwxrwxrwx 11 root root 4096 Nov 29 21:41 ..
+drwxrwxrwx  4 root root 4096 Nov 29 21:38 latest
+
+/usr/local/lib/android/sdk/platforms:
+total 80
+drwxrwxrwx 20 root root 4096 Nov 29 21:40 .
+drwxrwxrwx 11 root root 4096 Nov 29 21:41 ..
+drwxrwxrwx  6 root root 4096 Nov 29 21:40 android-34
+drwxrwxrwx  6 root root 4096 Nov 29 21:39 android-34-ext10
+drwxrwxrwx  6 root root 4096 Nov 29 21:39 android-34-ext11
+drwxrwxrwx  6 root root 4096 Nov 29 21:39 android-34-ext12
+drwxrwxrwx  6 root root 4096 Nov 29 21:39 android-34-ext8
+drwxrwxrwx  6 root root 4096 Nov 29 21:39 android-35
+drwxrwxrwx  6 root root 4096 Nov 29 21:39 android-35-ext14
+drwxrwxrwx  6 root root 4096 Nov 29 21:39 android-35-ext15
+drwxrwxrwx  6 root root 4096 Nov 29 21:39 android-36
+drwxrwxrwx  6 root root 4096 Nov 29 21:39 android-36-ext18
+drwxrwxrwx  6 root root 4096 Nov 29 21:39 android-36-ext19
+drwxrwxrwx  6 root root 4096 Nov 29 21:39 android-36.1
+drwxrwxrwx  6 root root 4096 Nov 29 21:39 android-37.0
+drwxrwxrwx  6 root root 4096 Nov 29 21:39 android-37.1
+drwxrwxrwx  6 root root 4096 Nov 29 21:39 android-37.2
+drwxrwxrwx  6 root root 4096 Nov 29 21:38 android-37.2-beta1
+drwxrwxrwx  6 root root 4096 Nov 29 21:38 android-37.2-beta2
+drwxrwxrwx  6 root root 4096 Nov 29 21:38 android-37.2-beta3
+=== DOTNET ===
+.NET SDK:
+ Version:           11.0.100
+ Commit:            297acf930f
+ Workload version:  11.0.100-manifests.08e30c08
+ MSBuild version:   18.12.2-1.26529.118+297acf930
+
+Runtime Environment:
+ OS Name:     ubuntu
+ OS Version:  24.04
+ OS Platform: Linux
+ RID:         linux-x64
+ Base Path:   /usr/share/dotnet/sdk/11.0.100
+
+.NET workloads installed:
+There are no installed workloads to display.
+Configured to use workload sets when installing new manifests.
+No workload sets are installed. Run "dotnet workload restore" to install a workload set.
+
+Host:
+  Version:      11.0.0
+  Architecture: x64
+  Commit:       297acf930f
+
+.NET SDKs installed:
+  8.0.134 [/usr/share/dotnet/sdk]
+  8.0.206 [/usr/share/dotnet/sdk]
+  8.0.319 [/usr/share/dotnet/sdk]
+  8.0.428 [/usr/share/dotnet/sdk]
+  9.0.124 [/usr/share/dotnet/sdk]
+  9.0.205 [/usr/share/dotnet/sdk]
+=== PYTHON ===
+Python 3.12.3
+=== NETWORK ===
+https://api.nuget.org/v3/index.json -> 200
+https://maven.google.com/ -> 301
+https://repo.maven.apache.org/maven2/ -> 200
+https://services.gradle.org/versions/current -> 200
+https://plugins.gradle.org/ -> 200
+https://repo.jellyfin.org/ -> 200
+https://lrclib.net/api/search?q=shape+of+you -> 200
+https://music.163.com/api/search/get/web?s=hello&type=1&limit=1 -> 200
+https://www.kugou.com/ -> 200
+https://genius.com/api/search/multi?per_page=1&q=hello -> 403
+https://www.musixmatch.com/ -> 200
+http://192.168.1.100:8096/System/Info/Public -> curl: (28) Connection timed out after 8002 milliseconds
+000
+=== PROBE DONE ===
