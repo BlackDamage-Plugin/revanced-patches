@@ -1,0 +1,67 @@
+name: Arena Lyrics Probe
+on:
+  push:
+    branches:
+      - arena/0e2b741b-revanced-patches
+    paths:
+      - '.github/workflows/arena-lyrics-probe.yml'
+      - '.arena_lyrics_ci/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Run probe and commit outputs back
+        run: |
+          set -x
+          mkdir -p .arena_lyrics_ci/out
+          OUT=.arena_lyrics_ci/out/probe.txt
+          {
+            echo "=== DATE ==="
+            date -u
+            echo "=== KVM ==="
+            ls -la /dev/kvm 2>&1 || true
+            echo "=== JAVA ==="
+            java -version 2>&1 || true
+            ls -d /usr/lib/jvm/* 2>&1 || true
+            echo "=== ANDROID ==="
+            echo "ANDROID_HOME=$ANDROID_HOME ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+            ls -la "${ANDROID_HOME:-/opt/android-sdk}" "${ANDROID_HOME:-/opt/android-sdk}/platforms" "${ANDROID_HOME:-/opt/android-sdk}/build-tools" 2>&1 || true
+            echo "=== DOTNET ==="
+            dotnet --info 2>&1 | head -40 || true
+            echo "=== NETWORK ==="
+            for u in \
+              https://api.nuget.org/v3/index.json \
+              https://maven.google.com/ \
+              https://repo.maven.apache.org/maven2/ \
+              https://services.gradle.org/versions/current \
+              https://plugins.gradle.org/ \
+              https://repo.jellyfin.org/ \
+              https://lrclib.net/api/search?q=shape+of+you \
+              https://music.163.com/api/search/get/web?s=hello&type=1&limit=1 \
+              https://www.kugou.com/ \
+              https://genius.com/api/search/multi?per_page=1&q=hello \
+              https://www.musixmatch.com/ \
+              http://192.168.1.100:8096/System/Info/Public \
+              ; do
+              code=$(curl -sS -m 8 -o /dev/null -w "%{http_code}" "$u" 2>&1 || true)
+              echo "$u -> $code"
+            done
+            echo "=== PROBE DONE ==="
+          } > "$OUT" 2>&1
+          cat "$OUT"
+      - name: Commit and push results to same branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin arena/0e2b741b-revanced-patches
+          git checkout arena/0e2b741b-revanced-patches
+          git add -f .arena_lyrics_ci/out/probe.txt
+          git commit -m "[ci-results] probe results [skip ci]" || exit 0
+          git pull --rebase origin arena/0e2b741b-revanced-patches
+          git push origin arena/0e2b741b-revanced-patches
