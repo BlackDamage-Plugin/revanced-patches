@@ -1,5 +1,26 @@
 {
   "steps": {
+    "install_jellyfin": {
+      "ok": true,
+      "detail": "bin=/usr/lib/jellyfin/bin/jellyfin, web=/usr/share/jellyfin/web, urls={'server': 'https://repo.jellyfin.org/ubuntu/pool/main/j/jellyfin/jellyfin-server_12.4+ubu2404_amd64.deb', 'web': 'https://repo.jellyfin.org/ubuntu/pool/main/j/jellyfin/jellyfin-web_12.4+ubu2404_all.deb', 'ffmpeg': 'https://repo.jellyfin.org/ubuntu/pool/main/j/jellyfin-ffmpeg/jellyfin-ffmpeg8_8.1.3-2-noble_amd64.deb'}"
+    },
+    "jellyfin_start_wizard": {
+      "ok": false,
+      "detail": "Jellyfin None localhost:8096 üzerinde başladı (hedef 12.4 doğrulandı=False)"
+    },
+    "wizard_auth": {
+      "ok": false,
+      "detail": "Admin token alınamadı"
+    },
+    "music_library": {
+      "ok": false,
+      "detail": "Kütüphanede 0 test şarkısı oluşturuldu: []",
+      "items": []
+    },
+    "auth_tokens": {
+      "ok": false,
+      "detail": "Admin veya musicfan token alınamadı"
+    },
     "translate_timeMs_and_cache": {
       "ok": false,
       "detail": "Çeviri/cache testinde hata var: ['gemini', 'openrouter', 'openai', 'groq', 'deepseek', 'custom']"
@@ -10,7 +31,7 @@
     },
     "lyrics_settings_separated": {
       "ok": false,
-      "detail": "DisabledProviders'a söz kaynağı göndermek reddedildi (HTTP 0, beklenen 400); DisabledLyricsProviders ayrı çalıştı (HTTP 0)"
+      "detail": "DisabledProviders'a söz kaynağı göndermek reddedildi (HTTP 404, beklenen 400); DisabledLyricsProviders ayrı çalıştı (HTTP 404)"
     },
     "translate_itemId_fallback_and_overrides": {
       "ok": false,

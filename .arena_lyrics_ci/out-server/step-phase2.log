@@ -1,4 +1,5 @@
-[server-ci] ffmpeg mevcut: False
-[server-ci] VirtualFolders POST HTTP 0: <urlopen error [Errno 111] Connection refused>
+[server-ci] ffmpeg mevcut: True
+[server-ci] VirtualFolders POST HTTP 204: 
+[server-ci] SaveLyricsWithMedia=true ayarı HTTP 204 (vf_id=a02607c7dfcbd05742b1bacbc7d5f402)
 [server-ci] FAIL music_library: Kütüphanede 0 test şarkısı oluşturuldu: []
 [server-ci] FAIL auth_tokens: Admin veya musicfan token alınamadı

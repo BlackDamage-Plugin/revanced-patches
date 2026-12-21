@@ -1,2 +1,3 @@
-[server-ci] Jellyfin 180 sn içinde açılmadı! Son loglar:
-[server-ci] FAIL jellyfin_start_wizard: Jellyfin wizard başlangıcı zaman aşımına uğradı
+[server-ci] Jellyfin canlı (wizard): None
+[server-ci] FAIL jellyfin_start_wizard: Jellyfin None localhost:8096 üzerinde başladı (hedef 12.4 doğrulandı=False)
+[server-ci] FAIL wizard_auth: Admin token alınamadı
