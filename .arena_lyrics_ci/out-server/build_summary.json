@@ -1,0 +1,22 @@
+{
+  "net10.0": {
+    "exitCode": 0,
+    "warningCount": 2,
+    "errorCount": 0,
+    "warningsSample": [
+      ": warning CA2017: Number of parameters supplied in the logging message template do not match the number of named placeholders (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2017) [/tmp/server-work/jellyfin-plugin-trsub/Jellyfin.Plugin.TRSub.csproj]",
+      ": warning CA2017: Number of parameters supplied in the logging message template do not match the number of named placeholders (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2017) [/tmp/server-work/jellyfin-plugin-trsub/Jellyfin.Plugin.TRSub.csproj]"
+    ],
+    "errorsSample": []
+  },
+  "net9.0": {
+    "exitCode": 0,
+    "warningCount": 2,
+    "errorCount": 0,
+    "warningsSample": [
+      ": warning CA2017: Number of parameters supplied in the logging message template do not match the number of named placeholders (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2017) [/tmp/server-work/jellyfin-plugin-trsub/Jellyfin.Plugin.TRSub.jf1011.csproj]",
+      ": warning CA2017: Number of parameters supplied in the logging message template do not match the number of named placeholders (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2017) [/tmp/server-work/jellyfin-plugin-trsub/Jellyfin.Plugin.TRSub.jf1011.csproj]"
+    ],
+    "errorsSample": []
+  }
+}

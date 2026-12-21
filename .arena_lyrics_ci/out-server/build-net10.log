@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  Restored /tmp/server-work/jellyfin-plugin-trsub/Jellyfin.Plugin.TRSub.csproj (in 2.13 sec).
+/tmp/server-work/jellyfin-plugin-trsub/Lyrics/TranslateService.cs(210,36): warning CA2017: Number of parameters supplied in the logging message template do not match the number of named placeholders (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2017) [/tmp/server-work/jellyfin-plugin-trsub/Jellyfin.Plugin.TRSub.csproj]
+  Jellyfin.Plugin.TRSub -> /tmp/out-net10/Jellyfin.Plugin.TRSub.dll
+
+Build succeeded.
+
+/tmp/server-work/jellyfin-plugin-trsub/Lyrics/TranslateService.cs(210,36): warning CA2017: Number of parameters supplied in the logging message template do not match the number of named placeholders (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2017) [/tmp/server-work/jellyfin-plugin-trsub/Jellyfin.Plugin.TRSub.csproj]
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:12.51

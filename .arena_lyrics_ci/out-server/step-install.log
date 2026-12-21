@@ -1,0 +1,5 @@
+[server-ci] pool jellyfin/ HTTP 403
+[server-ci] pool jellyfin-server/ HTTP 403
+[server-ci] pool jellyfin-web/ HTTP 403
+[server-ci] ERROR: jellyfin-server 12.4+ubu2404 paketi pool'da bulunamadı! Mevcut sonlar: []
+[server-ci] FAIL install_jellyfin: 12.4 jellyfin-server .deb pool'da bulunamadı

@@ -1,0 +1,17 @@
+{
+  "steps": {
+    "translate_timeMs_and_cache": {
+      "ok": false,
+      "detail": "Çeviri/cache testinde hata var: ['gemini', 'openrouter', 'openai', 'groq', 'deepseek', 'custom']"
+    },
+    "gemini_header_and_masking": {
+      "ok": false,
+      "detail": "Gemini x-goog-api-key header gönderildi ve URL'de key= parametresi yok (doğrulandı=False); tüm secret'lar maskeli (mask=••••••••), maskeli POST anahtarı ezmedi (False)"
+    },
+    "lyrics_settings_separated": {
+      "ok": false,
+      "detail": "DisabledProviders'a söz kaynağı göndermek reddedildi (HTTP 0, beklenen 400); DisabledLyricsProviders ayrı çalıştı (HTTP 0)"
+    }
+  },
+  "ok": false
+}

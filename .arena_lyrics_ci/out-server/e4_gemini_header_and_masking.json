@@ -1,0 +1,22 @@
+{
+  "geminiHeaderTests": [
+    {
+      "case": "POST /TRSub/Lyrics/Translate (gemini)",
+      "ok": false,
+      "sampleRequests": []
+    },
+    {
+      "case": "GET /TRSub/TestTranslate (admin, gemini)",
+      "ok": false,
+      "lines": null,
+      "sampleRequests": []
+    }
+  ],
+  "masking": {
+    "httpGetConfig": 0,
+    "allSecretsMaskedInDto": false,
+    "noPlainSecretInRawJson": true,
+    "maskedPostPreservesOriginalKey": false,
+    "sampleMaskedConfigView": null
+  }
+}

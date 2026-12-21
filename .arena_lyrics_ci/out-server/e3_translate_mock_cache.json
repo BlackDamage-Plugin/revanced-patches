@@ -1,0 +1,26 @@
+{
+  "gemini": {
+    "ok": false,
+    "reason": "Config HTTP 0"
+  },
+  "openrouter": {
+    "ok": false,
+    "reason": "Config HTTP 0"
+  },
+  "openai": {
+    "ok": false,
+    "reason": "Config HTTP 0"
+  },
+  "groq": {
+    "ok": false,
+    "reason": "Config HTTP 0"
+  },
+  "deepseek": {
+    "ok": false,
+    "reason": "Config HTTP 0"
+  },
+  "custom": {
+    "ok": false,
+    "reason": "Config HTTP 0"
+  }
+}
