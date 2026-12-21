@@ -34,6 +34,13 @@ def step(key, ok, detail=""):
 
 
 def wizard():
+    # 12.4 başlatma middleware'i tamamlanana kadar 503 döner; hazır olana kadar bekle.
+    deadline = time.time() + 240
+    while time.time() < deadline:
+        st_r, _, _ = m.http("GET", "/Startup/User", timeout=10)
+        if st_r != 503:
+            break
+        time.sleep(5)
     m.http("POST", "/Startup/Configuration", body={
         "UICulture": "en-US", "MetadataCountryCode": "US", "PreferredMetadataLanguage": "en",
         "uiCulture": "en-US", "metadataCountryCode": "US", "preferredMetadataLanguage": "en"})
@@ -126,8 +133,16 @@ def main():
         if not ok_start2:
             return
 
-        m.admin_token, _ = m.authenticate(m.ADMIN_NAME, m.ADMIN_PASS)
-        m.music_token, _ = m.authenticate(m.MUSIC_NAME, m.MUSIC_PASS)
+        for _ in range(30):
+            m.admin_token, _ = m.authenticate(m.ADMIN_NAME, m.ADMIN_PASS)
+            if m.admin_token:
+                break
+            time.sleep(3)
+        for _ in range(30):
+            m.music_token, _ = m.authenticate(m.MUSIC_NAME, m.MUSIC_PASS)
+            if m.music_token:
+                break
+            time.sleep(3)
         step("auth_after_plugin", bool(m.admin_token and m.music_token), "")
 
         st_pl, plugins, _ = m.http("GET", "/Plugins", token=m.admin_token)

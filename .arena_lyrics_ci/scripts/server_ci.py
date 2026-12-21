@@ -385,6 +385,18 @@ def phase1():
     save_step("jellyfin_start_wizard", ver_ok, f"Jellyfin {jver} localhost:8096 üzerinde başladı (hedef 12.4 doğrulandı={ver_ok})")
 
     wizard_flow = {}
+    # Jellyfin 12.4: çekirdek başlangıcı tamamlanana kadar ServerStartupMessageMiddleware
+    # tüm uçlara 503 HTML döner; /System/Info/Public setup modunda erken yanıt verebilir.
+    # Bu yüzden önce /Startup/User yanıtının 503 olmayan bir duruma gelmesini bekle.
+    _ready_polls = 0
+    _ready_deadline = time.time() + 240
+    while time.time() < _ready_deadline:
+        _ready_polls += 1
+        st_r, _, _ = http("GET", "/Startup/User", timeout=10)
+        if st_r != 503:
+            break
+        time.sleep(5)
+    wizard_flow["startupReadyPolls"] = _ready_polls
     st_cfg, _, _ = http("POST", "/Startup/Configuration", body={
         "UICulture": "en-US", "MetadataCountryCode": "US", "PreferredMetadataLanguage": "en",
         "uiCulture": "en-US", "metadataCountryCode": "US", "preferredMetadataLanguage": "en",
@@ -407,6 +419,30 @@ def phase1():
     st_sc, sc_body, _ = http("POST", "/Startup/Complete")
     wizard_flow["postCompleteHttp"] = st_sc
     wizard_flow["postCompleteBody"] = str(sc_body)[:300]
+    # Hâlâ 503 varsa (başlatma yarışı) birkaç kez yeniden dene
+    _attempt = 0
+    while 503 in (wizard_flow.get("postConfigurationHttp"), wizard_flow.get("getUserHttp"),
+                  wizard_flow.get("postUserHttp"), wizard_flow.get("postCompleteHttp")) and _attempt < 12:
+        _attempt += 1
+        time.sleep(5)
+        st_cfg, _, _ = http("POST", "/Startup/Configuration", body={
+            "UICulture": "en-US", "MetadataCountryCode": "US", "PreferredMetadataLanguage": "en",
+            "uiCulture": "en-US", "metadataCountryCode": "US", "preferredMetadataLanguage": "en"})
+        wizard_flow["postConfigurationHttp"] = st_cfg
+        st, ubody, _ = http("GET", "/Startup/User")
+        wizard_flow["getUserHttp"] = st
+        if st != 200:
+            st_fu, _, _ = http("GET", "/Startup/FirstUser")
+            wizard_flow["getFirstUserHttp"] = st_fu
+        st_su, su_body, _ = http("POST", "/Startup/User",
+                                 body={"Name": ADMIN_NAME, "name": ADMIN_NAME,
+                                       "Password": ADMIN_PASS, "password": ADMIN_PASS})
+        wizard_flow["postUserHttp"] = st_su
+        wizard_flow["postUserBody"] = str(su_body)[:300]
+        st_sc, sc_body, _ = http("POST", "/Startup/Complete")
+        wizard_flow["postCompleteHttp"] = st_sc
+        wizard_flow["postCompleteBody"] = str(sc_body)[:300]
+    wizard_flow["wizardRetryAttempts"] = _attempt
     write_json("wizard_flow.json", wizard_flow)
     log(f"Wizard akışı: {wizard_flow}")
 
@@ -461,7 +497,11 @@ def phase1():
         save_step("plugin_loaded", False, "Plugin kurulumu sonrası Jellyfin başlamadı")
         return False
 
-    admin_token, _ = authenticate(ADMIN_NAME, ADMIN_PASS)
+    _auth_deadline = time.time() + 90
+    while time.time() < _auth_deadline and not admin_token:
+        admin_token, _ = authenticate(ADMIN_NAME, ADMIN_PASS)
+        if not admin_token:
+            time.sleep(3)
     deadline = time.time() + 60
     plugins = []
     while time.time() < deadline:
