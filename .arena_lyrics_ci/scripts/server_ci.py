@@ -310,16 +310,40 @@ def start_jellyfin(label):
         if st == 200:
             log(f"Jellyfin canlı ({label}): {body if isinstance(body, str) else (body.get('Version') or body.get('version'))}")
             write_json(f"jellyfin_server_info_{label}.json", body if isinstance(body, (dict, list)) else {"raw": body})
-            # ServerStartupMessageMiddleware çekirdek hazır olana kadar 503 döner; hazır olana kadar bekle
+            # ServerStartupMessageMiddleware çekirdek hazır olana kadar 503 döner; hazır olana kadar bekle.
+            # Not: başlatıcı süreç kopyası çıkıp çocuk süreç sunmaya devam edebilir; bu yüzden
+            # başarı yalnızca HTTP yanıtına bakılarak karar verilir, poll() sonucuna değil.
             ready_deadline = time.time() + 120
+            mw_polls = 0
+            last_mw = None
+            exited = None
             while time.time() < ready_deadline:
-                if proc.poll() is not None:
+                rc = proc.poll()
+                if rc is not None:
+                    exited = rc
                     break
                 st_mw, _, _ = http("GET", "/Startup/User", timeout=5)
-                if st_mw != 503:
+                mw_polls += 1
+                last_mw = st_mw
+                if st_mw not in (503, 0):
                     break
                 time.sleep(2)
-            return proc.poll() is None
+            write_json(f"start_flow_{label}.json", {
+                "middlewarePolls": mw_polls, "lastMiddlewareStatus": last_mw, "procExitCode": exited})
+            if exited is not None:
+                st_srv, _, _ = http("GET", "/System/Info/Public", timeout=5)
+                if st_srv == 200:
+                    log(f"Başlatıcı süreç çıktı (rc={exited}) ancak sunucu yanıt veriyor; devam ediliyor")
+                    return True
+                try:
+                    tail = Path(f"/tmp/jellyfin-{label}.stdout.log").read_text(
+                        encoding="utf-8", errors="replace")[-12000:]
+                except Exception:
+                    tail = ""
+                (OUT_DIR / f"jellyfin-{label}-stdout.log").write_text(tail, encoding="utf-8")
+                log(f"Jellyfin süreç çıkışı rc={exited} (stdout kaydedildi)")
+                return False
+            return True
         time.sleep(2)
 
     try:
