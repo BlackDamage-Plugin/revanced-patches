@@ -1,0 +1,38 @@
+[
+  {
+    "Id": "a629c0dafac54c7e931a7174223f14c8",
+    "Name": "AudioDB",
+    "Version": "12.4.0.0",
+    "Status": "Active"
+  },
+  {
+    "Id": "a5b2e8c19d4f4a3b8c7e6f1a2b3c4d5e",
+    "Name": "ListenBrainz Similarity Provider",
+    "Version": "12.4.0.0",
+    "Status": "Active"
+  },
+  {
+    "Id": "8c95c4d2e50c4fb0a4f36c06ff0f9a1a",
+    "Name": "MusicBrainz",
+    "Version": "12.4.0.0",
+    "Status": "Active"
+  },
+  {
+    "Id": "a628c0dafac54c7e9d1a7134223f14c8",
+    "Name": "OMDb",
+    "Version": "12.4.0.0",
+    "Status": "Active"
+  },
+  {
+    "Id": "872a78491171458da6fb3de3d442ad30",
+    "Name": "Studio Images",
+    "Version": "12.4.0.0",
+    "Status": "Active"
+  },
+  {
+    "Id": "b8715ed16c4745289ad3f72deb539cd4",
+    "Name": "TMDb",
+    "Version": "12.4.0.0",
+    "Status": "Active"
+  }
+]

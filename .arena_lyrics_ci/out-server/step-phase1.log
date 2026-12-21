@@ -1,2 +1,7 @@
 [server-ci] Jellyfin canlı (wizard): 12.4.0
-[server-ci] FAIL jellyfin_start_wizard: Jellyfin wizard başlangıcı zaman aşımına uğradı
+[server-ci] PASS jellyfin_start_wizard: Jellyfin 12.4.0 localhost:8096 üzerinde başladı (hedef 12.4 doğrulandı=True)
+[server-ci] Wizard akışı: {'startupReadyPolls': 1, 'postConfigurationHttp': 204, 'getUserHttp': 200, 'getUserName': 'jellyfin', 'postUserHttp': 204, 'postUserBody': '', 'postCompleteHttp': 204, 'postCompleteBody': '', 'wizardRetryAttempts': 0}
+[server-ci] Normal kullanıcı oluşturma HTTP 200
+[server-ci] PASS wizard_auth: Admin oluşturuldu, normal kullanıcı (SubtitleManagement yetkisiz) hazırlanıyor
+[server-ci] Jellyfin canlı (plugins): 12.4.0
+[server-ci] FAIL plugin_loaded: Plugin Active değil: []
