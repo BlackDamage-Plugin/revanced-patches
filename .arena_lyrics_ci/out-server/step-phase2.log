@@ -1,3 +1,4 @@
+[server-ci] phase2: admin token alınamadı — prepare_music token'sız denenecek
 [server-ci] ffmpeg mevcut: True
 [server-ci] VirtualFolders POST HTTP 204: 
 [server-ci] SaveLyricsWithMedia=true ayarı HTTP 204 (vf_id=a02607c7dfcbd05742b1bacbc7d5f402)

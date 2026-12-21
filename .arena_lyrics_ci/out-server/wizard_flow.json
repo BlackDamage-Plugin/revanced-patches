@@ -1,0 +1,9 @@
+{
+  "postConfigurationHttp": 503,
+  "getUserHttp": 503,
+  "getFirstUserHttp": 503,
+  "postUserHttp": 503,
+  "postUserBody": "﻿<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <meta name=\"color-scheme\" content=\"dark\" />\n    <meta name=\"theme-color\" content=\"#202020\" />\n    <title>\n        \n        Jellyfin\n    </title>\n    <",
+  "postCompleteHttp": 503,
+  "postCompleteBody": "﻿<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <meta name=\"color-scheme\" content=\"dark\" />\n    <meta name=\"theme-color\" content=\"#202020\" />\n    <title>\n        \n        Jellyfin\n    </title>\n    <"
+}
