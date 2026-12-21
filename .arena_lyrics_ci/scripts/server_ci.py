@@ -372,12 +372,7 @@ def start_jellyfin(label):
 
 
 def stop_jellyfin():
-    def _pid_alive(pid):
-        try:
-            os.kill(pid, 0)
-            return True
-        except Exception:
-            return False
+    import re as _re
 
     def _port_listening():
         import socket as _sock
@@ -388,28 +383,64 @@ def stop_jellyfin():
         except Exception:
             return False
 
-    for pf in sorted(OUT_DIR.glob("jellyfin_pid_*.txt")):
+    def _listener_pids():
+        pids = set()
         try:
-            pid = int(pf.read_text().strip())
-        except Exception:
-            continue
-        for sig in (signal.SIGTERM, signal.SIGKILL):
-            if not _pid_alive(pid):
-                break
-            try:
-                os.killpg(os.getpgid(pid), sig)
-            except Exception:
+            r = run("ss -tlnp 'sport = :8096' 2>/dev/null || ss -tlnp 2>/dev/null | grep ':8096 ' || true", timeout=30)
+            for m in _re.finditer(r"pid=(\d+)", r.stdout or ""):
                 try:
-                    os.kill(pid, sig)
+                    pids.add(int(m.group(1)))
                 except Exception:
                     pass
-            deadline = time.time() + 15
-            while time.time() < deadline and _pid_alive(pid):
-                time.sleep(0.5)
-    run("sudo fuser -k 8096/tcp || true")
+        except Exception:
+            pass
+        return pids
+
+    def _kill_group(pgid, sig):
+        try:
+            os.killpg(pgid, sig)
+            return True
+        except Exception:
+            return False
+
+    def _kill_pid(pid, sig):
+        try:
+            os.kill(pid, sig)
+            return True
+        except Exception:
+            return False
+
+    group_ids = set()
+    for pf in sorted(OUT_DIR.glob("jellyfin_pid_*.txt")):
+        try:
+            group_ids.add(int(pf.read_text().strip()))
+        except Exception:
+            continue
+
+    # 1) Kayıtlı süreç gruplarına TERM (grup lideri ölmüş olsa bile pgid = pid olarak dene)
+    for gid in group_ids:
+        if not _kill_group(gid, signal.SIGTERM):
+            _kill_pid(gid, signal.SIGTERM)
+    time.sleep(3)
+    # 2) Dinleyici PID'lerine TERM
+    for pid in _listener_pids():
+        _kill_pid(pid, signal.SIGTERM)
+    time.sleep(3)
+    # 3) Gruplara + dinleyicilere KILL
+    for gid in group_ids:
+        if not _kill_group(gid, signal.SIGKILL):
+            _kill_pid(gid, signal.SIGKILL)
+    for pid in _listener_pids():
+        _kill_pid(pid, signal.SIGKILL)
+    run("sudo fuser -k 8096/tcp 2>/dev/null || true")
+    # 4) Port boşalana kadar bekle; hâlâ dinleniyorsa dinleyiciyi tekrar öldür
     deadline = time.time() + 30
     while time.time() < deadline and _port_listening():
-        time.sleep(1)
+        for pid in _listener_pids():
+            _kill_pid(pid, signal.SIGKILL)
+        time.sleep(2)
+    if _port_listening():
+        log("UYARI: 8096 hâlâ dinliyor (stop_jellyfin sonrası)")
     time.sleep(2)
 
 
@@ -771,9 +802,10 @@ def phase2(matched):
     real_ok_sources = set()
     for m in matched:
         item_id = m["Id"]
+        track_key = m.get("expectedTitle") or m.get("Name") or m.get("Id") or "track"
         st, res, _ = http("GET", f"/TRSub/Lyrics/{item_id}?refresh=true", token=admin_token, timeout=60)
         summary_item = summarize_lyric_resp(res)
-        sources_all[m["title"]] = {"http": st, **summary_item}
+        sources_all[track_key] = {"http": st, **summary_item}
         if st == 200 and isinstance(res, dict):
             for s in res.get("sources") or []:
                 name = s.get("source")
@@ -781,7 +813,7 @@ def phase2(matched):
                 prev = sources_all.get("_best", {}).get(name)
                 score = (1 if s.get("status") == "ok" else 0, s.get("lineCount") or 0)
                 if name not in sources_all.setdefault("_best", {}) or score > prev["score"]:
-                    sources_all["_best"][name] = {"score": score, "status": s.get("status"), "detail": s.get("detail"), "synced": s.get("synced"), "lineCount": s.get("lineCount"), "fromTrack": m["title"]}
+                    sources_all["_best"][name] = {"score": score, "status": s.get("status"), "detail": s.get("detail"), "synced": s.get("synced"), "lineCount": s.get("lineCount"), "fromTrack": track_key}
                 if s.get("status") == "ok" and (s.get("lineCount") or 0) > 0:
                     real_ok_sources.add(name)
 
@@ -790,7 +822,7 @@ def phase2(matched):
         for src in ["lrclib", "netease", "kugou", "genius", "musixmatch"]:
             st_s, res_s, _ = http("GET", f"/TRSub/Lyrics/{item_id}?source={src}&refresh=true", token=music_token, timeout=45)
             per_source[src] = {"http": st_s, **summarize_lyric_resp(res_s, limit_lines=4)}
-        sources_all[m["title"]]["perSource"] = per_source
+        sources_all[track_key]["perSource"] = per_source
     write_json("e1_live_lyrics_sources.json", sources_all)
 
     has_lrclib = "lrclib" in real_ok_sources
