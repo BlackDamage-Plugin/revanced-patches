@@ -1,5 +1,5 @@
 {
-  "middlewarePolls": 0,
-  "lastMiddlewareStatus": null,
+  "middlewarePolls": 1,
+  "lastMiddlewareStatus": 503,
   "procExitCode": -6
 }

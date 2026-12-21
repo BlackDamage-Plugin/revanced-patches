@@ -1,3 +1,4 @@
+[server-ci] network.xml loopback-only bind ile ön tohumlandı
 [server-ci] Jellyfin canlı (wizard): 12.4.0
 [server-ci] Jellyfin süreç çıkışı rc=-6 (stdout kaydedildi)
 [server-ci] FAIL jellyfin_start_wizard: Jellyfin wizard başlangıcı zaman aşımına uğradı

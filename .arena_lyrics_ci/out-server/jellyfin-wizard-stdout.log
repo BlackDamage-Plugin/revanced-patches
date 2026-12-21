@@ -1,7 +1,7 @@
-[18:45:42.296] [INF] [1] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: /tmp/jf-live/cache
-[18:45:42.431] [INF] [4] Jellyfin.Server.ServerSetupApp.SetupServer: Kestrel is listening on 0.0.0.0
-[18:45:42.457] [ERR] [4] Microsoft.Extensions.Hosting.Internal.Host: Hosting failed to start
-System.IO.IOException: Failed to bind to address http://0.0.0.0:8096: address already in use.
+[18:53:56.847] [INF] [6] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: /tmp/jf-live/cache
+[18:53:56.946] [INF] [11] Jellyfin.Server.ServerSetupApp.SetupServer: Kestrel is listening on 127.0.0.1
+[18:53:56.964] [ERR] [11] Microsoft.Extensions.Hosting.Internal.Host: Hosting failed to start
+System.IO.IOException: Failed to bind to address http://127.0.0.1:8096: address already in use.
  ---> Microsoft.AspNetCore.Connections.AddressInUseException: Address already in use
  ---> System.Net.Sockets.SocketException (98): Address already in use
    at System.Net.Sockets.Socket.UpdateStatusAfterSocketErrorAndThrowException(SocketError error, Boolean disconnectOnFailure, String callerName)
@@ -25,7 +25,7 @@ System.IO.IOException: Failed to bind to address http://0.0.0.0:8096: address al
    at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
    at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__14_1(IHostedService service, CancellationToken token)
    at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
-Unhandled exception. System.IO.IOException: Failed to bind to address http://0.0.0.0:8096: address already in use.
+Unhandled exception. System.IO.IOException: Failed to bind to address http://127.0.0.1:8096: address already in use.
  ---> Microsoft.AspNetCore.Connections.AddressInUseException: Address already in use
  ---> System.Net.Sockets.SocketException (98): Address already in use
    at System.Net.Sockets.Socket.UpdateStatusAfterSocketErrorAndThrowException(SocketError error, Boolean disconnectOnFailure, String callerName)
