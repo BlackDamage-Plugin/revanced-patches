@@ -1,6 +1,13 @@
 name: arena-server-ci
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - 'arena/0e2b741b-revanced-patches'
+    paths:
+      - '.arena_lyrics_ci/trigger-server.txt'
+      - '.arena_lyrics_ci/server-src.tar.gz'
+      - '.arena_lyrics_ci/scripts/server_ci.py'
+      - '.arena_lyrics_ci/scripts/run_server_ci.sh'
 permissions:
   contents: write
 jobs:
