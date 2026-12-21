@@ -1,0 +1,80 @@
+--- NETEASE ---
+--- MUSIXMATCH ---
+--- GENIUS ALT ---
+netease GET /get/web: 200 {"result":"35b1748964af8a7c1d883e3a6f3c773b3d5b7b2f2dba976ca095beda502ab3e8b435223e00f6cfa0951f15a2e84921740b4d504a7cc01595ddfb0eca803fb20b044f2c403b973a1df6a2bfda179919771afb3f2d3e57546455154d18b866628bf565d699b55ad4895eca0d017bb8deeeddf9c92deee75edf35677747380a858a1a5639c1090787938d89d118c506db7c5
+tok prefix/len: 0000 56
+netease POST cloudsearch: 200 {"result":{"songs":[{"no":1,"copyright":1,"fee":1,"privilege":{"flag":4,"code":0,"dlLevel":"none","subp":1,"fl":0,"fee":0,"dl":0,"plLevel":"none","maxBrLevel":"lossless","rightSource":0,"maxbr":999000,"id":451703096,"sp":7,"payed":0,"rscl":0,"st":-10
+  song: 451703096 Shape of You dt= 233712 ar= ['Ed Sheeran']
+  song: 2659782246 Shape of You dt= 233712 ar= ['Ed Sheeran']
+  song: 461544605 Shape of You (Stormzy Remix) dt= 231260 ar= ['Ed Sheeran', 'Stormzy']
+[genius] ERR <HTTPError 401: 'Unauthorized'> body={"meta":{"status":401,"message":"This call requires an access_token. Please see: https://genius.com/developers"}}
+track.search st= 200 body[:700]= {
+  "message": {
+    "header": {
+      "status_code": 200,
+      "execute_time": 0.090988874435425,
+      "available": 236
+    },
+    "body": {
+      "track_list": [
+        {
+          "track": {
+            "track_id": 147905071,
+            "track_mbid": "",
+            "track_isrc": "USRC11801368",
+            "commontrack_isrcs": [
+              [
+                "USRC11801368"
+              ]
+            ],
+            "track_spotify_id": "2tT9weSQUFDWsVgHBYz3G6",
+            "commontrack_spotify_ids": [
+              "2tT9weSQUFDWsVgHBYz3G6",
+              "5idhEHmpq4MNVxQD4DqE8K"
+            ],
+            "commontrack_7digital_ids": [
+              81923907,
+              81923822,
+
+tid= 147905071 Casual Doja Cat has_lyrics= 1 has_subtitles= 1 restricted= 0
+netease lyric http=200 code=200 lrcLen=5734 tlyricLen=2228 head='[00:00.000] 制作人 : Steve Mac\n[00:01.000] 作词 : Ed Sheeran/Johnny McDaid/Kandi Burruss/Kevin Briggs/Steve Mac/Tameka Cottle\n[00:02.000] 作曲 : Ed Sheeran/Johnny McDa'
+track.subtitle.get st= 200 body[:700]= {
+  "message": {
+    "header": {
+      "status_code": 404,
+      "execute_time": 0.018648147583008,
+      "instrumental": 0
+    },
+    "body": {}
+  }
+}
+netease GET /api/search/get: 200 {"result":{"songs":[{"album":{"publishTime":1483632000000,"size":2,"artist":{"img1v1Url":"https://p4.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg","musicSize":0,"albumSize":0,"img1v1":0,"name":"","alias":[],"id":0,"picId":0},"copyrightId":7002,"name":"Shape of You","id":35114127,"picId":109951168805157389,"mark":0,"status":1},"fee":1,"duration":233712,"rtype":0,"ftype":0,"artists":[{"img1v1Url":"https://p4.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg","musicSize":0,
+track.lyrics.get st= 200 body[:700]= {
+  "message": {
+    "header": {
+      "status_code": 200,
+      "execute_time": 0.051215171813965
+    },
+    "body": {
+      "lyrics": {
+        "lyrics_id": 35776330,
+        "can_edit": 1,
+        "check_validation_overridable": 1,
+        "locked": 0,
+        "published_status": 6,
+        "action_requested": "",
+        "verified": 0,
+        "restricted": 0,
+        "instrumental": 0,
+        "explicit": 0,
+        "lyrics_body": "Wob gopini den\nTefe woxica fero\nGogoh vudob wiya\nKeric sohu peduf\nKahe rorew vip\n\nVuqew qazaqo kimi\nQaxu xur cutox\nGer tiwuk gejun\nYanufo zisan sen\nPoj hesu qanu\n\nKij viki manex\nYited foc weti\nDumufu bav hebijo\nXipihe wihe yigog\nSogu qud seyoz
+[musixmatch] ERR <HTTPError 404: 'Not Found'> body={
+  "message": {
+    "header": {
+      "status_code": 404,
+      "execute_time": 0,
+      "hint": "endpoint not found"
+    }
+  }
+}
+DONE
