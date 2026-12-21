@@ -4,7 +4,7 @@
     "status": "ok",
     "detail": "genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)",
     "synced": false,
-    "lineCount": 104,
+    "lineCount": 90,
     "sampleLines": [
       {
         "text": "The club isn't the best place to find a lover"
@@ -16,7 +16,7 @@
         "text": "Me and my friends at the table doing shots"
       },
       {
-        "text": "Drinking fast and then we talk slow"
+        "text": "Drinking fast, and then we talk slow"
       }
     ],
     "selectedSource": "genius"
@@ -27,7 +27,7 @@
       "status": "risk",
       "synced": false,
       "lineCount": 0,
-      "elapsedMs": 965,
+      "elapsedMs": 1768,
       "detail": "Musixmatch ücretsiz anonim erişimi kısıtlı ve doğrulanmış söz döndürmüyor: token.get HTTP 200 [uzunluk=56 (tamamı '0' — kısıtlı anonim token)]; track.search HTTP 200 → 5 kayıt, ilk sonuç: 'Casual — Doja Cat' (istenen 'Shape of You' ile uyuşmuyorsa önbellek/sahte yanıt) (track.subtitle.get HTTP 404 / karıştırılmış gövde — sahte metin gösterilmedi)"
     },
     {
@@ -35,7 +35,7 @@
       "status": "risk",
       "synced": false,
       "lineCount": 0,
-      "elapsedMs": 975,
+      "elapsedMs": 1950,
       "detail": "Musixmatch ücretsiz anonim erişimi kısıtlı ve doğrulanmış söz döndürmüyor: token.get HTTP 200 [uzunluk=56 (tamamı '0' — kısıtlı anonim token)]; track.search HTTP 200 → 5 kayıt, ilk sonuç: 'Casual — Doja Cat' (istenen 'Blinding Lights' ile uyuşmuyorsa önbellek/sahte yanıt) (track.subtitle.get HTTP 404 / karıştırılmış gövde — sahte metin gösterilmedi)"
     },
     {
@@ -43,7 +43,7 @@
       "status": "risk",
       "synced": false,
       "lineCount": 0,
-      "elapsedMs": 1750,
+      "elapsedMs": 731,
       "detail": "Musixmatch ücretsiz anonim erişimi kısıtlı ve doğrulanmış söz döndürmüyor: token.get HTTP 200 [uzunluk=56 (tamamı '0' — kısıtlı anonim token)]; track.search HTTP 200 → 5 kayıt, ilk sonuç: 'Casual — Doja Cat' (istenen 'Hello' ile uyuşmuyorsa önbellek/sahte yanıt) (track.subtitle.get HTTP 404 / karıştırılmış gövde — sahte metin gösterilmedi)"
     }
   ]

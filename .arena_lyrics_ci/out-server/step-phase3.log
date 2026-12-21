@@ -1,4 +1,4 @@
-[server-ci] Mock LLM sunucusu 127.0.0.1:46679 üzerinde dinliyor
+[server-ci] Mock LLM sunucusu 127.0.0.1:38303 üzerinde dinliyor
 [server-ci] PASS translate_timeMs_and_cache: 6 sağlayıcının 6'sında da 53 satır (3 batch, ters sıralı model yanıtı) %100 timeMs korundu, indeks eşleşmesi doğru ve cache hit'te 0 LLM çağrısı yapıldı
 [server-ci] PASS gemini_header_and_masking: Gemini x-goog-api-key header gönderildi ve URL'de key= parametresi yok (doğrulandı=True); tüm secret'lar maskeli (mask=••••••••), maskeli POST anahtarı ezmedi (True)
 [server-ci] PASS lyrics_settings_separated: DisabledProviders'a söz kaynağı göndermek reddedildi (HTTP 400, beklenen 400); DisabledLyricsProviders ayrı çalıştı (HTTP 200)

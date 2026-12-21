@@ -1,9 +1,9 @@
   Determining projects to restore...
-  Restored /tmp/server-work/jellyfin-plugin-trsub/Jellyfin.Plugin.TRSub.jf1011.csproj (in 911 ms).
+  Restored /tmp/server-work/jellyfin-plugin-trsub/Jellyfin.Plugin.TRSub.jf1011.csproj (in 1.09 sec).
   Jellyfin.Plugin.TRSub.jf1011 -> /tmp/out-net9/Jellyfin.Plugin.TRSub.dll
 
 Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:07.53
+Time Elapsed 00:00:05.35

@@ -13,11 +13,21 @@
         "elapsedMs": 0
       },
       {
+        "source": "simpmusic",
+        "name": "simpmusic",
+        "label": "SimpMusic",
+        "enabled": true,
+        "priority": 2,
+        "status": "idle",
+        "detail": "Henüz canlı kontrol yapılmadı (probe=true ile kontrol edin)",
+        "elapsedMs": 0
+      },
+      {
         "source": "netease",
         "name": "netease",
         "label": "NetEase",
         "enabled": true,
-        "priority": 2,
+        "priority": 3,
         "status": "idle",
         "detail": "Henüz canlı kontrol yapılmadı (probe=true ile kontrol edin)",
         "elapsedMs": 0
@@ -27,7 +37,47 @@
         "name": "kugou",
         "label": "Kugou",
         "enabled": true,
-        "priority": 3,
+        "priority": 4,
+        "status": "idle",
+        "detail": "Henüz canlı kontrol yapılmadı (probe=true ile kontrol edin)",
+        "elapsedMs": 0
+      },
+      {
+        "source": "qq",
+        "name": "qq",
+        "label": "QQ Music",
+        "enabled": true,
+        "priority": 5,
+        "status": "idle",
+        "detail": "Henüz canlı kontrol yapılmadı (probe=true ile kontrol edin)",
+        "elapsedMs": 0
+      },
+      {
+        "source": "petitlyrics",
+        "name": "petitlyrics",
+        "label": "PetitLyrics",
+        "enabled": true,
+        "priority": 6,
+        "status": "idle",
+        "detail": "Henüz canlı kontrol yapılmadı (probe=true ile kontrol edin)",
+        "elapsedMs": 0
+      },
+      {
+        "source": "lyricsovh",
+        "name": "lyricsovh",
+        "label": "Lyrics.ovh",
+        "enabled": true,
+        "priority": 7,
+        "status": "idle",
+        "detail": "Henüz canlı kontrol yapılmadı (probe=true ile kontrol edin)",
+        "elapsedMs": 0
+      },
+      {
+        "source": "lyrist",
+        "name": "lyrist",
+        "label": "Lyrist",
+        "enabled": true,
+        "priority": 8,
         "status": "idle",
         "detail": "Henüz canlı kontrol yapılmadı (probe=true ile kontrol edin)",
         "elapsedMs": 0
@@ -37,7 +87,7 @@
         "name": "genius",
         "label": "Genius",
         "enabled": true,
-        "priority": 4,
+        "priority": 9,
         "status": "idle",
         "detail": "Henüz canlı kontrol yapılmadı (probe=true ile kontrol edin)",
         "elapsedMs": 0
@@ -47,7 +97,7 @@
         "name": "musixmatch",
         "label": "Musixmatch",
         "enabled": true,
-        "priority": 5,
+        "priority": 10,
         "status": "idle",
         "detail": "Henüz canlı kontrol yapılmadı (probe=true ile kontrol edin)",
         "elapsedMs": 0
@@ -55,8 +105,13 @@
     ],
     "order": [
       "lrclib",
+      "simpmusic",
       "netease",
       "kugou",
+      "qq",
+      "petitlyrics",
+      "lyricsovh",
+      "lyrist",
       "genius",
       "musixmatch"
     ],
@@ -76,57 +131,112 @@
         "priority": 1,
         "status": "ok",
         "detail": "lrclib.net erişilebilir",
-        "elapsedMs": 261
+        "elapsedMs": 386
+      },
+      {
+        "source": "simpmusic",
+        "name": "simpmusic",
+        "label": "SimpMusic",
+        "enabled": true,
+        "priority": 2,
+        "status": "ok",
+        "detail": "SimpMusic API erişilebilir (HTTP 200)",
+        "elapsedMs": 210
       },
       {
         "source": "netease",
         "name": "netease",
         "label": "NetEase",
         "enabled": true,
-        "priority": 2,
+        "priority": 3,
         "status": "ok",
         "detail": "music.163.com /api/search/get düz JSON erişilebilir",
-        "elapsedMs": 405
+        "elapsedMs": 361
       },
       {
         "source": "kugou",
         "name": "kugou",
         "label": "Kugou",
         "enabled": true,
-        "priority": 3,
+        "priority": 4,
         "status": "ok",
         "detail": "Kugou doğrudan söz arama erişilebilir",
-        "elapsedMs": 319
+        "elapsedMs": 352
+      },
+      {
+        "source": "qq",
+        "name": "qq",
+        "label": "QQ Music",
+        "enabled": true,
+        "priority": 5,
+        "status": "ok",
+        "detail": "QQ Music API erişilebilir (HTTP 200)",
+        "elapsedMs": 1349
+      },
+      {
+        "source": "petitlyrics",
+        "name": "petitlyrics",
+        "label": "PetitLyrics",
+        "enabled": true,
+        "priority": 6,
+        "status": "ok",
+        "detail": "PetitLyrics API erişilebilir (HTTP 200)",
+        "elapsedMs": 500
+      },
+      {
+        "source": "lyricsovh",
+        "name": "lyricsovh",
+        "label": "Lyrics.ovh",
+        "enabled": true,
+        "priority": 7,
+        "status": "ok",
+        "detail": "Lyrics.ovh erişilebilir (HTTP 200)",
+        "elapsedMs": 822
+      },
+      {
+        "source": "lyrist",
+        "name": "lyrist",
+        "label": "Lyrist",
+        "enabled": true,
+        "priority": 8,
+        "status": "risk",
+        "detail": "Lyrist HTTP 403",
+        "elapsedMs": 12
       },
       {
         "source": "genius",
         "name": "genius",
         "label": "Genius",
         "enabled": true,
-        "priority": 4,
+        "priority": 9,
         "status": "risk",
         "detail": "genius.com HTTP 403 (Cloudflare/IP engeli — istekte lyrics.ovh yedeği denenecek)",
-        "elapsedMs": 35
+        "elapsedMs": 39
       },
       {
         "source": "musixmatch",
         "name": "musixmatch",
         "label": "Musixmatch",
         "enabled": true,
-        "priority": 5,
+        "priority": 10,
         "status": "risk",
         "detail": "Musixmatch token.get HTTP 200; anonim söz API'si kısıtlı (söz getirme risk durumunda)",
-        "elapsedMs": 938
+        "elapsedMs": 532
       }
     ],
     "order": [
       "lrclib",
+      "simpmusic",
       "netease",
       "kugou",
+      "qq",
+      "petitlyrics",
+      "lyricsovh",
+      "lyrist",
       "genius",
       "musixmatch"
     ],
-    "elapsedMs": 966,
+    "elapsedMs": 1372,
     "autoLoadLyrics": true,
     "autoTranslateLyrics": false,
     "lyricsDisplayMode": "dual"
