@@ -1,0 +1,8 @@
+{
+  "bin": "/usr/lib/jellyfin/bin/jellyfin",
+  "web": "/usr/share/jellyfin/web",
+  "urls": {
+    "server": "https://repo.jellyfin.org/ubuntu/pool/main/j/jellyfin/jellyfin-server_12.4+ubu2404_amd64.deb",
+    "web": "https://repo.jellyfin.org/ubuntu/pool/main/j/jellyfin/jellyfin-web_12.4+ubu2404_all.deb"
+  }
+}

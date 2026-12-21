@@ -1,5 +1,3 @@
-[server-ci] pool jellyfin/ HTTP 403
-[server-ci] pool jellyfin-server/ HTTP 403
-[server-ci] pool jellyfin-web/ HTTP 403
-[server-ci] ERROR: jellyfin-server 12.4+ubu2404 paketi pool'da bulunamadı! Mevcut sonlar: []
-[server-ci] FAIL install_jellyfin: 12.4 jellyfin-server .deb pool'da bulunamadı
+[server-ci] Packages indirme (https://repo.jellyfin.org/ubuntu/dists/noble/main/binary-amd64/Packages) rc=0
+[server-ci] Kurulacak .deb URL'leri: {'server': 'https://repo.jellyfin.org/ubuntu/pool/main/j/jellyfin/jellyfin-server_12.4+ubu2404_amd64.deb', 'web': 'https://repo.jellyfin.org/ubuntu/pool/main/j/jellyfin/jellyfin-web_12.4+ubu2404_all.deb'}
+[server-ci] PASS install_jellyfin: bin=/usr/lib/jellyfin/bin/jellyfin, web=/usr/share/jellyfin/web, urls={'server': 'https://repo.jellyfin.org/ubuntu/pool/main/j/jellyfin/jellyfin-server_12.4+ubu2404_amd64.deb', 'web': 'https://repo.jellyfin.org/ubuntu/pool/main/j/jellyfin/jellyfin-web_12.4+ubu2404_all.deb'}

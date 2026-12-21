@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "package": "jellyfin-server",
+    "version": "12.4+ubu2404",
+    "filename": "pool/main/j/jellyfin/jellyfin-server_12.4+ubu2404_amd64.deb"
+  },
+  {
+    "package": "jellyfin-web",
+    "version": "12.4+ubu2404",
+    "filename": "pool/main/j/jellyfin/jellyfin-web_12.4+ubu2404_all.deb"
+  }
+]

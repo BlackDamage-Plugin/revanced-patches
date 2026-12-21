@@ -11,6 +11,10 @@
     "lyrics_settings_separated": {
       "ok": false,
       "detail": "DisabledProviders'a söz kaynağı göndermek reddedildi (HTTP 0, beklenen 400); DisabledLyricsProviders ayrı çalıştı (HTTP 0)"
+    },
+    "translate_itemId_fallback_and_overrides": {
+      "ok": false,
+      "detail": "music_items.json boş — itemId fallback testi yapılamadı"
     }
   },
   "ok": false
