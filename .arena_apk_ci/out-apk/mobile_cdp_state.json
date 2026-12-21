@@ -1,8 +1,8 @@
 {
   "stages": {
-    "find_pid": {
+    "cdp_targets": {
       "ok": false,
-      "detail": ""
+      "detail": "Remote end closed connection without response"
     }
   }
 }

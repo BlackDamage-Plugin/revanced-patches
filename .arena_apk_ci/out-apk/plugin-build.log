@@ -1,13 +1,11 @@
   Determining projects to restore...
-  Restored /tmp/server-work-apk/jellyfin-plugin-trsub/Jellyfin.Plugin.TRSub.csproj (in 2.75 sec).
-/usr/share/dotnet/sdk/11.0.100/Microsoft.Common.CurrentVersion.targets(866,5): error : The BaseIntermediateOutputPath must end with a trailing slash. [/tmp/server-work-apk/jellyfin-plugin-trsub/Jellyfin.Plugin.TRSub.csproj]
+  Restored /tmp/server-work-apk/jellyfin-plugin-trsub/Jellyfin.Plugin.TRSub.csproj (in 2.11 sec).
+  Jellyfin.Plugin.TRSub -> /tmp/out-net10-apk/Jellyfin.Plugin.TRSub.dll
 
-Build FAILED.
-
-/usr/share/dotnet/sdk/11.0.100/Microsoft.Common.CurrentVersion.targets(866,5): error : The BaseIntermediateOutputPath must end with a trailing slash. [/tmp/server-work-apk/jellyfin-plugin-trsub/Jellyfin.Plugin.TRSub.csproj]
+Build succeeded.
     0 Warning(s)
-    1 Error(s)
+    0 Error(s)
 
-Time Elapsed 00:00:04.19
+Time Elapsed 00:00:13.37
 
 --- STDERR ---

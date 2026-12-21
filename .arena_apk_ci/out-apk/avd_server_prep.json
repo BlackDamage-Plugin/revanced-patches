@@ -5,12 +5,16 @@
       "detail": "jellyfin_paths.json"
     },
     "plugin_build": {
-      "ok": false,
-      "detail": "rc=1"
+      "ok": true,
+      "detail": "rc=0"
+    },
+    "plugin_preinstall": {
+      "ok": true,
+      "detail": "Jellyfin.Plugin.TRSub.dll,SharpCompress.dll,meta.json"
     },
     "mock_llm_started": {
       "ok": true,
-      "detail": "pid=4643"
+      "detail": "pid=4957"
     },
     "start_server": {
       "ok": true,
@@ -33,9 +37,13 @@
       "detail": "3 items"
     },
     "plugin_active": {
-      "ok": false,
-      "detail": "[]"
+      "ok": true,
+      "detail": "[{'Name': 'TRSub', 'Status': 'Active', 'Version': '1.4.0.0'}]"
+    },
+    "mock_translate_config": {
+      "ok": true,
+      "detail": "HTTP 200: {'DisabledProviders': '', 'SubdlApiKey': '', 'AltyazidbApiKey': '', 'SubsourceApiKey': '', 'OpensubtitlesApiKey': '', 'AniziumSession': '', 'AutoSelec"
     }
   },
-  "ok": false
+  "ok": true
 }
