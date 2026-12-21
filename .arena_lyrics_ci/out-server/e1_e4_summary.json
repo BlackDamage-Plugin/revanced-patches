@@ -5,85 +5,17 @@
       "detail": "bin=/usr/lib/jellyfin/bin/jellyfin, web=/usr/share/jellyfin/web, urls={'server': 'https://repo.jellyfin.org/ubuntu/pool/main/j/jellyfin/jellyfin-server_12.4+ubu2404_amd64.deb', 'web': 'https://repo.jellyfin.org/ubuntu/pool/main/j/jellyfin/jellyfin-web_12.4+ubu2404_all.deb', 'ffmpeg': 'https://repo.jellyfin.org/ubuntu/pool/main/j/jellyfin-ffmpeg/jellyfin-ffmpeg8_8.1.3-2-noble_amd64.deb'}"
     },
     "jellyfin_start_wizard": {
-      "ok": true,
-      "detail": "Jellyfin 12.4.0 localhost:8096 üzerinde başladı (hedef 12.4 doğrulandı=True)"
-    },
-    "wizard_auth": {
-      "ok": true,
-      "detail": "Admin oluşturuldu, normal kullanıcı (SubtitleManagement yetkisiz) hazırlanıyor"
-    },
-    "plugin_loaded": {
       "ok": false,
-      "detail": "Plugin Active değil: []"
+      "detail": "Jellyfin wizard başlangıcı zaman aşımına uğradı"
     },
     "music_library": {
-      "ok": true,
-      "detail": "Kütüphanede 3 test şarkısı oluşturuldu: ['Shape of You', 'Blinding Lights', 'Hello']",
-      "items": [
-        {
-          "Id": "bc64bdc69cf378a7a3500698934731ef",
-          "Name": "Shape of You",
-          "Artists": [
-            "Ed Sheeran"
-          ],
-          "Album": "Divide",
-          "RunTimeTicks": 2330000000,
-          "expectedTitle": "Shape of You",
-          "expectedArtist": "Ed Sheeran"
-        },
-        {
-          "Id": "c2b232da30b9fb63c016cf482caf73bb",
-          "Name": "Blinding Lights",
-          "Artists": [
-            "The Weeknd"
-          ],
-          "Album": "After Hours",
-          "RunTimeTicks": 2000000000,
-          "expectedTitle": "Blinding Lights",
-          "expectedArtist": "The Weeknd"
-        },
-        {
-          "Id": "e5efe0d28b4a3b4283c55308d87ca0d9",
-          "Name": "Hello",
-          "Artists": [
-            "Adele"
-          ],
-          "Album": "25",
-          "RunTimeTicks": 2860000000,
-          "expectedTitle": "Hello",
-          "expectedArtist": "Adele"
-        }
-      ]
+      "ok": false,
+      "detail": "Kütüphanede 0 test şarkısı oluşturuldu: []",
+      "items": []
     },
     "auth_tokens": {
-      "ok": true,
-      "detail": "Admin ve normal kullanıcı (musicfan) oturum açtı"
-    },
-    "live_3_sources_ok": {
       "ok": false,
-      "detail": "Gerçek canlı söz (ok) dönen kaynaklar: [] (beklenen: lrclib, netease, kugou hepsi ok)",
-      "okSources": [],
-      "bestPerSource": {}
-    },
-    "lyrics_sources_endpoint": {
-      "ok": false,
-      "detail": "GET /TRSub/Lyrics/Sources → 0 kaynak döndü (normal kullanıcı HTTP 404)"
-    },
-    "auth_policy_split": {
-      "ok": false,
-      "detail": "Normal kullanıcı: Lyrics=404, Sources=404, Translate=404; Admin uçlarına normal kullanıcı: TestTranslate=404, ClearCache=404; Anonim Lyrics=404"
-    },
-    "standard_lyrics_flow": {
-      "ok": false,
-      "detail": "Standart Jellyfin akışı: RemoteSearch=0 sonuç, indirme HTTP None (None satır), GET /Audio/{id}/Lyrics HTTP 404 (0 satır), .lrc sidecar=[]"
-    },
-    "lyrics_response_always_five_sources": {
-      "ok": false,
-      "detail": "Tüm /TRSub/Lyrics yanıtlarında (tümü ve ?source= tek kaynak) sources 5 kaynağı içeriyor (doğrulandı=False); DisabledLyricsProviders ile kapatılan musixmatch status=off & enabled=false (doğrulandı=False, HTTP 404)"
-    },
-    "genius_ok_lyrics_ovh_and_musixmatch_risk": {
-      "ok": false,
-      "detail": "Genius canlı durumu None (None satır, synced=None, detail=None); Musixmatch tüm sorgularda dürüst risk (doğrulandı=False)"
+      "detail": "Admin veya musicfan token alınamadı"
     },
     "translate_timeMs_and_cache": {
       "ok": false,
@@ -99,7 +31,7 @@
     },
     "translate_itemId_fallback_and_overrides": {
       "ok": false,
-      "detail": "itemId satır çözümü 0 satır timeMs korundu=False; override provider=None/model=None; cold mock=0, warm=0 (fromCache=None), style override'a geçince mock=0 (fromCache=None); flags=(False,False,False)"
+      "detail": "music_items.json boş — itemId fallback testi yapılamadı"
     }
   },
   "ok": false

@@ -1,9 +1,9 @@
 {
-  "LocalAddress": "http://127.0.0.1:8096",
-  "ServerName": "ip-10-0-133-27",
-  "Version": "12.4.0",
-  "ProductName": "Jellyfin Server",
-  "OperatingSystem": "",
-  "Id": "0191a37d59f94858b1a490796dff54f8",
-  "StartupWizardCompleted": false
+  "localAddress": "http://127.0.0.1:8096",
+  "serverName": "runnervmdxvd2",
+  "version": "12.4.0",
+  "productName": "Jellyfin Server",
+  "operatingSystem": "",
+  "id": "203a80b4e16b431cbf4b05363fd38be3",
+  "startupWizardCompleted": false
 }
