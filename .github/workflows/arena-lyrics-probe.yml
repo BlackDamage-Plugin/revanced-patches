@@ -11,8 +11,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: arena/0e2b741b-revanced-patches
-      - name: Run probe4
-        run: bash .arena_lyrics_ci/scripts/probe4.sh
+      - name: Run probe5
+        run: bash .arena_lyrics_ci/scripts/probe5.sh
       - name: Commit probe results
         if: always()
         run: |
