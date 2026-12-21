@@ -1,0 +1,27 @@
+name: arena-server-ci
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  server-ci:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/0e2b741b-revanced-patches
+      - name: Build TRSub (net10/net9) and run live Jellyfin 12.4 tests
+        continue-on-error: true
+        run: bash .arena_lyrics_ci/scripts/run_server_ci.sh
+      - name: Commit and push server CI results
+        if: always()
+        run: |
+          cd "${{ github.workspace }}"
+          git config user.name "arena-ci-bot"
+          git config user.email "arena-ci-bot@users.noreply.github.com"
+          git add -f .arena_lyrics_ci/out-server
+          if ! git diff --cached --quiet; then
+            git commit -m "ci: TRSub server build & live Jellyfin 12.4 test results"
+            git push origin HEAD:arena/0e2b741b-revanced-patches
+          fi
