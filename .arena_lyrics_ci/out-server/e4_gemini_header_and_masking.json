@@ -13,7 +13,7 @@
     }
   ],
   "masking": {
-    "httpGetConfig": 401,
+    "httpGetConfig": 404,
     "allSecretsMaskedInDto": false,
     "noPlainSecretInRawJson": true,
     "maskedPostPreservesOriginalKey": false,

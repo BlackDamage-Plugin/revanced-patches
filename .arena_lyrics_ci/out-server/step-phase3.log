@@ -1,5 +1,5 @@
-[server-ci] Mock LLM sunucusu 127.0.0.1:37855 üzerinde dinliyor
+[server-ci] Mock LLM sunucusu 127.0.0.1:35143 üzerinde dinliyor
 [server-ci] FAIL translate_timeMs_and_cache: Çeviri/cache testinde hata var: ['gemini', 'openrouter', 'openai', 'groq', 'deepseek', 'custom']
 [server-ci] FAIL gemini_header_and_masking: Gemini x-goog-api-key header gönderildi ve URL'de key= parametresi yok (doğrulandı=False); tüm secret'lar maskeli (mask=••••••••), maskeli POST anahtarı ezmedi (False)
-[server-ci] FAIL lyrics_settings_separated: DisabledProviders'a söz kaynağı göndermek reddedildi (HTTP 401, beklenen 400); DisabledLyricsProviders ayrı çalıştı (HTTP 401)
+[server-ci] FAIL lyrics_settings_separated: DisabledProviders'a söz kaynağı göndermek reddedildi (HTTP 404, beklenen 400); DisabledLyricsProviders ayrı çalıştı (HTTP 404)
 [server-ci] FAIL translate_itemId_fallback_and_overrides: music_items.json boş — itemId fallback testi yapılamadı
