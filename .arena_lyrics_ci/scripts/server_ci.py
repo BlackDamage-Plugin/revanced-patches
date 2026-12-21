@@ -294,6 +294,37 @@ def start_jellyfin(label):
     if ffmpeg_path:
         cmd += ["--ffmpeg", ffmpeg_path]
 
+    # Bind çakışması önleme: Jellyfin 12.4 SetupServer tüm arayüzlere bind denerken
+    # wildcard + özel IP tekrarı AddressInUse yarışına yol açabiliyor; loopback-only
+    # network.xml ön tohumlaması tek arayüz bind'i garanti eder.
+    net_cfg = JF_LIVE / "config" / "network.xml"
+    if not net_cfg.exists():
+        try:
+            net_cfg.write_text(
+                '<?xml version="1.0" encoding="utf-8"?>\n'
+                '<NetworkConfiguration>\n'
+                '  <EnableHttps>false</EnableHttps>\n'
+                '  <RequireHttps>false</RequireHttps>\n'
+                '  <CertificatePath></CertificatePath>\n'
+                '  <CertificatePassword></CertificatePassword>\n'
+                '  <InternalHttpPort>8096</InternalHttpPort>\n'
+                '  <InternalHttpsPort>8920</InternalHttpsPort>\n'
+                '  <PublicHttpPort>8096</PublicHttpPort>\n'
+                '  <PublicHttpsPort>8920</PublicHttpsPort>\n'
+                '  <AutoDiscovery>true</AutoDiscovery>\n'
+                '  <EnableIPv4>true</EnableIPv4>\n'
+                '  <EnableIPv6>false</EnableIPv6>\n'
+                '  <EnableRemoteAccess>true</EnableRemoteAccess>\n'
+                '  <LocalNetworkAddresses>\n'
+                '    <string>127.0.0.1</string>\n'
+                '  </LocalNetworkAddresses>\n'
+                '  <IgnoreVirtualInterfaces>true</IgnoreVirtualInterfaces>\n'
+                '</NetworkConfiguration>\n',
+                encoding="utf-8")
+            log("network.xml loopback-only bind ile ön tohumlandı")
+        except Exception as _ex:
+            log(f"network.xml ön tohumlama atlandı: {_ex}")
+
     out_path = Path(f"/tmp/jellyfin-{label}.stdout.log")
     f = open(out_path, "w")
     proc = subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT, cwd="/tmp", start_new_session=True)
