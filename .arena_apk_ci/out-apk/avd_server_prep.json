@@ -1,0 +1,41 @@
+{
+  "steps": {
+    "install_jellyfin": {
+      "ok": true,
+      "detail": "jellyfin_paths.json"
+    },
+    "plugin_build": {
+      "ok": false,
+      "detail": "rc=1"
+    },
+    "mock_llm_started": {
+      "ok": true,
+      "detail": "pid=4643"
+    },
+    "start_server": {
+      "ok": true,
+      "detail": ""
+    },
+    "admin_auth": {
+      "ok": true,
+      "detail": ""
+    },
+    "music_user": {
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    "music_auth": {
+      "ok": true,
+      "detail": ""
+    },
+    "prepare_music": {
+      "ok": true,
+      "detail": "3 items"
+    },
+    "plugin_active": {
+      "ok": false,
+      "detail": "[]"
+    }
+  },
+  "ok": false
+}

@@ -1,0 +1,4 @@
+Warning:  Different store and key passwords not supported for PKCS12 KeyStores. Ignoring user-specified -keypass value.
+Generating 2,048 bit RSA key pair and self-signed certificate (SHA384withRSA) with a validity of 10,000 days
+	for: CN=TRSub CI, O=TRSub, C=TR
+[Storing /tmp/apk-signing/trsub-release.keystore]

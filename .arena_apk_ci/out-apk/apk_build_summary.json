@@ -1,0 +1,12 @@
+{
+  "tvBuildExitCode": 1,
+  "mobileBuildExitCode": 1,
+  "tvApksignerExitCode": 1,
+  "mobileApksignerExitCode": 1,
+  "tvApk": {
+    "exists": false
+  },
+  "mobileApk": {
+    "exists": false
+  }
+}
