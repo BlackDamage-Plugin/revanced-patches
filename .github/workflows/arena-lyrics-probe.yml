@@ -1,11 +1,5 @@
 name: Arena Lyrics Probe
 on:
-  push:
-    branches:
-      - arena/0e2b741b-revanced-patches
-    paths:
-      - '.github/workflows/arena-lyrics-probe.yml'
-      - '.arena_lyrics_ci/**'
   workflow_dispatch:
 
 permissions:
@@ -16,24 +10,33 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - name: Run probe and commit outputs back
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/0e2b741b-revanced-patches
+          fetch-depth: 1
+      - name: Probe environment and network
+        shell: bash
         run: |
-          set -x
+          set +e
           mkdir -p .arena_lyrics_ci/out
-          OUT=.arena_lyrics_ci/out/probe.txt
           {
             echo "=== DATE ==="
             date -u
             echo "=== KVM ==="
             ls -la /dev/kvm 2>&1 || true
+            grep -E -c '(vmx|svm)' /proc/cpuinfo || true
             echo "=== JAVA ==="
             java -version 2>&1 || true
             ls -d /usr/lib/jvm/* 2>&1 || true
             echo "=== ANDROID ==="
             echo "ANDROID_HOME=$ANDROID_HOME ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
-            ls -la "${ANDROID_HOME:-/opt/android-sdk}" "${ANDROID_HOME:-/opt/android-sdk}/platforms" "${ANDROID_HOME:-/opt/android-sdk}/build-tools" 2>&1 || true
+            SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+            ls -la "$SDK" "$SDK/platforms" "$SDK/build-tools" "$SDK/cmdline-tools" 2>&1 || true
+            find "$SDK" -maxdepth 3 -name "adb" -o -name "apksigner" -o -name "sdkmanager" -o -name "emulator" 2>/dev/null || true
             echo "=== DOTNET ==="
             dotnet --info 2>&1 | head -40 || true
+            echo "=== PYTHON ==="
+            python3 --version 2>&1 || true
             echo "=== NETWORK ==="
             for u in \
               https://api.nuget.org/v3/index.json \
@@ -53,15 +56,16 @@ jobs:
               echo "$u -> $code"
             done
             echo "=== PROBE DONE ==="
-          } > "$OUT" 2>&1
-          cat "$OUT"
-      - name: Commit and push results to same branch
+          } > .arena_lyrics_ci/out/probe.txt 2>&1
+          cat .arena_lyrics_ci/out/probe.txt
+      - name: Commit probe results
+        if: always()
+        shell: bash
         run: |
+          set +e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin arena/0e2b741b-revanced-patches
-          git checkout arena/0e2b741b-revanced-patches
           git add -f .arena_lyrics_ci/out/probe.txt
-          git commit -m "[ci-results] probe results [skip ci]" || exit 0
-          git pull --rebase origin arena/0e2b741b-revanced-patches
-          git push origin arena/0e2b741b-revanced-patches
+          git commit -m "[ci-results] probe [skip ci]" || true
+          git pull --rebase origin arena/0e2b741b-revanced-patches || true
+          git push origin HEAD:arena/0e2b741b-revanced-patches
