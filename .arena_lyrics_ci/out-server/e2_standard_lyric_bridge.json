@@ -1,9 +1,61 @@
 {
   "remoteSearchHttp": 200,
-  "count": 0,
-  "getLyricsHttp": 404,
-  "getLyricsCount": 0,
-  "getLyricsSample": [],
-  "trsubSaveHttp": 404,
-  "lrcSidecarFiles": []
+  "count": 4,
+  "firstRemote": {
+    "Id": "997fad0be6a10796c269ab552610baa9_lrclib.U2hhcGUgb2YgWW91H0VkIFNoZWVyYW4fRGl2aWRlHzIzMzAwMA",
+    "ProviderName": "TRSub"
+  },
+  "remoteIdHasUnderscoreInOurPart": false,
+  "downloadHttp": 200,
+  "downloadLinesCount": 92,
+  "downloadSample": [
+    {
+      "Text": "The club isn't the best place to find a lover",
+      "Start": 116500000,
+      "Cues": []
+    },
+    {
+      "Text": "So the bar is where I go (mm-mm)",
+      "Start": 140500000,
+      "Cues": []
+    },
+    {
+      "Text": "Me and my friends at the table doing shots",
+      "Start": 167700000,
+      "Cues": []
+    },
+    {
+      "Text": "Drinking fast, and then we talk slow (mm-mm)",
+      "Start": 192100000,
+      "Cues": []
+    }
+  ],
+  "getLyricsHttp": 200,
+  "getLyricsCount": 92,
+  "getLyricsSample": [
+    {
+      "Text": "The club isn't the best place to find a lover",
+      "Start": 116500000,
+      "Cues": []
+    },
+    {
+      "Text": "So the bar is where I go (mm-mm)",
+      "Start": 140500000,
+      "Cues": []
+    },
+    {
+      "Text": "Me and my friends at the table doing shots",
+      "Start": 167700000,
+      "Cues": []
+    },
+    {
+      "Text": "Drinking fast, and then we talk slow (mm-mm)",
+      "Start": 192100000,
+      "Cues": []
+    }
+  ],
+  "trsubSaveHttp": 200,
+  "lrcSidecarFiles": [
+    "/tmp/music-lib/Shape of You.lrc"
+  ]
 }

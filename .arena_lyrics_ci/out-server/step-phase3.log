@@ -1,5 +1,5 @@
-[server-ci] Mock LLM sunucusu 127.0.0.1:34217 üzerinde dinliyor
-[server-ci] FAIL translate_timeMs_and_cache: Çeviri/cache testinde hata var: ['gemini', 'openrouter', 'openai', 'groq', 'deepseek', 'custom']
-[server-ci] FAIL gemini_header_and_masking: Gemini x-goog-api-key header gönderildi ve URL'de key= parametresi yok (doğrulandı=False); tüm secret'lar maskeli (mask=••••••••), maskeli POST anahtarı ezmedi (False)
-[server-ci] FAIL lyrics_settings_separated: DisabledProviders'a söz kaynağı göndermek reddedildi (HTTP 404, beklenen 400); DisabledLyricsProviders ayrı çalıştı (HTTP 404)
-[server-ci] FAIL translate_itemId_fallback_and_overrides: music_items.json boş — itemId fallback testi yapılamadı
+[server-ci] Mock LLM sunucusu 127.0.0.1:46679 üzerinde dinliyor
+[server-ci] PASS translate_timeMs_and_cache: 6 sağlayıcının 6'sında da 53 satır (3 batch, ters sıralı model yanıtı) %100 timeMs korundu, indeks eşleşmesi doğru ve cache hit'te 0 LLM çağrısı yapıldı
+[server-ci] PASS gemini_header_and_masking: Gemini x-goog-api-key header gönderildi ve URL'de key= parametresi yok (doğrulandı=True); tüm secret'lar maskeli (mask=••••••••), maskeli POST anahtarı ezmedi (True)
+[server-ci] PASS lyrics_settings_separated: DisabledProviders'a söz kaynağı göndermek reddedildi (HTTP 400, beklenen 400); DisabledLyricsProviders ayrı çalıştı (HTTP 200)
+[server-ci] PASS translate_itemId_fallback_and_overrides: itemId satır çözümü 92 satır timeMs korundu=True; override provider=openrouter/model=override-model-xyz; cold mock=4, warm=0 (fromCache=True), style override'a geçince mock=4 (fromCache=False); flags=(True,True,True)

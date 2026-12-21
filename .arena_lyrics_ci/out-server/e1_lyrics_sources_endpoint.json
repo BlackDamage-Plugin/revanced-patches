@@ -1,6 +1,134 @@
 {
-  "userHttp": 404,
-  "userResponse": "",
-  "probeHttp": 404,
-  "probeResponse": ""
+  "userHttp": 200,
+  "userResponse": {
+    "sources": [
+      {
+        "source": "lrclib",
+        "name": "lrclib",
+        "label": "LRCLIB",
+        "enabled": true,
+        "priority": 1,
+        "status": "idle",
+        "detail": "Henüz canlı kontrol yapılmadı (probe=true ile kontrol edin)",
+        "elapsedMs": 0
+      },
+      {
+        "source": "netease",
+        "name": "netease",
+        "label": "NetEase",
+        "enabled": true,
+        "priority": 2,
+        "status": "idle",
+        "detail": "Henüz canlı kontrol yapılmadı (probe=true ile kontrol edin)",
+        "elapsedMs": 0
+      },
+      {
+        "source": "kugou",
+        "name": "kugou",
+        "label": "Kugou",
+        "enabled": true,
+        "priority": 3,
+        "status": "idle",
+        "detail": "Henüz canlı kontrol yapılmadı (probe=true ile kontrol edin)",
+        "elapsedMs": 0
+      },
+      {
+        "source": "genius",
+        "name": "genius",
+        "label": "Genius",
+        "enabled": true,
+        "priority": 4,
+        "status": "idle",
+        "detail": "Henüz canlı kontrol yapılmadı (probe=true ile kontrol edin)",
+        "elapsedMs": 0
+      },
+      {
+        "source": "musixmatch",
+        "name": "musixmatch",
+        "label": "Musixmatch",
+        "enabled": true,
+        "priority": 5,
+        "status": "idle",
+        "detail": "Henüz canlı kontrol yapılmadı (probe=true ile kontrol edin)",
+        "elapsedMs": 0
+      }
+    ],
+    "order": [
+      "lrclib",
+      "netease",
+      "kugou",
+      "genius",
+      "musixmatch"
+    ],
+    "elapsedMs": 1,
+    "autoLoadLyrics": true,
+    "autoTranslateLyrics": false,
+    "lyricsDisplayMode": "dual"
+  },
+  "probeHttp": 200,
+  "probeResponse": {
+    "sources": [
+      {
+        "source": "lrclib",
+        "name": "lrclib",
+        "label": "LRCLIB",
+        "enabled": true,
+        "priority": 1,
+        "status": "ok",
+        "detail": "lrclib.net erişilebilir",
+        "elapsedMs": 261
+      },
+      {
+        "source": "netease",
+        "name": "netease",
+        "label": "NetEase",
+        "enabled": true,
+        "priority": 2,
+        "status": "ok",
+        "detail": "music.163.com /api/search/get düz JSON erişilebilir",
+        "elapsedMs": 405
+      },
+      {
+        "source": "kugou",
+        "name": "kugou",
+        "label": "Kugou",
+        "enabled": true,
+        "priority": 3,
+        "status": "ok",
+        "detail": "Kugou doğrudan söz arama erişilebilir",
+        "elapsedMs": 319
+      },
+      {
+        "source": "genius",
+        "name": "genius",
+        "label": "Genius",
+        "enabled": true,
+        "priority": 4,
+        "status": "risk",
+        "detail": "genius.com HTTP 403 (Cloudflare/IP engeli — istekte lyrics.ovh yedeği denenecek)",
+        "elapsedMs": 35
+      },
+      {
+        "source": "musixmatch",
+        "name": "musixmatch",
+        "label": "Musixmatch",
+        "enabled": true,
+        "priority": 5,
+        "status": "risk",
+        "detail": "Musixmatch token.get HTTP 200; anonim söz API'si kısıtlı (söz getirme risk durumunda)",
+        "elapsedMs": 938
+      }
+    ],
+    "order": [
+      "lrclib",
+      "netease",
+      "kugou",
+      "genius",
+      "musixmatch"
+    ],
+    "elapsedMs": 966,
+    "autoLoadLyrics": true,
+    "autoTranslateLyrics": false,
+    "lyricsDisplayMode": "dual"
+  }
 }

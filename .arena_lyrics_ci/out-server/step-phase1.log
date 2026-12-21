@@ -1,4 +1,8 @@
+[server-ci] Jellyfin başlatılıyor (deneme 1/3, wizard)
 [server-ci] network.xml loopback-only bind ile ön tohumlandı
 [server-ci] Jellyfin canlı (wizard): 12.4.0
-[server-ci] Jellyfin süreç çıkışı rc=-6 (stdout kaydedildi)
-[server-ci] FAIL jellyfin_start_wizard: Jellyfin wizard başlangıcı zaman aşımına uğradı
+[server-ci] PASS jellyfin_start_wizard: Jellyfin 12.4.0 localhost:8096 üzerinde başladı (hedef 12.4 doğrulandı=True)
+[server-ci] Wizard akışı: {'startupReadyPolls': 1, 'postConfigurationHttp': 204, 'getUserHttp': 200, 'getUserName': 'runner', 'postUserHttp': 204, 'postUserBody': '', 'postCompleteHttp': 204, 'postCompleteBody': '', 'wizardRetryAttempts': 0}
+[server-ci] Normal kullanıcı oluşturma HTTP 200
+[server-ci] PASS wizard_auth: Admin oluşturuldu, normal kullanıcı (SubtitleManagement yetkisiz) hazırlanıyor
+[server-ci] PASS plugin_loaded: TRSub yüklü ve Active: [{'Id': '7c1f3a925b6e4d219a472f8c6e0b1d55', 'Name': 'TRSub', 'Version': '1.4.0.0', 'Status': 'Active'}]

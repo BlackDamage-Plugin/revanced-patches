@@ -1,79 +1,1381 @@
 {
   "Shape of You": {
-    "http": 404,
-    "raw": "",
+    "http": 200,
+    "ok": true,
+    "itemId": "bc64bdc69cf378a7a3500698934731ef",
+    "title": "Shape of You",
+    "artist": "Ed Sheeran",
+    "selectedSource": "lrclib",
+    "synced": true,
+    "format": "lrc",
+    "totalLines": 92,
+    "sampleLines": [
+      {
+        "timeMs": 11650,
+        "text": "The club isn't the best place to find a lover"
+      },
+      {
+        "timeMs": 14050,
+        "text": "So the bar is where I go (mm-mm)"
+      },
+      {
+        "timeMs": 16770,
+        "text": "Me and my friends at the table doing shots"
+      },
+      {
+        "timeMs": 19210,
+        "text": "Drinking fast, and then we talk slow (mm-mm)"
+      },
+      {
+        "timeMs": 21570,
+        "text": "You come over and start up a conversation with just me"
+      },
+      {
+        "timeMs": 24220,
+        "text": "And trust me, I'll give it a chance now (mm-mm)"
+      },
+      {
+        "timeMs": 27060,
+        "text": "Take my hand, stop, put \"Van the Man\" on the jukebox"
+      },
+      {
+        "timeMs": 29250,
+        "text": "And then we start to dance"
+      }
+    ],
+    "sources": [
+      {
+        "source": "lrclib",
+        "status": "ok",
+        "synced": true,
+        "lineCount": 92,
+        "elapsedMs": 266,
+        "detail": "LRCLIB senkron LRC"
+      },
+      {
+        "source": "netease",
+        "status": "ok",
+        "synced": true,
+        "lineCount": 116,
+        "elapsedMs": 1486,
+        "detail": "NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: Ed Sheeran)"
+      },
+      {
+        "source": "kugou",
+        "status": "ok",
+        "synced": true,
+        "lineCount": 92,
+        "elapsedMs": 1388,
+        "detail": "Kugou LRC"
+      },
+      {
+        "source": "genius",
+        "status": "ok",
+        "synced": false,
+        "lineCount": 95,
+        "elapsedMs": 569,
+        "detail": "genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
+      },
+      {
+        "source": "musixmatch",
+        "status": "risk",
+        "synced": false,
+        "lineCount": 0,
+        "elapsedMs": 965,
+        "detail": "Musixmatch ücretsiz anonim erişimi kısıtlı ve doğrulanmış söz döndürmüyor: token.get HTTP 200 [uzunluk=56 (tamamı '0' — kısıtlı anonim token)]; track.search HTTP 200 → 5 kayıt, ilk sonuç: 'Casual — Doja Cat' (istenen 'Shape of You' ile uyuşmuyorsa önbellek/sahte yanıt) (track.subtitle.get HTTP 404 / karıştırılmış gövde — sahte metin gösterilmedi)"
+      }
+    ],
+    "elapsedMs": 1518,
+    "fromCache": false,
+    "message": "LRCLIB: LRCLIB senkron LRC",
     "perSource": {
       "lrclib": {
-        "http": 404,
-        "raw": ""
+        "http": 200,
+        "ok": true,
+        "itemId": "bc64bdc69cf378a7a3500698934731ef",
+        "title": "Shape of You",
+        "artist": "Ed Sheeran",
+        "selectedSource": "lrclib",
+        "synced": true,
+        "format": "lrc",
+        "totalLines": 92,
+        "sampleLines": [
+          {
+            "timeMs": 11650,
+            "text": "The club isn't the best place to find a lover"
+          },
+          {
+            "timeMs": 14050,
+            "text": "So the bar is where I go (mm-mm)"
+          },
+          {
+            "timeMs": 16770,
+            "text": "Me and my friends at the table doing shots"
+          },
+          {
+            "timeMs": 19210,
+            "text": "Drinking fast, and then we talk slow (mm-mm)"
+          }
+        ],
+        "sources": [
+          {
+            "source": "lrclib",
+            "status": "ok",
+            "synced": true,
+            "lineCount": 92,
+            "elapsedMs": 133,
+            "detail": "LRCLIB senkron LRC"
+          },
+          {
+            "source": "netease",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "kugou",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "genius",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "musixmatch",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          }
+        ],
+        "elapsedMs": 134,
+        "fromCache": false,
+        "message": "LRCLIB: LRCLIB senkron LRC"
       },
       "netease": {
-        "http": 404,
-        "raw": ""
+        "http": 200,
+        "ok": true,
+        "itemId": "bc64bdc69cf378a7a3500698934731ef",
+        "title": "Shape of You",
+        "artist": "Ed Sheeran",
+        "selectedSource": "netease",
+        "synced": true,
+        "format": "lrc",
+        "totalLines": 116,
+        "sampleLines": [
+          {
+            "timeMs": 0,
+            "text": "制作人 : Steve Mac"
+          },
+          {
+            "timeMs": 1000,
+            "text": "作词 : Ed Sheeran/Johnny McDaid/Kandi Burruss/Kevin Briggs/Steve Mac/Tameka Cottle"
+          },
+          {
+            "timeMs": 2000,
+            "text": "作曲 : Ed Sheeran/Johnny McDaid/Kandi Burruss/Kevin Briggs/Steve Mac/Tameka Cottle"
+          },
+          {
+            "timeMs": 9480,
+            "text": "The club isn't the best place to find a lover"
+          }
+        ],
+        "sources": [
+          {
+            "source": "lrclib",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "netease",
+            "status": "ok",
+            "synced": true,
+            "lineCount": 116,
+            "elapsedMs": 730,
+            "detail": "NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: Ed Sheeran)"
+          },
+          {
+            "source": "kugou",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "genius",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "musixmatch",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          }
+        ],
+        "elapsedMs": 730,
+        "fromCache": false,
+        "message": "NETEASE: NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: Ed Sheeran)"
       },
       "kugou": {
-        "http": 404,
-        "raw": ""
+        "http": 200,
+        "ok": true,
+        "itemId": "bc64bdc69cf378a7a3500698934731ef",
+        "title": "Shape of You",
+        "artist": "Ed Sheeran",
+        "selectedSource": "kugou",
+        "synced": true,
+        "format": "lrc",
+        "totalLines": 92,
+        "sampleLines": [
+          {
+            "timeMs": 0,
+            "text": "Shape of You - Ed Sheeran (艾德·希兰)"
+          },
+          {
+            "timeMs": 2120,
+            "text": "Lyrics by：Ed Sheeran/Steve Mac/Johnny McDaid"
+          },
+          {
+            "timeMs": 4240,
+            "text": "Composed by：Ed Sheeran/Steve Mac/Johnny McDaid"
+          },
+          {
+            "timeMs": 6360,
+            "text": "Produced by：Steve Mac"
+          }
+        ],
+        "sources": [
+          {
+            "source": "lrclib",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "netease",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "kugou",
+            "status": "ok",
+            "synced": true,
+            "lineCount": 92,
+            "elapsedMs": 36,
+            "detail": "Kugou LRC"
+          },
+          {
+            "source": "genius",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "musixmatch",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          }
+        ],
+        "elapsedMs": 36,
+        "fromCache": false,
+        "message": "KUGOU: Kugou LRC"
       },
       "genius": {
-        "http": 404,
-        "raw": ""
+        "http": 200,
+        "ok": true,
+        "itemId": "bc64bdc69cf378a7a3500698934731ef",
+        "title": "Shape of You",
+        "artist": "Ed Sheeran",
+        "selectedSource": "genius",
+        "synced": false,
+        "format": "txt",
+        "totalLines": 104,
+        "sampleLines": [
+          {
+            "text": "The club isn't the best place to find a lover"
+          },
+          {
+            "text": "So the bar is where I go"
+          },
+          {
+            "text": "Me and my friends at the table doing shots"
+          },
+          {
+            "text": "Drinking fast and then we talk slow"
+          }
+        ],
+        "sources": [
+          {
+            "source": "lrclib",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "netease",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "kugou",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "genius",
+            "status": "ok",
+            "synced": false,
+            "lineCount": 104,
+            "elapsedMs": 105,
+            "detail": "genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
+          },
+          {
+            "source": "musixmatch",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          }
+        ],
+        "elapsedMs": 105,
+        "fromCache": false,
+        "message": "GENIUS: genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
       },
       "musixmatch": {
-        "http": 404,
-        "raw": ""
+        "http": 200,
+        "ok": false,
+        "itemId": "bc64bdc69cf378a7a3500698934731ef",
+        "title": "Shape of You",
+        "artist": "Ed Sheeran",
+        "selectedSource": "",
+        "synced": false,
+        "format": "txt",
+        "totalLines": 0,
+        "sampleLines": [],
+        "sources": [
+          {
+            "source": "lrclib",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "netease",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "kugou",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "genius",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "musixmatch",
+            "status": "risk",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 635,
+            "detail": "Musixmatch ücretsiz anonim erişimi kısıtlı ve doğrulanmış söz döndürmüyor: token.get HTTP 200 [uzunluk=56 (tamamı '0' — kısıtlı anonim token)]; track.search HTTP 200 → 5 kayıt, ilk sonuç: 'Casual — Doja Cat' (istenen 'Shape of You' ile uyuşmuyorsa önbellek/sahte yanıt) (track.subtitle.get HTTP 404 / karıştırılmış gövde — sahte metin gösterilmedi)"
+          }
+        ],
+        "elapsedMs": 635,
+        "fromCache": false,
+        "message": "Seçilen kaynaklardan söz alınamadı: lrclib=off, netease=off, kugou=off, genius=off, musixmatch=risk"
       }
     }
   },
+  "_best": {
+    "lrclib": {
+      "score": [
+        1,
+        92
+      ],
+      "status": "ok",
+      "detail": "LRCLIB senkron LRC",
+      "synced": true,
+      "lineCount": 92,
+      "fromTrack": "Shape of You"
+    },
+    "netease": {
+      "score": [
+        1,
+        116
+      ],
+      "status": "ok",
+      "detail": "NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: Ed Sheeran)",
+      "synced": true,
+      "lineCount": 116,
+      "fromTrack": "Shape of You"
+    },
+    "kugou": {
+      "score": [
+        1,
+        92
+      ],
+      "status": "ok",
+      "detail": "Kugou LRC",
+      "synced": true,
+      "lineCount": 92,
+      "fromTrack": "Shape of You"
+    },
+    "genius": {
+      "score": [
+        1,
+        95
+      ],
+      "status": "ok",
+      "detail": "genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)",
+      "synced": false,
+      "lineCount": 95,
+      "fromTrack": "Shape of You"
+    },
+    "musixmatch": {
+      "score": [
+        0,
+        0
+      ],
+      "status": "risk",
+      "detail": "Musixmatch ücretsiz anonim erişimi kısıtlı ve doğrulanmış söz döndürmüyor: token.get HTTP 200 [uzunluk=56 (tamamı '0' — kısıtlı anonim token)]; track.search HTTP 200 → 5 kayıt, ilk sonuç: 'Casual — Doja Cat' (istenen 'Shape of You' ile uyuşmuyorsa önbellek/sahte yanıt) (track.subtitle.get HTTP 404 / karıştırılmış gövde — sahte metin gösterilmedi)",
+      "synced": false,
+      "lineCount": 0,
+      "fromTrack": "Shape of You"
+    }
+  },
   "Blinding Lights": {
-    "http": 404,
-    "raw": "",
+    "http": 200,
+    "ok": true,
+    "itemId": "c2b232da30b9fb63c016cf482caf73bb",
+    "title": "Blinding Lights",
+    "artist": "The Weeknd",
+    "selectedSource": "lrclib",
+    "synced": true,
+    "format": "lrc",
+    "totalLines": 37,
+    "sampleLines": [
+      {
+        "timeMs": 27390,
+        "text": "I been tryna call"
+      },
+      {
+        "timeMs": 30180,
+        "text": "I've been on my own for long enough"
+      },
+      {
+        "timeMs": 32870,
+        "text": "Maybe you can show me how to love, maybe"
+      },
+      {
+        "timeMs": 38460,
+        "text": "I'm going through withdrawals"
+      },
+      {
+        "timeMs": 41410,
+        "text": "You don't even have to do too much"
+      },
+      {
+        "timeMs": 44210,
+        "text": "You can turn me on with just a touch, baby"
+      },
+      {
+        "timeMs": 49630,
+        "text": "I look around and"
+      },
+      {
+        "timeMs": 50810,
+        "text": "Sin City's cold and empty"
+      }
+    ],
+    "sources": [
+      {
+        "source": "lrclib",
+        "status": "ok",
+        "synced": true,
+        "lineCount": 37,
+        "elapsedMs": 131,
+        "detail": "LRCLIB senkron LRC"
+      },
+      {
+        "source": "netease",
+        "status": "ok",
+        "synced": true,
+        "lineCount": 38,
+        "elapsedMs": 735,
+        "detail": "NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: The Weeknd)"
+      },
+      {
+        "source": "kugou",
+        "status": "ok",
+        "synced": true,
+        "lineCount": 48,
+        "elapsedMs": 676,
+        "detail": "Kugou LRC"
+      },
+      {
+        "source": "genius",
+        "status": "ok",
+        "synced": false,
+        "lineCount": 35,
+        "elapsedMs": 105,
+        "detail": "genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
+      },
+      {
+        "source": "musixmatch",
+        "status": "risk",
+        "synced": false,
+        "lineCount": 0,
+        "elapsedMs": 975,
+        "detail": "Musixmatch ücretsiz anonim erişimi kısıtlı ve doğrulanmış söz döndürmüyor: token.get HTTP 200 [uzunluk=56 (tamamı '0' — kısıtlı anonim token)]; track.search HTTP 200 → 5 kayıt, ilk sonuç: 'Casual — Doja Cat' (istenen 'Blinding Lights' ile uyuşmuyorsa önbellek/sahte yanıt) (track.subtitle.get HTTP 404 / karıştırılmış gövde — sahte metin gösterilmedi)"
+      }
+    ],
+    "elapsedMs": 976,
+    "fromCache": false,
+    "message": "LRCLIB: LRCLIB senkron LRC",
     "perSource": {
       "lrclib": {
-        "http": 404,
-        "raw": ""
+        "http": 200,
+        "ok": true,
+        "itemId": "c2b232da30b9fb63c016cf482caf73bb",
+        "title": "Blinding Lights",
+        "artist": "The Weeknd",
+        "selectedSource": "lrclib",
+        "synced": true,
+        "format": "lrc",
+        "totalLines": 37,
+        "sampleLines": [
+          {
+            "timeMs": 27390,
+            "text": "I been tryna call"
+          },
+          {
+            "timeMs": 30180,
+            "text": "I've been on my own for long enough"
+          },
+          {
+            "timeMs": 32870,
+            "text": "Maybe you can show me how to love, maybe"
+          },
+          {
+            "timeMs": 38460,
+            "text": "I'm going through withdrawals"
+          }
+        ],
+        "sources": [
+          {
+            "source": "lrclib",
+            "status": "ok",
+            "synced": true,
+            "lineCount": 37,
+            "elapsedMs": 130,
+            "detail": "LRCLIB senkron LRC"
+          },
+          {
+            "source": "netease",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "kugou",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "genius",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "musixmatch",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          }
+        ],
+        "elapsedMs": 130,
+        "fromCache": false,
+        "message": "LRCLIB: LRCLIB senkron LRC"
       },
       "netease": {
-        "http": 404,
-        "raw": ""
+        "http": 200,
+        "ok": true,
+        "itemId": "c2b232da30b9fb63c016cf482caf73bb",
+        "title": "Blinding Lights",
+        "artist": "The Weeknd",
+        "selectedSource": "netease",
+        "synced": true,
+        "format": "lrc",
+        "totalLines": 38,
+        "sampleLines": [
+          {
+            "timeMs": 0,
+            "text": "制作人 : The Weeknd/Max Martin/Oscar Holter/Abel Tesfaye"
+          },
+          {
+            "timeMs": 1000,
+            "text": "作词 : Max Martin/Oscar Holter/Ahmad Balshe/Abel \"The Weeknd\" Tesfaye/Jason \"DaHeala\" Quenneville"
+          },
+          {
+            "timeMs": 2000,
+            "text": "作曲 : Max Martin/Oscar Holter/Ahmad Balshe/Abel \"The Weeknd\" Tesfaye/Jason \"DaHeala\" Quenneville"
+          },
+          {
+            "timeMs": 13564,
+            "text": "Yeah"
+          }
+        ],
+        "sources": [
+          {
+            "source": "lrclib",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "netease",
+            "status": "ok",
+            "synced": true,
+            "lineCount": 38,
+            "elapsedMs": 729,
+            "detail": "NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: The Weeknd)"
+          },
+          {
+            "source": "kugou",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "genius",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "musixmatch",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          }
+        ],
+        "elapsedMs": 729,
+        "fromCache": false,
+        "message": "NETEASE: NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: The Weeknd)"
       },
       "kugou": {
-        "http": 404,
-        "raw": ""
+        "http": 200,
+        "ok": true,
+        "itemId": "c2b232da30b9fb63c016cf482caf73bb",
+        "title": "Blinding Lights",
+        "artist": "The Weeknd",
+        "selectedSource": "kugou",
+        "synced": true,
+        "format": "lrc",
+        "totalLines": 48,
+        "sampleLines": [
+          {
+            "timeMs": 0,
+            "text": "Blinding Lights - The Weeknd"
+          },
+          {
+            "timeMs": 4690,
+            "text": "Lyrics by：Abel \"The Weeknd\" Tesfaye/Ahmad Balshe/Jason \"DaHeala\" Quenneville/Max Martin/Oscar Holter"
+          },
+          {
+            "timeMs": 9380,
+            "text": "Composed by：Abel \"The Weeknd\" Tesfaye/Ahmad Balshe/Jason \"DaHeala\" Quenneville/Max Martin/Oscar Holter"
+          },
+          {
+            "timeMs": 14070,
+            "text": "Yeah"
+          }
+        ],
+        "sources": [
+          {
+            "source": "lrclib",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "netease",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "kugou",
+            "status": "ok",
+            "synced": true,
+            "lineCount": 48,
+            "elapsedMs": 32,
+            "detail": "Kugou LRC"
+          },
+          {
+            "source": "genius",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "musixmatch",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          }
+        ],
+        "elapsedMs": 32,
+        "fromCache": false,
+        "message": "KUGOU: Kugou LRC"
       },
       "genius": {
-        "http": 404,
-        "raw": ""
+        "http": 200,
+        "ok": true,
+        "itemId": "c2b232da30b9fb63c016cf482caf73bb",
+        "title": "Blinding Lights",
+        "artist": "The Weeknd",
+        "selectedSource": "genius",
+        "synced": false,
+        "format": "txt",
+        "totalLines": 35,
+        "sampleLines": [
+          {
+            "text": "Yeah"
+          },
+          {
+            "text": "I've been tryna call"
+          },
+          {
+            "text": "I've been on my own for long enough"
+          },
+          {
+            "text": "Maybe you can show me how to love, maybe"
+          }
+        ],
+        "sources": [
+          {
+            "source": "lrclib",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "netease",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "kugou",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "genius",
+            "status": "ok",
+            "synced": false,
+            "lineCount": 35,
+            "elapsedMs": 113,
+            "detail": "genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
+          },
+          {
+            "source": "musixmatch",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          }
+        ],
+        "elapsedMs": 114,
+        "fromCache": false,
+        "message": "GENIUS: genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
       },
       "musixmatch": {
-        "http": 404,
-        "raw": ""
+        "http": 200,
+        "ok": false,
+        "itemId": "c2b232da30b9fb63c016cf482caf73bb",
+        "title": "Blinding Lights",
+        "artist": "The Weeknd",
+        "selectedSource": "",
+        "synced": false,
+        "format": "txt",
+        "totalLines": 0,
+        "sampleLines": [],
+        "sources": [
+          {
+            "source": "lrclib",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "netease",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "kugou",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "genius",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "musixmatch",
+            "status": "risk",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 661,
+            "detail": "Musixmatch ücretsiz anonim erişimi kısıtlı ve doğrulanmış söz döndürmüyor: token.get HTTP 200 [uzunluk=56 (tamamı '0' — kısıtlı anonim token)]; track.search HTTP 200 → 5 kayıt, ilk sonuç: 'Casual — Doja Cat' (istenen 'Blinding Lights' ile uyuşmuyorsa önbellek/sahte yanıt) (track.subtitle.get HTTP 404 / karıştırılmış gövde — sahte metin gösterilmedi)"
+          }
+        ],
+        "elapsedMs": 662,
+        "fromCache": false,
+        "message": "Seçilen kaynaklardan söz alınamadı: lrclib=off, netease=off, kugou=off, genius=off, musixmatch=risk"
       }
     }
   },
   "Hello": {
-    "http": 404,
-    "raw": "",
+    "http": 200,
+    "ok": true,
+    "itemId": "e5efe0d28b4a3b4283c55308d87ca0d9",
+    "title": "Hello",
+    "artist": "Adele",
+    "selectedSource": "lrclib",
+    "synced": true,
+    "format": "lrc",
+    "totalLines": 48,
+    "sampleLines": [
+      {
+        "timeMs": 18200,
+        "text": "Hello, it's me"
+      },
+      {
+        "timeMs": 23540,
+        "text": "I was wondering if after all these years you'd like to meet"
+      },
+      {
+        "timeMs": 29720,
+        "text": "To go over everything"
+      },
+      {
+        "timeMs": 35280,
+        "text": "They say that time's supposed to heal ya, but I ain't done much healing"
+      },
+      {
+        "timeMs": 42410,
+        "text": "Hello, can you hear me?"
+      },
+      {
+        "timeMs": 48030,
+        "text": "I'm in California dreaming about who we used to be"
+      },
+      {
+        "timeMs": 53820,
+        "text": "When we were younger and free"
+      },
+      {
+        "timeMs": 59930,
+        "text": "I've forgotten how it felt before the world fell at our feet"
+      }
+    ],
+    "sources": [
+      {
+        "source": "lrclib",
+        "status": "ok",
+        "synced": true,
+        "lineCount": 48,
+        "elapsedMs": 131,
+        "detail": "LRCLIB senkron LRC"
+      },
+      {
+        "source": "netease",
+        "status": "ok",
+        "synced": true,
+        "lineCount": 53,
+        "elapsedMs": 751,
+        "detail": "NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: Adele)"
+      },
+      {
+        "source": "kugou",
+        "status": "ok",
+        "synced": true,
+        "lineCount": 49,
+        "elapsedMs": 610,
+        "detail": "Kugou LRC"
+      },
+      {
+        "source": "genius",
+        "status": "ok",
+        "synced": false,
+        "lineCount": 51,
+        "elapsedMs": 122,
+        "detail": "genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
+      },
+      {
+        "source": "musixmatch",
+        "status": "risk",
+        "synced": false,
+        "lineCount": 0,
+        "elapsedMs": 1750,
+        "detail": "Musixmatch ücretsiz anonim erişimi kısıtlı ve doğrulanmış söz döndürmüyor: token.get HTTP 200 [uzunluk=56 (tamamı '0' — kısıtlı anonim token)]; track.search HTTP 200 → 5 kayıt, ilk sonuç: 'Casual — Doja Cat' (istenen 'Hello' ile uyuşmuyorsa önbellek/sahte yanıt) (track.subtitle.get HTTP 404 / karıştırılmış gövde — sahte metin gösterilmedi)"
+      }
+    ],
+    "elapsedMs": 1751,
+    "fromCache": false,
+    "message": "LRCLIB: LRCLIB senkron LRC",
     "perSource": {
       "lrclib": {
-        "http": 404,
-        "raw": ""
+        "http": 200,
+        "ok": true,
+        "itemId": "e5efe0d28b4a3b4283c55308d87ca0d9",
+        "title": "Hello",
+        "artist": "Adele",
+        "selectedSource": "lrclib",
+        "synced": true,
+        "format": "lrc",
+        "totalLines": 48,
+        "sampleLines": [
+          {
+            "timeMs": 18200,
+            "text": "Hello, it's me"
+          },
+          {
+            "timeMs": 23540,
+            "text": "I was wondering if after all these years you'd like to meet"
+          },
+          {
+            "timeMs": 29720,
+            "text": "To go over everything"
+          },
+          {
+            "timeMs": 35280,
+            "text": "They say that time's supposed to heal ya, but I ain't done much healing"
+          }
+        ],
+        "sources": [
+          {
+            "source": "lrclib",
+            "status": "ok",
+            "synced": true,
+            "lineCount": 48,
+            "elapsedMs": 131,
+            "detail": "LRCLIB senkron LRC"
+          },
+          {
+            "source": "netease",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "kugou",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "genius",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "musixmatch",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          }
+        ],
+        "elapsedMs": 132,
+        "fromCache": false,
+        "message": "LRCLIB: LRCLIB senkron LRC"
       },
       "netease": {
-        "http": 404,
-        "raw": ""
+        "http": 200,
+        "ok": true,
+        "itemId": "e5efe0d28b4a3b4283c55308d87ca0d9",
+        "title": "Hello",
+        "artist": "Adele",
+        "selectedSource": "netease",
+        "synced": true,
+        "format": "lrc",
+        "totalLines": 53,
+        "sampleLines": [
+          {
+            "timeMs": 0,
+            "text": "作词 : Adele Adkins"
+          },
+          {
+            "timeMs": 1000,
+            "text": "作曲 : Adele Adkins/Greg Kurstin"
+          },
+          {
+            "timeMs": 6220,
+            "text": "Hello, it's me"
+          },
+          {
+            "timeMs": 11320,
+            "text": "I was wondering if after all these years you'd like to meet"
+          }
+        ],
+        "sources": [
+          {
+            "source": "lrclib",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "netease",
+            "status": "ok",
+            "synced": true,
+            "lineCount": 53,
+            "elapsedMs": 800,
+            "detail": "NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: Adele)"
+          },
+          {
+            "source": "kugou",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "genius",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "musixmatch",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          }
+        ],
+        "elapsedMs": 800,
+        "fromCache": false,
+        "message": "NETEASE: NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: Adele)"
       },
       "kugou": {
-        "http": 404,
-        "raw": ""
+        "http": 200,
+        "ok": true,
+        "itemId": "e5efe0d28b4a3b4283c55308d87ca0d9",
+        "title": "Hello",
+        "artist": "Adele",
+        "selectedSource": "kugou",
+        "synced": true,
+        "format": "lrc",
+        "totalLines": 49,
+        "sampleLines": [
+          {
+            "timeMs": 1800,
+            "text": "Hello (你好) - Adele (阿黛尔)"
+          },
+          {
+            "timeMs": 3440,
+            "text": "Lyrics by：Adele Adkins"
+          },
+          {
+            "timeMs": 5090,
+            "text": "Composed by：Adele Adkins/Greg Kurstin"
+          },
+          {
+            "timeMs": 6740,
+            "text": "Produced by：Greg Kurstin"
+          }
+        ],
+        "sources": [
+          {
+            "source": "lrclib",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "netease",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "kugou",
+            "status": "ok",
+            "synced": true,
+            "lineCount": 49,
+            "elapsedMs": 32,
+            "detail": "Kugou LRC"
+          },
+          {
+            "source": "genius",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "musixmatch",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          }
+        ],
+        "elapsedMs": 32,
+        "fromCache": false,
+        "message": "KUGOU: Kugou LRC"
       },
       "genius": {
-        "http": 404,
-        "raw": ""
+        "http": 200,
+        "ok": true,
+        "itemId": "e5efe0d28b4a3b4283c55308d87ca0d9",
+        "title": "Hello",
+        "artist": "Adele",
+        "selectedSource": "genius",
+        "synced": false,
+        "format": "txt",
+        "totalLines": 51,
+        "sampleLines": [
+          {
+            "text": "Hello, it's me"
+          },
+          {
+            "text": "I was wondering if after all these years you'd like to meet"
+          },
+          {
+            "text": "To go over everything"
+          },
+          {
+            "text": "They say that time's supposed to heal ya but I ain't done much healing"
+          }
+        ],
+        "sources": [
+          {
+            "source": "lrclib",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "netease",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "kugou",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "genius",
+            "status": "ok",
+            "synced": false,
+            "lineCount": 51,
+            "elapsedMs": 118,
+            "detail": "genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
+          },
+          {
+            "source": "musixmatch",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          }
+        ],
+        "elapsedMs": 118,
+        "fromCache": false,
+        "message": "GENIUS: genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
       },
       "musixmatch": {
-        "http": 404,
-        "raw": ""
+        "http": 200,
+        "ok": false,
+        "itemId": "e5efe0d28b4a3b4283c55308d87ca0d9",
+        "title": "Hello",
+        "artist": "Adele",
+        "selectedSource": "",
+        "synced": false,
+        "format": "txt",
+        "totalLines": 0,
+        "sampleLines": [],
+        "sources": [
+          {
+            "source": "lrclib",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "netease",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "kugou",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "genius",
+            "status": "off",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 0,
+            "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
+          },
+          {
+            "source": "musixmatch",
+            "status": "risk",
+            "synced": false,
+            "lineCount": 0,
+            "elapsedMs": 1849,
+            "detail": "Musixmatch ücretsiz anonim erişimi kısıtlı ve doğrulanmış söz döndürmüyor: token.get HTTP 200 [uzunluk=56 (tamamı '0' — kısıtlı anonim token)]; track.search HTTP 200 → 5 kayıt, ilk sonuç: 'Casual — Doja Cat' (istenen 'Hello' ile uyuşmuyorsa önbellek/sahte yanıt) (track.subtitle.get HTTP 404 / karıştırılmış gövde — sahte metin gösterilmedi)"
+          }
+        ],
+        "elapsedMs": 1849,
+        "fromCache": false,
+        "message": "Seçilen kaynaklardan söz alınamadı: lrclib=off, netease=off, kugou=off, genius=off, musixmatch=risk"
       }
     }
   }

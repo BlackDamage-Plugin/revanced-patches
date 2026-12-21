@@ -1,26 +1,164 @@
 {
   "gemini": {
-    "ok": false,
-    "reason": "Config HTTP 404"
+    "ok": true,
+    "style": "lyric",
+    "itemCount": 53,
+    "coldCallsToMock": 3,
+    "warmCallsToMock": 0,
+    "coldFromCache": false,
+    "warmFromCache": true,
+    "timeMsPreservedPercentCold": 100.0,
+    "timeMsPreservedPercentWarm": 100.0,
+    "reversedOrderIndexMappingCorrect": true,
+    "error": null,
+    "sample": [
+      {
+        "timeMs": 0,
+        "text": "TR(0): Original line number 0 of the song",
+        "original": "Original line number 0 of the song",
+        "translated": "TR(0): Original line number 0 of the song"
+      },
+      {
+        "timeMs": 1912,
+        "text": "TR(1): Original line number 1 of the song",
+        "original": "Original line number 1 of the song",
+        "translated": "TR(1): Original line number 1 of the song"
+      }
+    ]
   },
   "openrouter": {
-    "ok": false,
-    "reason": "Config HTTP 404"
+    "ok": true,
+    "style": "literal",
+    "itemCount": 53,
+    "coldCallsToMock": 3,
+    "warmCallsToMock": 0,
+    "coldFromCache": false,
+    "warmFromCache": true,
+    "timeMsPreservedPercentCold": 100.0,
+    "timeMsPreservedPercentWarm": 100.0,
+    "reversedOrderIndexMappingCorrect": true,
+    "error": null,
+    "sample": [
+      {
+        "timeMs": 0,
+        "text": "TR(0): Original line number 0 of the song",
+        "original": "Original line number 0 of the song",
+        "translated": "TR(0): Original line number 0 of the song"
+      },
+      {
+        "timeMs": 1912,
+        "text": "TR(1): Original line number 1 of the song",
+        "original": "Original line number 1 of the song",
+        "translated": "TR(1): Original line number 1 of the song"
+      }
+    ]
   },
   "openai": {
-    "ok": false,
-    "reason": "Config HTTP 404"
+    "ok": true,
+    "style": "poetic",
+    "itemCount": 53,
+    "coldCallsToMock": 3,
+    "warmCallsToMock": 0,
+    "coldFromCache": false,
+    "warmFromCache": true,
+    "timeMsPreservedPercentCold": 100.0,
+    "timeMsPreservedPercentWarm": 100.0,
+    "reversedOrderIndexMappingCorrect": true,
+    "error": null,
+    "sample": [
+      {
+        "timeMs": 0,
+        "text": "TR(0): Original line number 0 of the song",
+        "original": "Original line number 0 of the song",
+        "translated": "TR(0): Original line number 0 of the song"
+      },
+      {
+        "timeMs": 1912,
+        "text": "TR(1): Original line number 1 of the song",
+        "original": "Original line number 1 of the song",
+        "translated": "TR(1): Original line number 1 of the song"
+      }
+    ]
   },
   "groq": {
-    "ok": false,
-    "reason": "Config HTTP 404"
+    "ok": true,
+    "style": "lyric",
+    "itemCount": 53,
+    "coldCallsToMock": 3,
+    "warmCallsToMock": 0,
+    "coldFromCache": false,
+    "warmFromCache": true,
+    "timeMsPreservedPercentCold": 100.0,
+    "timeMsPreservedPercentWarm": 100.0,
+    "reversedOrderIndexMappingCorrect": true,
+    "error": null,
+    "sample": [
+      {
+        "timeMs": 0,
+        "text": "TR(0): Original line number 0 of the song",
+        "original": "Original line number 0 of the song",
+        "translated": "TR(0): Original line number 0 of the song"
+      },
+      {
+        "timeMs": 1912,
+        "text": "TR(1): Original line number 1 of the song",
+        "original": "Original line number 1 of the song",
+        "translated": "TR(1): Original line number 1 of the song"
+      }
+    ]
   },
   "deepseek": {
-    "ok": false,
-    "reason": "Config HTTP 404"
+    "ok": true,
+    "style": "literal",
+    "itemCount": 53,
+    "coldCallsToMock": 3,
+    "warmCallsToMock": 0,
+    "coldFromCache": false,
+    "warmFromCache": true,
+    "timeMsPreservedPercentCold": 100.0,
+    "timeMsPreservedPercentWarm": 100.0,
+    "reversedOrderIndexMappingCorrect": true,
+    "error": null,
+    "sample": [
+      {
+        "timeMs": 0,
+        "text": "TR(0): Original line number 0 of the song",
+        "original": "Original line number 0 of the song",
+        "translated": "TR(0): Original line number 0 of the song"
+      },
+      {
+        "timeMs": 1912,
+        "text": "TR(1): Original line number 1 of the song",
+        "original": "Original line number 1 of the song",
+        "translated": "TR(1): Original line number 1 of the song"
+      }
+    ]
   },
   "custom": {
-    "ok": false,
-    "reason": "Config HTTP 404"
+    "ok": true,
+    "style": "poetic",
+    "itemCount": 53,
+    "coldCallsToMock": 3,
+    "warmCallsToMock": 0,
+    "coldFromCache": false,
+    "warmFromCache": true,
+    "timeMsPreservedPercentCold": 100.0,
+    "timeMsPreservedPercentWarm": 100.0,
+    "reversedOrderIndexMappingCorrect": true,
+    "error": null,
+    "sample": [
+      {
+        "timeMs": 0,
+        "text": "TR(0): Original line number 0 of the song",
+        "original": "Original line number 0 of the song",
+        "translated": "TR(0): Original line number 0 of the song"
+      },
+      {
+        "timeMs": 1912,
+        "text": "TR(1): Original line number 1 of the song",
+        "original": "Original line number 1 of the song",
+        "translated": "TR(1): Original line number 1 of the song"
+      }
+    ]
   }
 }

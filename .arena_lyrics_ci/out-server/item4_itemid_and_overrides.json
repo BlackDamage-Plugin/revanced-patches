@@ -1,5 +1,567 @@
 {
-  "cold": "",
-  "warmFromCache": null,
-  "styleChangedFromCache": null
+  "cold": {
+    "ok": true,
+    "itemId": "bc64bdc69cf378a7a3500698934731ef",
+    "targetLang": "tr",
+    "provider": "openrouter",
+    "model": "override-model-xyz",
+    "fromCache": false,
+    "elapsedMs": 3,
+    "lines": [
+      {
+        "timeMs": 11650,
+        "text": "TR(0): The club isn't the best place to find a lover",
+        "original": "The club isn't the best place to find a lover",
+        "translated": "TR(0): The club isn't the best place to find a lover"
+      },
+      {
+        "timeMs": 14050,
+        "text": "TR(1): So the bar is where I go (mm-mm)",
+        "original": "So the bar is where I go (mm-mm)",
+        "translated": "TR(1): So the bar is where I go (mm-mm)"
+      },
+      {
+        "timeMs": 16770,
+        "text": "TR(2): Me and my friends at the table doing shots",
+        "original": "Me and my friends at the table doing shots",
+        "translated": "TR(2): Me and my friends at the table doing shots"
+      },
+      {
+        "timeMs": 19210,
+        "text": "TR(3): Drinking fast, and then we talk slow (mm-mm)",
+        "original": "Drinking fast, and then we talk slow (mm-mm)",
+        "translated": "TR(3): Drinking fast, and then we talk slow (mm-mm)"
+      },
+      {
+        "timeMs": 21570,
+        "text": "TR(4): You come over and start up a conversation with just me",
+        "original": "You come over and start up a conversation with just me",
+        "translated": "TR(4): You come over and start up a conversation with just me"
+      },
+      {
+        "timeMs": 24220,
+        "text": "TR(5): And trust me, I'll give it a chance now (mm-mm)",
+        "original": "And trust me, I'll give it a chance now (mm-mm)",
+        "translated": "TR(5): And trust me, I'll give it a chance now (mm-mm)"
+      },
+      {
+        "timeMs": 27060,
+        "text": "TR(6): Take my hand, stop, put \"Van the Man\" on the jukebox",
+        "original": "Take my hand, stop, put \"Van the Man\" on the jukebox",
+        "translated": "TR(6): Take my hand, stop, put \"Van the Man\" on the jukebox"
+      },
+      {
+        "timeMs": 29250,
+        "text": "TR(7): And then we start to dance",
+        "original": "And then we start to dance",
+        "translated": "TR(7): And then we start to dance"
+      },
+      {
+        "timeMs": 30890,
+        "text": "TR(8): And now I'm singing like",
+        "original": "And now I'm singing like",
+        "translated": "TR(8): And now I'm singing like"
+      },
+      {
+        "timeMs": 32330,
+        "text": "TR(9): Girl, you know I want your love",
+        "original": "Girl, you know I want your love",
+        "translated": "TR(9): Girl, you know I want your love"
+      },
+      {
+        "timeMs": 34020,
+        "text": "TR(10): Your love was handmade for somebody like me",
+        "original": "Your love was handmade for somebody like me",
+        "translated": "TR(10): Your love was handmade for somebody like me"
+      },
+      {
+        "timeMs": 37220,
+        "text": "TR(11): Come on now, follow my lead",
+        "original": "Come on now, follow my lead",
+        "translated": "TR(11): Come on now, follow my lead"
+      },
+      {
+        "timeMs": 39010,
+        "text": "TR(12): I may be crazy, don't mind me",
+        "original": "I may be crazy, don't mind me",
+        "translated": "TR(12): I may be crazy, don't mind me"
+      },
+      {
+        "timeMs": 41490,
+        "text": "TR(13): Say, \"Boy, let's not talk too much",
+        "original": "Say, \"Boy, let's not talk too much",
+        "translated": "TR(13): Say, \"Boy, let's not talk too much"
+      },
+      {
+        "timeMs": 44180,
+        "text": "TR(14): Grab on my waist and put that body on me\"",
+        "original": "Grab on my waist and put that body on me\"",
+        "translated": "TR(14): Grab on my waist and put that body on me\""
+      },
+      {
+        "timeMs": 47210,
+        "text": "TR(15): Come on now, follow my lead",
+        "original": "Come on now, follow my lead",
+        "translated": "TR(15): Come on now, follow my lead"
+      },
+      {
+        "timeMs": 49100,
+        "text": "TR(16): Come, come on now, follow my lead",
+        "original": "Come, come on now, follow my lead",
+        "translated": "TR(16): Come, come on now, follow my lead"
+      },
+      {
+        "timeMs": 50810,
+        "text": "TR(17): (Mm-mm)",
+        "original": "(Mm-mm)",
+        "translated": "TR(17): (Mm-mm)"
+      },
+      {
+        "timeMs": 52690,
+        "text": "TR(18): I'm in love with the shape of you",
+        "original": "I'm in love with the shape of you",
+        "translated": "TR(18): I'm in love with the shape of you"
+      },
+      {
+        "timeMs": 55090,
+        "text": "TR(19): We push and pull like a magnet do",
+        "original": "We push and pull like a magnet do",
+        "translated": "TR(19): We push and pull like a magnet do"
+      },
+      {
+        "timeMs": 57620,
+        "text": "TR(20): Although my heart is falling too",
+        "original": "Although my heart is falling too",
+        "translated": "TR(20): Although my heart is falling too"
+      },
+      {
+        "timeMs": 60180,
+        "text": "TR(21): I'm in love with your body",
+        "original": "I'm in love with your body",
+        "translated": "TR(21): I'm in love with your body"
+      },
+      {
+        "timeMs": 62770,
+        "text": "TR(22): Last night you were in my room",
+        "original": "Last night you were in my room",
+        "translated": "TR(22): Last night you were in my room"
+      },
+      {
+        "timeMs": 65260,
+        "text": "TR(23): And now my bed sheets smell like you",
+        "original": "And now my bed sheets smell like you",
+        "translated": "TR(23): And now my bed sheets smell like you"
+      },
+      {
+        "timeMs": 67130,
+        "text": "TR(24): Every day discovering something brand new",
+        "original": "Every day discovering something brand new",
+        "translated": "TR(24): Every day discovering something brand new"
+      },
+      {
+        "timeMs": 70340,
+        "text": "TR(25): Oh, I'm in love with your body",
+        "original": "Oh, I'm in love with your body",
+        "translated": "TR(25): Oh, I'm in love with your body"
+      },
+      {
+        "timeMs": 72090,
+        "text": "TR(26): Oh I, oh I, oh I, oh I",
+        "original": "Oh I, oh I, oh I, oh I",
+        "translated": "TR(26): Oh I, oh I, oh I, oh I"
+      },
+      {
+        "timeMs": 75210,
+        "text": "TR(27): Oh, I'm in love with your body",
+        "original": "Oh, I'm in love with your body",
+        "translated": "TR(27): Oh, I'm in love with your body"
+      },
+      {
+        "timeMs": 77140,
+        "text": "TR(28): Oh I, oh I, oh I, oh I",
+        "original": "Oh I, oh I, oh I, oh I",
+        "translated": "TR(28): Oh I, oh I, oh I, oh I"
+      },
+      {
+        "timeMs": 80220,
+        "text": "TR(29): Oh, I'm in love with your body",
+        "original": "Oh, I'm in love with your body",
+        "translated": "TR(29): Oh, I'm in love with your body"
+      },
+      {
+        "timeMs": 82220,
+        "text": "TR(30): Oh I, oh I, oh I, oh I",
+        "original": "Oh I, oh I, oh I, oh I",
+        "translated": "TR(30): Oh I, oh I, oh I, oh I"
+      },
+      {
+        "timeMs": 85290,
+        "text": "TR(31): Oh, I'm in love with your body",
+        "original": "Oh, I'm in love with your body",
+        "translated": "TR(31): Oh, I'm in love with your body"
+      },
+      {
+        "timeMs": 87450,
+        "text": "TR(32): Every day discovering something brand new",
+        "original": "Every day discovering something brand new",
+        "translated": "TR(32): Every day discovering something brand new"
+      },
+      {
+        "timeMs": 90140,
+        "text": "TR(33): I'm in love with the shape of you",
+        "original": "I'm in love with the shape of you",
+        "translated": "TR(33): I'm in love with the shape of you"
+      },
+      {
+        "timeMs": 92210,
+        "text": "TR(34): One week in we let the story begin",
+        "original": "One week in we let the story begin",
+        "translated": "TR(34): One week in we let the story begin"
+      },
+      {
+        "timeMs": 94010,
+        "text": "TR(35): We're going out on our first date (mm-mm)",
+        "original": "We're going out on our first date (mm-mm)",
+        "translated": "TR(35): We're going out on our first date (mm-mm)"
+      },
+      {
+        "timeMs": 96610,
+        "text": "TR(36): But you and me are thrifty, so go all-you-can-eat",
+        "original": "But you and me are thrifty, so go all-you-can-eat",
+        "translated": "TR(36): But you and me are thrifty, so go all-you-can-eat"
+      },
+      {
+        "timeMs": 98940,
+        "text": "TR(37): Fill up your bag, and I fill up a plate (mm-mm)",
+        "original": "Fill up your bag, and I fill up a plate (mm-mm)",
+        "translated": "TR(37): Fill up your bag, and I fill up a plate (mm-mm)"
+      },
+      {
+        "timeMs": 101570,
+        "text": "TR(38): We talk for hours and hours about the sweet and the sour",
+        "original": "We talk for hours and hours about the sweet and the sour",
+        "translated": "TR(38): We talk for hours and hours about the sweet and the sour"
+      },
+      {
+        "timeMs": 103970,
+        "text": "TR(39): And how your family is doing okay (mm-mm)",
+        "original": "And how your family is doing okay (mm-mm)",
+        "translated": "TR(39): And how your family is doing okay (mm-mm)"
+      },
+      {
+        "timeMs": 106530,
+        "text": "TR(40): And leave and get in a taxi, then kiss in the back seat",
+        "original": "And leave and get in a taxi, then kiss in the back seat",
+        "translated": "TR(40): And leave and get in a taxi, then kiss in the back seat"
+      },
+      {
+        "timeMs": 108890,
+        "text": "TR(41): Tell the driver make the radio play",
+        "original": "Tell the driver make the radio play",
+        "translated": "TR(41): Tell the driver make the radio play"
+      },
+      {
+        "timeMs": 110970,
+        "text": "TR(42): And I'm singing like",
+        "original": "And I'm singing like",
+        "translated": "TR(42): And I'm singing like"
+      },
+      {
+        "timeMs": 112250,
+        "text": "TR(43): Girl, you know I want your love",
+        "original": "Girl, you know I want your love",
+        "translated": "TR(43): Girl, you know I want your love"
+      },
+      {
+        "timeMs": 114100,
+        "text": "TR(44): Your love was handmade for somebody like me",
+        "original": "Your love was handmade for somebody like me",
+        "translated": "TR(44): Your love was handmade for somebody like me"
+      },
+      {
+        "timeMs": 117200,
+        "text": "TR(45): Come on now, follow my lead",
+        "original": "Come on now, follow my lead",
+        "translated": "TR(45): Come on now, follow my lead"
+      },
+      {
+        "timeMs": 119270,
+        "text": "TR(46): I may be crazy, don't mind me",
+        "original": "I may be crazy, don't mind me",
+        "translated": "TR(46): I may be crazy, don't mind me"
+      },
+      {
+        "timeMs": 121590,
+        "text": "TR(47): Say, \"Boy, let's not talk too much",
+        "original": "Say, \"Boy, let's not talk too much",
+        "translated": "TR(47): Say, \"Boy, let's not talk too much"
+      },
+      {
+        "timeMs": 124230,
+        "text": "TR(48): Grab on my waist and put that body on me\"",
+        "original": "Grab on my waist and put that body on me\"",
+        "translated": "TR(48): Grab on my waist and put that body on me\""
+      },
+      {
+        "timeMs": 127190,
+        "text": "TR(49): Come on now, follow my lead",
+        "original": "Come on now, follow my lead",
+        "translated": "TR(49): Come on now, follow my lead"
+      },
+      {
+        "timeMs": 128910,
+        "text": "TR(50): Come, come on now, follow my lead",
+        "original": "Come, come on now, follow my lead",
+        "translated": "TR(50): Come, come on now, follow my lead"
+      },
+      {
+        "timeMs": 130840,
+        "text": "TR(51): (Mm-mm)",
+        "original": "(Mm-mm)",
+        "translated": "TR(51): (Mm-mm)"
+      },
+      {
+        "timeMs": 132590,
+        "text": "TR(52): I'm in love with the shape of you",
+        "original": "I'm in love with the shape of you",
+        "translated": "TR(52): I'm in love with the shape of you"
+      },
+      {
+        "timeMs": 134930,
+        "text": "TR(53): We push and pull like a magnet do",
+        "original": "We push and pull like a magnet do",
+        "translated": "TR(53): We push and pull like a magnet do"
+      },
+      {
+        "timeMs": 137710,
+        "text": "TR(54): Although my heart is falling too",
+        "original": "Although my heart is falling too",
+        "translated": "TR(54): Although my heart is falling too"
+      },
+      {
+        "timeMs": 140150,
+        "text": "TR(55): I'm in love with your body",
+        "original": "I'm in love with your body",
+        "translated": "TR(55): I'm in love with your body"
+      },
+      {
+        "timeMs": 142230,
+        "text": "TR(56): Last night you were in my room",
+        "original": "Last night you were in my room",
+        "translated": "TR(56): Last night you were in my room"
+      },
+      {
+        "timeMs": 145320,
+        "text": "TR(57): And now my bed sheets smell like you",
+        "original": "And now my bed sheets smell like you",
+        "translated": "TR(57): And now my bed sheets smell like you"
+      },
+      {
+        "timeMs": 147070,
+        "text": "TR(58): Every day discovering something brand new",
+        "original": "Every day discovering something brand new",
+        "translated": "TR(58): Every day discovering something brand new"
+      },
+      {
+        "timeMs": 150360,
+        "text": "TR(59): Oh, I'm in love with your body",
+        "original": "Oh, I'm in love with your body",
+        "translated": "TR(59): Oh, I'm in love with your body"
+      },
+      {
+        "timeMs": 152120,
+        "text": "TR(60): Oh I, oh I, oh I, oh I",
+        "original": "Oh I, oh I, oh I, oh I",
+        "translated": "TR(60): Oh I, oh I, oh I, oh I"
+      },
+      {
+        "timeMs": 154990,
+        "text": "TR(61): Oh, I'm in love with your body",
+        "original": "Oh, I'm in love with your body",
+        "translated": "TR(61): Oh, I'm in love with your body"
+      },
+      {
+        "timeMs": 157140,
+        "text": "TR(62): Oh I, oh I, oh I, oh I",
+        "original": "Oh I, oh I, oh I, oh I",
+        "translated": "TR(62): Oh I, oh I, oh I, oh I"
+      },
+      {
+        "timeMs": 160270,
+        "text": "TR(63): Oh, I'm in love with your body",
+        "original": "Oh, I'm in love with your body",
+        "translated": "TR(63): Oh, I'm in love with your body"
+      },
+      {
+        "timeMs": 162070,
+        "text": "TR(64): Oh I, oh I, oh I, oh I",
+        "original": "Oh I, oh I, oh I, oh I",
+        "translated": "TR(64): Oh I, oh I, oh I, oh I"
+      },
+      {
+        "timeMs": 165030,
+        "text": "TR(65): Oh, I'm in love with your body",
+        "original": "Oh, I'm in love with your body",
+        "translated": "TR(65): Oh, I'm in love with your body"
+      },
+      {
+        "timeMs": 167150,
+        "text": "TR(66): Every day discovering something brand new",
+        "original": "Every day discovering something brand new",
+        "translated": "TR(66): Every day discovering something brand new"
+      },
+      {
+        "timeMs": 170340,
+        "text": "TR(67): I'm in love with the shape of you",
+        "original": "I'm in love with the shape of you",
+        "translated": "TR(67): I'm in love with the shape of you"
+      },
+      {
+        "timeMs": 172150,
+        "text": "TR(68): Come on, be my baby, come on",
+        "original": "Come on, be my baby, come on",
+        "translated": "TR(68): Come on, be my baby, come on"
+      },
+      {
+        "timeMs": 174530,
+        "text": "TR(69): Come on, be my baby, come on",
+        "original": "Come on, be my baby, come on",
+        "translated": "TR(69): Come on, be my baby, come on"
+      },
+      {
+        "timeMs": 177050,
+        "text": "TR(70): Come on, be my baby, come on",
+        "original": "Come on, be my baby, come on",
+        "translated": "TR(70): Come on, be my baby, come on"
+      },
+      {
+        "timeMs": 179570,
+        "text": "TR(71): Come on, be my baby, come on",
+        "original": "Come on, be my baby, come on",
+        "translated": "TR(71): Come on, be my baby, come on"
+      },
+      {
+        "timeMs": 182130,
+        "text": "TR(72): Come on, be my baby, come on",
+        "original": "Come on, be my baby, come on",
+        "translated": "TR(72): Come on, be my baby, come on"
+      },
+      {
+        "timeMs": 184570,
+        "text": "TR(73): Come on, be my baby, come on",
+        "original": "Come on, be my baby, come on",
+        "translated": "TR(73): Come on, be my baby, come on"
+      },
+      {
+        "timeMs": 187020,
+        "text": "TR(74): Come on, be my baby, come on",
+        "original": "Come on, be my baby, come on",
+        "translated": "TR(74): Come on, be my baby, come on"
+      },
+      {
+        "timeMs": 189600,
+        "text": "TR(75): Come on, be my baby, come on",
+        "original": "Come on, be my baby, come on",
+        "translated": "TR(75): Come on, be my baby, come on"
+      },
+      {
+        "timeMs": 193230,
+        "text": "TR(76): I'm in love with the shape of you",
+        "original": "I'm in love with the shape of you",
+        "translated": "TR(76): I'm in love with the shape of you"
+      },
+      {
+        "timeMs": 195450,
+        "text": "TR(77): We push and pull like a magnet do",
+        "original": "We push and pull like a magnet do",
+        "translated": "TR(77): We push and pull like a magnet do"
+      },
+      {
+        "timeMs": 197620,
+        "text": "TR(78): Although my heart is falling too",
+        "original": "Although my heart is falling too",
+        "translated": "TR(78): Although my heart is falling too"
+      },
+      {
+        "timeMs": 200390,
+        "text": "TR(79): I'm in love with your body",
+        "original": "I'm in love with your body",
+        "translated": "TR(79): I'm in love with your body"
+      },
+      {
+        "timeMs": 202210,
+        "text": "TR(80): Last night you were in my room",
+        "original": "Last night you were in my room",
+        "translated": "TR(80): Last night you were in my room"
+      },
+      {
+        "timeMs": 205560,
+        "text": "TR(81): And now my bed sheets smell like you",
+        "original": "And now my bed sheets smell like you",
+        "translated": "TR(81): And now my bed sheets smell like you"
+      },
+      {
+        "timeMs": 207400,
+        "text": "TR(82): Every day discovering something brand new",
+        "original": "Every day discovering something brand new",
+        "translated": "TR(82): Every day discovering something brand new"
+      },
+      {
+        "timeMs": 210560,
+        "text": "TR(83): Oh, I'm in love with your body",
+        "original": "Oh, I'm in love with your body",
+        "translated": "TR(83): Oh, I'm in love with your body"
+      },
+      {
+        "timeMs": 212230,
+        "text": "TR(84): Come on, be my baby, come on",
+        "original": "Come on, be my baby, come on",
+        "translated": "TR(84): Come on, be my baby, come on"
+      },
+      {
+        "timeMs": 214670,
+        "text": "TR(85): Come on, be my baby, come on (I'm in love with your body)",
+        "original": "Come on, be my baby, come on (I'm in love with your body)",
+        "translated": "TR(85): Come on, be my baby, come on (I'm in love with your body)"
+      },
+      {
+        "timeMs": 217150,
+        "text": "TR(86): Come on, be my baby, come on",
+        "original": "Come on, be my baby, come on",
+        "translated": "TR(86): Come on, be my baby, come on"
+      },
+      {
+        "timeMs": 219660,
+        "text": "TR(87): Come on, be my baby, come on (oh, I'm in love with your body)",
+        "original": "Come on, be my baby, come on (oh, I'm in love with your body)",
+        "translated": "TR(87): Come on, be my baby, come on (oh, I'm in love with your body)"
+      },
+      {
+        "timeMs": 222280,
+        "text": "TR(88): Come on, be my baby, come on",
+        "original": "Come on, be my baby, come on",
+        "translated": "TR(88): Come on, be my baby, come on"
+      },
+      {
+        "timeMs": 224700,
+        "text": "TR(89): Come on, be my baby, come on (I'm in love with your body)",
+        "original": "Come on, be my baby, come on (I'm in love with your body)",
+        "translated": "TR(89): Come on, be my baby, come on (I'm in love with your body)"
+      },
+      {
+        "timeMs": 227270,
+        "text": "TR(90): Every day discovering something brand new",
+        "original": "Every day discovering something brand new",
+        "translated": "TR(90): Every day discovering something brand new"
+      },
+      {
+        "timeMs": 230260,
+        "text": "TR(91): I'm in love with the shape of you",
+        "original": "I'm in love with the shape of you",
+        "translated": "TR(91): I'm in love with the shape of you"
+      }
+    ]
+  },
+  "warmFromCache": true,
+  "styleChangedFromCache": false
 }

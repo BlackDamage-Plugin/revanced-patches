@@ -2,21 +2,66 @@
   "geminiHeaderTests": [
     {
       "case": "POST /TRSub/Lyrics/Translate (gemini)",
-      "ok": false,
-      "sampleRequests": []
+      "ok": true,
+      "sampleRequests": [
+        {
+          "n": 20,
+          "path": "/gemini-exact-check",
+          "urlHasKeyParam": false,
+          "hasXGooApiKeyHeader": true,
+          "xGoogMatchesConfigured": true,
+          "authBearerPresent": false,
+          "authBearerMatchesConfigured": false,
+          "batchItems": 1
+        }
+      ]
     },
     {
       "case": "GET /TRSub/TestTranslate (admin, gemini)",
-      "ok": false,
-      "lines": null,
-      "sampleRequests": []
+      "ok": true,
+      "lines": [
+        {
+          "timeMs": 0,
+          "text": "TR(0): Hello, it's me",
+          "original": "Hello, it's me",
+          "translated": "TR(0): Hello, it's me"
+        },
+        {
+          "timeMs": 15000,
+          "text": "TR(1): I was wondering if after all these years you'd like to meet",
+          "original": "I was wondering if after all these years you'd like to meet",
+          "translated": "TR(1): I was wondering if after all these years you'd like to meet"
+        }
+      ],
+      "sampleRequests": [
+        {
+          "n": 21,
+          "path": "/gemini-exact-check",
+          "urlHasKeyParam": false,
+          "hasXGooApiKeyHeader": true,
+          "xGoogMatchesConfigured": true,
+          "authBearerPresent": false,
+          "authBearerMatchesConfigured": false,
+          "batchItems": 2
+        }
+      ]
     }
   ],
   "masking": {
-    "httpGetConfig": 404,
-    "allSecretsMaskedInDto": false,
+    "httpGetConfig": 200,
+    "allSecretsMaskedInDto": true,
     "noPlainSecretInRawJson": true,
-    "maskedPostPreservesOriginalKey": false,
-    "sampleMaskedConfigView": null
+    "maskedPostPreservesOriginalKey": true,
+    "sampleMaskedConfigView": {
+      "SubdlApiKey": "••••••••",
+      "AltyazidbApiKey": "••••••••",
+      "OpensubtitlesApiKey": "••••••••",
+      "SubsourceApiKey": "••••••••",
+      "AniziumSession": "••••••••",
+      "TranslateApiKey": "••••••••",
+      "TranslateProvider": "gemini",
+      "TranslateStyle": "lyric",
+      "LyricsDisplayMode": "dual"
+    }
   }
 }

@@ -2,7 +2,7 @@
   "startupReadyPolls": 1,
   "postConfigurationHttp": 204,
   "getUserHttp": 200,
-  "getUserName": "jellyfin",
+  "getUserName": "runner",
   "postUserHttp": 204,
   "postUserBody": "",
   "postCompleteHttp": 204,
