@@ -263,7 +263,7 @@ def install_jellyfin():
     return ok
 
 
-def start_jellyfin(label):
+def _start_jellyfin_once(label):
     import shutil
 
     paths = json.loads((OUT_DIR / "jellyfin_paths.json").read_text(encoding="utf-8"))
@@ -399,6 +399,28 @@ def start_jellyfin(label):
     if stdout_tail:
         tails.append("--- stdout ---\n" + stdout_tail)
     (OUT_DIR / f"jellyfin-fail-{label}.log").write_text("\n".join(tails), encoding="utf-8")
+    return False
+
+
+def start_jellyfin(label):
+    # Başlangıç öncesi port temizliği: jellyfin-server deb'i systemd servisini
+    # başlatmış olabilir; 8096'yı tutan servis bizim örneğimizin bind'ini çökertir
+    # ("address already in use" — SetupServer.RunAsync). Servisi durdur, portu
+    # boşalt, sonra başlat; erken çıkış olursa temizleyip 3 denemeyle tekrarla.
+    for attempt in range(1, 4):
+        try:
+            run("sudo systemctl stop jellyfin 2>/dev/null; sudo systemctl disable jellyfin 2>/dev/null; true", timeout=60)
+        except Exception:
+            pass
+        try:
+            stop_jellyfin()
+        except Exception as _ex:
+            log(f"başlangıç öncesi port temizliği atlandı: {_ex}")
+        log(f"Jellyfin başlatılıyor (deneme {attempt}/3, {label})")
+        if _start_jellyfin_once(label):
+            return True
+        log(f"Jellyfin denemesi {attempt} başarısız ({label}); port temizlenip tekrar denenecek")
+        time.sleep(3)
     return False
 
 
