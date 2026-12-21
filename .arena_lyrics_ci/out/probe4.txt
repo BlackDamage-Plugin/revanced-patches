@@ -1,0 +1,503 @@
+=== MODERN ANDROID PREFERENCES SOURCES ===
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/Preferences.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/PreferencesAdapter.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/DependencyManager.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferenceMarker.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/Utils.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/AccentButtonPreference.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/Badge.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/CategoryHeader.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/CheckBoxPreference.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/CollapsePreference.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/DialogPreference.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/EditTextPreference.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/ExpandableTextPreference.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/ImagePreference.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/SeekBarPreference.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/StatefulPreference.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/SwitchPreference.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/TwoStatePreference.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/choice/AbstractChoiceDialogPreference.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/choice/AbstractSingleChoiceDialogPreference.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/choice/MultiChoiceDialogPreference.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/choice/OnItemClickListener.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/choice/SelectionAdapter.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/choice/SelectionItem.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/choice/SingleChoiceDialogPreference.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/choice/SingleIntChoiceDialogPreference.kt
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/views/ModernSeekBar.kt
+--- subScreen / dialog / input definitions ---
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/PreferencesAdapter.kt:118:    fun setRootScreen(root: PreferenceScreen) {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/PreferencesAdapter.kt:131:    internal fun openScreen(screen: PreferenceScreen) {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/PreferencesAdapter.kt:145:    fun isInSubScreen() = screenStack.size > 2
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/PreferencesAdapter.kt:221:    override fun getItemCount() = currentScreen.size()
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/PreferencesAdapter.kt:223:    override fun getItemId(position: Int) = currentScreen[position].hashCode().toLong()
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/PreferencesAdapter.kt:226:    override fun getItemViewType(position: Int) = currentScreen[position].getWidgetLayoutResource()
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/PreferencesAdapter.kt:321:    fun interface BeforeScreenChangeListener {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/PreferencesAdapter.kt:327:        fun beforeScreenChange(screen: PreferenceScreen): Boolean
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/PreferencesAdapter.kt:334:    fun interface OnScreenChangeListener {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/PreferencesAdapter.kt:335:        fun onScreenChanged(screen: PreferenceScreen, subScreen: Boolean)
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/Preferences.kt:158:    internal fun attachToScreen(screen: PreferenceScreen, position: Int) {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/Preferences.kt:181:    protected open fun resolveSummary(context: Context): CharSequence? = when {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/Preferences.kt:560:        fun build(): PreferenceScreen {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/choice/AbstractSingleChoiceDialogPreference.kt:56:    override fun resolveSummary(context: Context): CharSequence? {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/choice/AbstractSingleChoiceDialogPreference.kt:77:        fun onSelectionChange(preference: AbstractSingleChoiceDialogPreference<T>, selection: T): Boolean
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/choice/AbstractChoiceDialogPreference.kt:34:    override fun createDialog(context: Context): Dialog = Config.dialogBuilderFactory(context).apply {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/choice/MultiChoiceDialogPreference.kt:57:    override fun resolveSummary(context: Context): CharSequence? = when {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/choice/MultiChoiceDialogPreference.kt:79:        fun onSelectionChange(preference: MultiChoiceDialogPreference, selection: Set<String>): Boolean
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/EditTextPreference.kt:49:    override fun createDialog(context: Context): Dialog = Config.dialogBuilderFactory(context).apply {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/EditTextPreference.kt:92:    override fun resolveSummary(context: Context): CharSequence? {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/EditTextPreference.kt:106:        fun onTextChange(preference: EditTextPreference, text: CharSequence): Boolean
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/ExpandableTextPreference.kt:83:    private fun refreshTextExpandState(text: TextView) {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/CollapsePreference.kt:50:    fun clearContext() {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/CollapsePreference.kt:71:    private fun buildSummary(context: Context) {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/DialogPreference.kt:52:    abstract fun createDialog(context: Context): Dialog
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/DialogPreference.kt:54:    private fun createAndShowDialog(context: Context) {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/preferences/TwoStatePreference.kt:62:    override fun resolveSummary(context: Context) = when {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:42:inline fun screen(context: Context?, block: PreferenceScreen.Builder.() -> Unit): PreferenceScreen {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:46:inline fun PreferenceScreen.Builder.subScreen(
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:54:inline fun PreferenceScreen.Appendable.categoryHeader(key: String, block: Preference.() -> Unit) {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:58:inline fun PreferenceScreen.Appendable.pref(key: String, block: Preference.() -> Unit): Preference {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:62:inline fun PreferenceScreen.Appendable.accentButtonPref(key: String, block: Preference.() -> Unit): Preference {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:66:inline fun PreferenceScreen.Appendable.switch(key: String, block: SwitchPreference.() -> Unit): SwitchPreference {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:70:inline fun PreferenceScreen.Appendable.checkBox(key: String, block: CheckBoxPreference.() -> Unit): CheckBoxPreference {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:74:inline fun PreferenceScreen.Appendable.image(key: String, block: ImagePreference.() -> Unit): ImagePreference {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:78:inline fun PreferenceScreen.Appendable.seekBar(key: String, block: SeekBarPreference.() -> Unit): SeekBarPreference {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:82:inline fun PreferenceScreen.Appendable.expandText(
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:89:inline fun PreferenceScreen.Appendable.singleChoice(
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:97:inline fun PreferenceScreen.Appendable.singleChoice(
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:105:inline fun PreferenceScreen.Appendable.multiChoice(
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:113:inline fun PreferenceScreen.Appendable.editText(key: String, block: EditTextPreference.() -> Unit): EditTextPreference {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:117:inline fun <reified T : Preference> PreferenceScreen.Appendable.custom(key: String, block: T.() -> Unit): T {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:121:inline fun PreferenceScreen.Builder.collapse(
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:131:inline fun CollapsePreference.subScreen(key: String = "", block: PreferenceScreen.Builder.() -> Unit) {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:194:inline fun SingleChoiceDialogPreference.onSelectionChange(crossinline callback: (String) -> Boolean) {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:204:inline fun SingleChoiceDialogPreference.defaultOnSelectionChange(crossinline callback: (String) -> Unit) {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:216:inline fun MultiChoiceDialogPreference.onSelectionChange(crossinline callback: (Set<String>) -> Boolean) {
+.arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt:226:inline fun MultiChoiceDialogPreference.defaultOnSelectionChange(crossinline callback: (Set<String>) -> Unit) {
+=== FILE .arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/PreferencesAdapter.kt ===
+/*
+ * Copyright (C) 2018 Max Rumpf alias Maxr1998
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package de.Maxr1998.modernpreferences
+
+import android.animation.StateListAnimator
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.PorterDuff
+import android.os.Parcelable
+import android.util.Log
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.annotation.LayoutRes
+import androidx.annotation.MainThread
+import androidx.annotation.VisibleForTesting
+import androidx.core.content.res.use
+import androidx.core.view.get
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.findViewTreeLifecycleOwner
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import de.Maxr1998.modernpreferences.preferences.AccentButtonPreference
+import de.Maxr1998.modernpreferences.preferences.CategoryHeader
+import de.Maxr1998.modernpreferences.preferences.CollapsePreference
+import de.Maxr1998.modernpreferences.preferences.ImagePreference
+import de.Maxr1998.modernpreferences.preferences.SeekBarPreference
+import kotlinx.parcelize.Parcelize
+import java.util.Stack
+import kotlin.math.max
+
+@Suppress("MemberVisibilityCanBePrivate", "NotifyDataSetChanged")
+class PreferencesAdapter @VisibleForTesting constructor(
+    root: PreferenceScreen? = null,
+    hasStableIds: Boolean,
+) : RecyclerView.Adapter<PreferencesAdapter.ViewHolder>(),
+    LifecycleEventObserver {
+
+    private companion object {
+        private val emptyScreen: PreferenceScreen by lazy {
+            PreferenceScreen.Builder(null).build()
+        }
+    }
+
+    constructor(root: PreferenceScreen? = null) : this(root, true)
+
+    private val screenStack: Stack<PreferenceScreen> = Stack<PreferenceScreen>().apply {
+        push(emptyScreen)
+    }
+
+    val currentScreen: PreferenceScreen
+        get() = screenStack.peek()
+
+    /**
+     * Listener which will be notified before screen change events
+     */
+    var beforeScreenChangeListener: BeforeScreenChangeListener? = null
+
+    /**
+     * Listener which will be notified of screen change events
+     *
+     * Will dispatch the initial state when attached.
+     */
+    var onScreenChangeListener: OnScreenChangeListener? = null
+        set(value) {
+            field = value
+            field?.onScreenChanged(currentScreen, isInSubScreen())
+        }
+
+    /**
+     * A [StateListAnimator] that will be applied to all Preference item views
+     *
+     * *Attention*: This animator will be cloned using [Object.clone] before getting applied.
+     */
+    var stateListAnimator: StateListAnimator? = null
+
+    var secondScreenAdapter: PreferencesAdapter? = null
+
+    init {
+        // Necessary for testing, because setHasStableIds calls into an (in the stubbed android.jar)
+        // uninitialized observer list which causes a NPE
+        if (hasStableIds) {
+            setHasStableIds(true)
+        }
+        root?.let(::setRootScreen)
+    }
+
+    override fun onAttachedToRecyclerView(recyclerView: RecyclerView) {
+        if (recyclerView.layoutManager !is LinearLayoutManager) {
+            throw UnsupportedOperationException("ModernAndroidPreferences requires a LinearLayoutManager")
+        }
+        recyclerView.findViewTreeLifecycleOwner()?.lifecycle?.addObserver(this)
+    }
+
+    override fun onStateChanged(source: LifecycleOwner, event: Lifecycle.Event) {
+        currentScreen.notifyLifecycleObservers(source, event)
+    }
+
+    @MainThread
+    fun setRootScreen(root: PreferenceScreen) {
+        currentScreen.adapter = null
+        while (screenStack.peek() != emptyScreen) {
+            screenStack.pop()
+        }
+        screenStack.push(root)
+        notifyDataSetChanged()
+        currentScreen.adapter = this
+        onScreenChangeListener?.onScreenChanged(root, false)
+    }
+
+    @VisibleForTesting
+    @MainThread
+    internal fun openScreen(screen: PreferenceScreen) {
+        secondScreenAdapter?.setRootScreen(screen) ?: run { // ELSE
+            if (beforeScreenChangeListener?.beforeScreenChange(screen) == false) {
+                return
+            }
+
+            currentScreen.adapter = null
+            screenStack.push(screen)
+            notifyDataSetChanged()
+            currentScreen.adapter = this
+            onScreenChangeListener?.onScreenChanged(screen, true)
+        }
+    }
+
+    fun isInSubScreen() = screenStack.size > 2
+
+    /**
+     * If possible, return to the previous screen.
+     *
+     * @return true if it returned to an earlier screen, false if we're already at the root
+=== FILE .arena_lyrics_ci/tmp/map/de/Maxr1998/modernpreferences/helpers/PreferencesDsl.kt ===
+/*
+ * Copyright (C) 2018 Max Rumpf alias Maxr1998
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+@file:Suppress("unused", "TooManyFunctions")
+
+package de.Maxr1998.modernpreferences.helpers
+
+import android.content.Context
+import android.view.View
+import de.Maxr1998.modernpreferences.Preference
+import de.Maxr1998.modernpreferences.PreferenceScreen
+import de.Maxr1998.modernpreferences.preferences.AccentButtonPreference
+import de.Maxr1998.modernpreferences.preferences.CategoryHeader
+import de.Maxr1998.modernpreferences.preferences.CheckBoxPreference
+import de.Maxr1998.modernpreferences.preferences.CollapsePreference
+import de.Maxr1998.modernpreferences.preferences.EditTextPreference
+import de.Maxr1998.modernpreferences.preferences.ExpandableTextPreference
+import de.Maxr1998.modernpreferences.preferences.ImagePreference
+import de.Maxr1998.modernpreferences.preferences.SeekBarPreference
+import de.Maxr1998.modernpreferences.preferences.SwitchPreference
+import de.Maxr1998.modernpreferences.preferences.TwoStatePreference
+import de.Maxr1998.modernpreferences.preferences.choice.AbstractSingleChoiceDialogPreference
+import de.Maxr1998.modernpreferences.preferences.choice.MultiChoiceDialogPreference
+import de.Maxr1998.modernpreferences.preferences.choice.SelectionItem
+import de.Maxr1998.modernpreferences.preferences.choice.SingleChoiceDialogPreference
+import de.Maxr1998.modernpreferences.preferences.choice.SingleIntChoiceDialogPreference
+
+// PreferenceScreen DSL functions
+inline fun screen(context: Context?, block: PreferenceScreen.Builder.() -> Unit): PreferenceScreen {
+    return PreferenceScreen.Builder(context).apply(block).build()
+}
+
+inline fun PreferenceScreen.Builder.subScreen(
+    key: String = "",
+    block: PreferenceScreen.Builder.() -> Unit,
+): PreferenceScreen {
+    return PreferenceScreen.Builder(this, key).apply(block).build().also(::addPreferenceItem)
+}
+
+// Preference DSL functions
+inline fun PreferenceScreen.Appendable.categoryHeader(key: String, block: Preference.() -> Unit) {
+    addPreferenceItem(CategoryHeader(key).apply(block))
+}
+
+inline fun PreferenceScreen.Appendable.pref(key: String, block: Preference.() -> Unit): Preference {
+    return Preference(key).apply(block).also(::addPreferenceItem)
+}
+
+inline fun PreferenceScreen.Appendable.accentButtonPref(key: String, block: Preference.() -> Unit): Preference {
+    return AccentButtonPreference(key).apply(block).also(::addPreferenceItem)
+}
+
+inline fun PreferenceScreen.Appendable.switch(key: String, block: SwitchPreference.() -> Unit): SwitchPreference {
+    return SwitchPreference(key).apply(block).also(::addPreferenceItem)
+}
+
+inline fun PreferenceScreen.Appendable.checkBox(key: String, block: CheckBoxPreference.() -> Unit): CheckBoxPreference {
+    return CheckBoxPreference(key).apply(block).also(::addPreferenceItem)
+}
+
+inline fun PreferenceScreen.Appendable.image(key: String, block: ImagePreference.() -> Unit): ImagePreference {
+    return ImagePreference(key).apply(block).also(::addPreferenceItem)
+}
+
+inline fun PreferenceScreen.Appendable.seekBar(key: String, block: SeekBarPreference.() -> Unit): SeekBarPreference {
+    return SeekBarPreference(key).apply(block).also(::addPreferenceItem)
+}
+
+inline fun PreferenceScreen.Appendable.expandText(
+    key: String,
+    block: ExpandableTextPreference.() -> Unit,
+): ExpandableTextPreference {
+    return ExpandableTextPreference(key).apply(block).also(::addPreferenceItem)
+}
+
+inline fun PreferenceScreen.Appendable.singleChoice(
+    key: String,
+    items: List<SelectionItem<String>>,
+    block: SingleChoiceDialogPreference.() -> Unit,
+): SingleChoiceDialogPreference {
+    return SingleChoiceDialogPreference(key, items).apply(block).also(::addPreferenceItem)
+}
+
+inline fun PreferenceScreen.Appendable.singleChoice(
+    key: String,
+    items: List<SelectionItem<Int>>,
+    block: SingleIntChoiceDialogPreference.() -> Unit,
+): SingleIntChoiceDialogPreference {
+    return SingleIntChoiceDialogPreference(key, items).apply(block).also(::addPreferenceItem)
+}
+
+inline fun PreferenceScreen.Appendable.multiChoice(
+    key: String,
+    items: List<SelectionItem<String>>,
+    block: MultiChoiceDialogPreference.() -> Unit,
+): MultiChoiceDialogPreference {
+    return MultiChoiceDialogPreference(key, items).apply(block).also(::addPreferenceItem)
+}
+
+inline fun PreferenceScreen.Appendable.editText(key: String, block: EditTextPreference.() -> Unit): EditTextPreference {
+    return EditTextPreference(key).apply(block).also(::addPreferenceItem)
+}
+
+inline fun <reified T : Preference> PreferenceScreen.Appendable.custom(key: String, block: T.() -> Unit): T {
+    return T::class.java.getConstructor(String::class.java).newInstance(key).apply(block).also(::addPreferenceItem)
+}
+
+inline fun PreferenceScreen.Builder.collapse(
+    key: String = "advanced",
+    block: CollapsePreference.() -> Unit,
+): CollapsePreference {
+    return CollapsePreference(this, key).also(::addPreferenceItem).apply {
+        block()
+        clearContext()
+    }
+}
+
+inline fun CollapsePreference.subScreen(key: String = "", block: PreferenceScreen.Builder.() -> Unit) {
+    addPreferenceItem(PreferenceScreen.Builder(this, key).apply(block).build())
+}
+
+// Listener helpers
+
+/**
+ * [Preference.OnClickListener] shorthand without parameters.
+ * Callback return value determines whether the Preference changed/requires a rebind.
+ */
+inline fun Preference.onClick(crossinline callback: () -> Boolean) {
+    clickListener = Preference.OnClickListener { _, _ -> callback() }
+}
+
+/**
+ * [Preference.OnClickListener] shorthand without parameters that returns false by default,
+ * meaning the Preference didn't get changed and doesn't require a rebind/redraw.
+ */
+inline fun Preference.defaultOnClick(crossinline callback: () -> Unit) {
+    clickListener = Preference.OnClickListener { _, _ ->
+=== DOTNET VERSIONS ===
+8.0.134 [/usr/share/dotnet/sdk]
+8.0.206 [/usr/share/dotnet/sdk]
+8.0.319 [/usr/share/dotnet/sdk]
+8.0.428 [/usr/share/dotnet/sdk]
+9.0.124 [/usr/share/dotnet/sdk]
+9.0.205 [/usr/share/dotnet/sdk]
+9.0.321 [/usr/share/dotnet/sdk]
+10.0.115 [/usr/share/dotnet/sdk]
+10.0.204 [/usr/share/dotnet/sdk]
+10.0.303 [/usr/share/dotnet/sdk]
+10.0.404 [/usr/share/dotnet/sdk]
+11.0.100 [/usr/share/dotnet/sdk]
+Microsoft.AspNetCore.App 8.0.6 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.AspNetCore.App 8.0.22 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.AspNetCore.App 8.0.34 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.AspNetCore.App 9.0.6 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.AspNetCore.App 9.0.23 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.AspNetCore.App 10.0.8 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.AspNetCore.App 10.0.11 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.AspNetCore.App 10.0.15 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.AspNetCore.App 11.0.0 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 8.0.6 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+Microsoft.NETCore.App 8.0.22 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+Microsoft.NETCore.App 8.0.34 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+Microsoft.NETCore.App 9.0.6 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+Microsoft.NETCore.App 9.0.23 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+Microsoft.NETCore.App 10.0.8 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+Microsoft.NETCore.App 10.0.11 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+Microsoft.NETCore.App 10.0.15 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+Microsoft.NETCore.App 11.0.0 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+=== JELLYFIN REPO UBUNTU NOBLE PACKAGES ===
+Package: jellyfin
+Version: 12.4+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_12.4+ubu2404_all.deb
+Package: jellyfin
+Version: 12.2+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_12.2+ubu2404_all.deb
+Package: jellyfin
+Version: 12.1+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_12.1+ubu2404_all.deb
+Package: jellyfin
+Version: 12.0+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_12.0+ubu2404_all.deb
+Package: jellyfin
+Version: 10.11.11+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_10.11.11+ubu2404_all.deb
+Package: jellyfin
+Version: 10.11.10+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_10.11.10+ubu2404_all.deb
+Package: jellyfin
+Version: 10.11.9+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_10.11.9+ubu2404_all.deb
+Package: jellyfin
+Version: 10.11.8+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_10.11.8+ubu2404_all.deb
+Package: jellyfin
+Version: 10.11.7+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_10.11.7+ubu2404_all.deb
+Package: jellyfin
+Version: 10.11.6+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_10.11.6+ubu2404_all.deb
+Package: jellyfin
+Version: 10.11.5+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_10.11.5+ubu2404_all.deb
+Package: jellyfin
+Version: 10.11.4+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_10.11.4+ubu2404_all.deb
+Package: jellyfin
+Version: 10.11.3+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_10.11.3+ubu2404_all.deb
+Package: jellyfin
+Version: 10.11.2+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_10.11.2+ubu2404_all.deb
+Package: jellyfin
+Version: 10.11.1+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_10.11.1+ubu2404_all.deb
+Package: jellyfin
+Version: 10.11.0+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_10.11.0+ubu2404_all.deb
+Package: jellyfin
+Version: 10.10.7+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_10.10.7+ubu2404_all.deb
+Package: jellyfin
+Version: 10.10.6+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_10.10.6+ubu2404_all.deb
+Package: jellyfin
+Version: 10.9.10+ubu2404
+Filename: pool/main/j/jellyfin/jellyfin_10.9.10+ubu2404_all.deb
+Package: jellyfin-ffmpeg6
+Version: 6.0.1-8-noble
+Filename: pool/main/j/jellyfin-ffmpeg/jellyfin-ffmpeg6_6.0.1-8-noble_amd64.deb
+Package: jellyfin-ffmpeg7
+Version: 7.1.4-3-noble
+Filename: pool/main/j/jellyfin-ffmpeg/jellyfin-ffmpeg7_7.1.4-3-noble_amd64.deb
+Package: jellyfin-ffmpeg7
+Version: 7.1.4-2-noble
+Filename: pool/main/j/jellyfin-ffmpeg/jellyfin-ffmpeg7_7.1.4-2-noble_amd64.deb
+Package: jellyfin-ffmpeg7
+Version: 7.1.4-1-noble
+Filename: pool/main/j/jellyfin-ffmpeg/jellyfin-ffmpeg7_7.1.4-1-noble_amd64.deb
+Package: jellyfin-ffmpeg7
+Version: 7.1.3-6-noble
+Filename: pool/main/j/jellyfin-ffmpeg/jellyfin-ffmpeg7_7.1.3-6-noble_amd64.deb
+Package: jellyfin-ffmpeg7
+Version: 7.1.3-5-noble
+Filename: pool/main/j/jellyfin-ffmpeg/jellyfin-ffmpeg7_7.1.3-5-noble_amd64.deb
+Package: jellyfin-ffmpeg7
+Version: 7.1.3-4-noble
+Filename: pool/main/j/jellyfin-ffmpeg/jellyfin-ffmpeg7_7.1.3-4-noble_amd64.deb
+Package: jellyfin-ffmpeg7
+Version: 7.1.3-3-noble
+grep: write error: Broken pipe
+=== LYRIC PROVIDER LIVE PROBES (Python) ===
+LRCLIB /api/get 200 keys= ['id', 'name', 'trackName', 'artistName', 'albumName', 'duration', 'instrumental', 'hasWordSync', 'plainLyrics', 'syncedLyrics', 'lyricsfile'] duration= 263.0 syncedHead= [00:09.65]The club isn't the best place to find a lover|[00:12.10]So the bar is where I go|[00:14.81]Me and my friends at the table doing shots|[00:17.04]Drinki
+LRCLIB /api/search 200 count= 20 item0keys= ['id', 'name', 'trackName', 'artistName', 'albumName', 'duration', 'instrumental', 'hasWordSync', 'plainLyrics', 'syncedLyrics', 'lyricsfile']
+NETEASE ERR AttributeError("'str' object has no attribute 'get'")
+KUGOU search1 200 status= 1 count= 0
+KUGOU ERR <HTTPError 404: 'Not Found'>
+GENIUS api ERR <HTTPError 403: 'Forbidden'>
+GENIUS home ERR <HTTPError 403: 'Forbidden'>
+MUSIXMATCH search page ERR <HTTPError 403: 'Forbidden'>
+MUSIXMATCH macro ERR <HTTPError 403: 'Forbidden'> b'<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friend'
