@@ -1,0 +1,491 @@
+diff -ruN '--exclude=.git' '--exclude=build' '--exclude=local.properties' a/tv/app/build.gradle.kts b/tv/app/build.gradle.kts
+--- a/tv/app/build.gradle.kts	2026-12-21 23:37:12.675984900 +0000
++++ b/tv/app/build.gradle.kts	2026-12-21 23:51:24.370018664 +0000
+@@ -18,8 +18,8 @@
+ 
+ 		// Release version
+ 		applicationId = namespace
+-		versionName = "1.4.11"
+-		versionCode = 1041199
++		versionName = "1.4.12"
++		versionCode = 1041299
+ 	}
+ 
+ 	buildFeatures {
+diff -ruN '--exclude=.git' '--exclude=build' '--exclude=local.properties' a/tv/app/src/main/java/org/jellyfin/androidtv/ui/playback/TrsubLyricsPanel.kt b/tv/app/src/main/java/org/jellyfin/androidtv/ui/playback/TrsubLyricsPanel.kt
+--- a/tv/app/src/main/java/org/jellyfin/androidtv/ui/playback/TrsubLyricsPanel.kt	2026-12-21 23:16:17.245526000 +0000
++++ b/tv/app/src/main/java/org/jellyfin/androidtv/ui/playback/TrsubLyricsPanel.kt	2026-12-22 01:07:38.385121475 +0000
+@@ -7,6 +7,8 @@
+ import androidx.compose.ui.focus.onFocusChanged
+ import androidx.compose.foundation.layout.Arrangement
+ import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.ExperimentalLayoutApi
++import androidx.compose.foundation.layout.FlowRow
+ import androidx.compose.foundation.layout.Row
+ import androidx.compose.foundation.layout.Spacer
+ import androidx.compose.foundation.layout.fillMaxWidth
+@@ -26,6 +28,7 @@
+ import androidx.compose.runtime.remember
+ import androidx.compose.runtime.rememberCoroutineScope
+ import androidx.compose.runtime.setValue
++import androidx.compose.runtime.snapshotFlow
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.graphics.Color
+@@ -43,13 +46,74 @@
+ import org.jellyfin.androidtv.ui.composable.rememberQueueEntry
+ import org.jellyfin.androidtv.ui.settings.trsub.TrsubApi
+ import org.jellyfin.playback.core.PlaybackManager
++import org.jellyfin.playback.core.queue.queue
+ import org.jellyfin.playback.jellyfin.queue.baseItem
+ import org.jellyfin.playback.jellyfin.queue.baseItemFlow
+ import org.json.JSONObject
+ import org.koin.compose.koinInject
+ import kotlin.time.Duration.Companion.milliseconds
+ 
+-private data class TrsubRow(val timeMs: Long?, val text: String)
++private data class TrsubWord(val timeMs: Long, val endMs: Long, val text: String)
++
++private data class TrsubRow(val timeMs: Long?, val text: String, val words: List<TrsubWord> = emptyList())
++
++// Hafif istemci tarafi romanizasyon (Kiril / Kana / Hangul -> Latin), mobil paritesi.
++private val CYR_MAP = mapOf(
++	'а' to "a", 'б' to "b", 'в' to "v", 'г' to "g", 'д' to "d", 'е' to "e", 'ё' to "yo", 'ж' to "zh",
++	'з' to "z", 'и' to "i", 'й' to "y", 'к' to "k", 'л' to "l", 'м' to "m", 'н' to "n", 'о' to "o",
++	'п' to "p", 'р' to "r", 'с' to "s", 'т' to "t", 'у' to "u", 'ф' to "f", 'х' to "kh", 'ц' to "ts",
++	'ч' to "ch", 'ш' to "sh", 'щ' to "shch", 'ъ' to "", 'ы' to "y", 'ь' to "", 'э' to "e", 'ю' to "yu", 'я' to "ya",
++)
++private val KANA_MAP = mapOf(
++	'あ' to "a", 'い' to "i", 'う' to "u", 'え' to "e", 'お' to "o", 'か' to "ka", 'き' to "ki", 'く' to "ku", 'け' to "ke", 'こ' to "ko",
++	'さ' to "sa", 'し' to "shi", 'す' to "su", 'せ' to "se", 'そ' to "so", 'た' to "ta", 'ち' to "chi", 'つ' to "tsu", 'て' to "te", 'と' to "to",
++	'な' to "na", 'に' to "ni", 'ぬ' to "nu", 'ね' to "ne", 'の' to "no", 'は' to "ha", 'ひ' to "hi", 'ふ' to "fu", 'へ' to "he", 'ほ' to "ho",
++	'ま' to "ma", 'み' to "mi", 'む' to "mu", 'め' to "me", 'も' to "mo", 'や' to "ya", 'ゆ' to "yu", 'よ' to "yo",
++	'ら' to "ra", 'り' to "ri", 'る' to "ru", 'れ' to "re", 'ろ' to "ro", 'わ' to "wa", 'を' to "wo", 'ん' to "n",
++	'が' to "ga", 'ぎ' to "gi", 'ぐ' to "gu", 'げ' to "ge", 'ご' to "go", 'ざ' to "za", 'じ' to "ji", 'ず' to "zu", 'ぜ' to "ze", 'ぞ' to "zo",
++	'だ' to "da", 'ぢ' to "ji", 'づ' to "zu", 'で' to "de", 'ど' to "do", 'ば' to "ba", 'び' to "bi", 'ぶ' to "bu", 'べ' to "be", 'ぼ' to "bo",
++	'ぱ' to "pa", 'ぴ' to "pi", 'ぷ' to "pu", 'ぺ' to "pe", 'ぽ' to "po",
++	'ア' to "a", 'イ' to "i", 'ウ' to "u", 'エ' to "e", 'オ' to "o", 'カ' to "ka", 'キ' to "ki", 'ク' to "ku", 'ケ' to "ke", 'コ' to "ko",
++	'サ' to "sa", 'シ' to "shi", 'ス' to "su", 'セ' to "se", 'ソ' to "so", 'タ' to "ta", 'チ' to "chi", 'ツ' to "tsu", 'テ' to "te", 'ト' to "to",
++	'ナ' to "na", 'ニ' to "ni", 'ヌ' to "nu", 'ネ' to "ne", 'ノ' to "no", 'ハ' to "ha", 'ヒ' to "hi", 'フ' to "fu", 'ヘ' to "he", 'ホ' to "ho",
++	'マ' to "ma", 'ミ' to "mi", 'ム' to "mu", 'メ' to "me", 'モ' to "mo", 'ヤ' to "ya", 'ユ' to "yu", 'ヨ' to "yo",
++	'ラ' to "ra", 'リ' to "ri", 'ル' to "ru", 'レ' to "re", 'ロ' to "ro", 'ワ' to "wa", 'ヲ' to "wo", 'ン' to "n", 'ー' to "-",
++)
++private val KO_INI = listOf("g", "kk", "n", "d", "tt", "r", "m", "b", "pp", "s", "ss", "", "j", "jj", "ch", "k", "t", "p", "h")
++private val KO_MED = listOf("a", "ae", "ya", "yae", "eo", "e", "yeo", "ye", "o", "wa", "wae", "oe", "yo", "u", "wo", "we", "wi", "yu", "eu", "ui", "i")
++private val KO_FIN = listOf("", "k", "k", "ks", "n", "nj", "nh", "t", "l", "lk", "lm", "lb", "ls", "lt", "lp", "lh", "m", "p", "ps", "t", "t", "ng", "t", "t", "k", "t", "p", "h")
++
++private fun romanizeTrsub(text: String): String {
++	val sb = StringBuilder()
++	var changed = false
++	for (ch in text) {
++		val code = ch.code
++		when {
++			code in 0xAC00..0xD7A3 -> {
++				val syl = code - 0xAC00
++				sb.append(KO_INI[syl / 588])
++				sb.append(KO_MED[(syl % 588) / 28])
++				sb.append(KO_FIN[syl % 28])
++				changed = true
++			}
++			KANA_MAP.containsKey(ch) -> {
++				sb.append(KANA_MAP[ch])
++				changed = true
++			}
++			else -> {
++				val low = ch.lowercaseChar()
++				val rep = CYR_MAP[low]
++				if (rep != null) {
++					if (ch != low && rep.isNotEmpty()) sb.append(rep.replaceFirstChar { it.uppercaseChar() }) else sb.append(rep)
++					changed = true
++				} else {
++					sb.append(ch)
++				}
++			}
++		}
++	}
++	return if (changed) sb.toString() else text
++}
+ 
+ private val LyricSourceLabels = mapOf(
+ 	"lrclib" to "LRCLIB",
+@@ -78,6 +142,7 @@
+ 	}
+ }
+ 
++@OptIn(ExperimentalLayoutApi::class)
+ @Composable
+ private fun TrsubLyricsPanel(playbackManager: PlaybackManager) {
+ 	val api = koinInject<org.jellyfin.sdk.api.client.ApiClient>()
+@@ -105,6 +170,14 @@
+ 	var showSourceDialog by remember { mutableStateOf(false) }
+ 	var showTranslateProviderDialog by remember { mutableStateOf(false) }
+ 	var selectedTranslateProvider by remember { mutableStateOf("") }
++	var targetLang by remember { mutableStateOf("tr") }
++	var romanize by remember { mutableStateOf(false) }
++	var lyricFontSp by remember { mutableStateOf(18) }
++	var syncEnabled by remember { mutableStateOf(true) }
++	var scrollPaused by remember { mutableStateOf(false) }
++	var lastUserScrollAt by remember { mutableStateOf(0L) }
++	var showLangDialog by remember { mutableStateOf(false) }
++	var nextTitles by remember { mutableStateOf<List<String>>(emptyList()) }
+ 
+ 	var metaLoaded by remember { mutableStateOf(false) }
+ 	var autoLoad by remember { mutableStateOf(true) }
+@@ -114,17 +187,43 @@
+ 	val listState = rememberLazyListState()
+ 
+ 	// Aktif satır indeksi (senkron satırlar arasında son timeMs <= positionMs + lyricOffsetMs)
+-	val activeIndex = remember(rows, positionMs, lyricOffsetMs) {
+-		var idx = -1
+-		for (i in rows.indices) {
+-			val t = rows[i].timeMs
+-			if (t != null && t <= positionMs + lyricOffsetMs + 120L) idx = i
++	val activeIndex = remember(rows, positionMs, lyricOffsetMs, syncEnabled) {
++		if (!syncEnabled) {
++			-1
++		} else {
++			var idx = -1
++			for (i in rows.indices) {
++				val t = rows[i].timeMs
++				if (t != null && t <= positionMs + lyricOffsetMs + 120L) idx = i
++			}
++			idx
++		}
++	}
++
++	// Enstrumantal bosluk: aktif satir ile sonraki satir arasi >8 sn ve konum aradaysa goster.
++	val instrumental = remember(rows, activeIndex, positionMs, lyricOffsetMs) {
++		if (activeIndex >= 0 && activeIndex + 1 < rows.size) {
++			val curT = rows[activeIndex].timeMs
++			val nxtT = rows[activeIndex + 1].timeMs
++			curT != null && nxtT != null && nxtT - curT > 8000L &&
++				positionMs + lyricOffsetMs >= curT && positionMs + lyricOffsetMs < nxtT
++		} else {
++			false
++		}
++	}
++
++	// Kullanici manuel kaydirirsa otomatik kaydirma duraklatilir ("Aktif satira don" hapi cikar).
++	LaunchedEffect(listState) {
++		snapshotFlow { listState.isScrollInProgress }.collect { scrolling ->
++			if (scrolling && !scrollPaused) {
++				lastUserScrollAt = System.currentTimeMillis()
++				scrollPaused = true
++			}
+ 		}
+-		idx
+ 	}
+ 
+-	LaunchedEffect(activeIndex, rows.isNotEmpty()) {
+-		if (activeIndex >= 0 && rows.isNotEmpty()) {
++	LaunchedEffect(activeIndex, rows.isNotEmpty(), scrollPaused, syncEnabled) {
++		if (activeIndex >= 0 && rows.isNotEmpty() && !scrollPaused && syncEnabled) {
+ 			try {
+ 				listState.animateScrollToItem((activeIndex - 2).coerceAtLeast(0))
+ 			} catch (_: Exception) {
+@@ -151,7 +250,18 @@
+ 			for (i in 0 until linesArr.length()) {
+ 				val o = linesArr.optJSONObject(i) ?: continue
+ 				val tms: Long? = if (o.isNull("timeMs")) null else o.optLong("timeMs")
+-				newRows.add(TrsubRow(tms, o.optString("text", "")))
++				val words = mutableListOf<TrsubWord>()
++				val wArr = o.optJSONArray("words")
++				if (wArr != null) {
++					for (wi in 0 until wArr.length()) {
++						val wo = wArr.optJSONObject(wi) ?: continue
++						val wt = if (wo.isNull("timeMs") && !wo.has("timeMs")) -1L else wo.optLong("timeMs", -1L)
++						if (wt < 0L) continue
++						val wEnd = wo.optLong("endMs", wt + 600L)
++						words.add(TrsubWord(wt, if (wEnd > wt) wEnd else wt + 600L, wo.optString("text", "")))
++					}
++				}
++				newRows.add(TrsubRow(tms, o.optString("text", ""), words))
+ 			}
+ 		}
+ 		rows = newRows
+@@ -182,7 +292,7 @@
+ 				api,
+ 				id,
+ 				payload,
+-				"tr",
++				targetLang,
+ 				provider = selectedTranslateProvider.ifBlank { null },
+ 			)
+ 			if (resp.optBoolean("ok")) {
+@@ -197,7 +307,7 @@
+ 				}
+ 				translated = list
+ 				val cachedNote = if (resp.optBoolean("fromCache")) " (önbellekten)" else ""
+-				statusText = "Türkçe çeviri hazır$cachedNote • ${if (displayMode == "tr_only") "Sadece TR" else "Çift satır"} görünüm"
++				statusText = "${targetLang.uppercase()} çeviri hazır$cachedNote • ${if (displayMode == "tr_only") "Sadece çeviri" else "Çift satır"} görünüm"
+ 			} else {
+ 				statusText = "Çeviri başarısız: ${resp.optString("error", "sağlayıcı yanıt vermedi")}"
+ 			}
+@@ -253,6 +363,23 @@
+ 		}
+ 	}
+ 
++	// Up Next prefetch: sonraki 2 parçanın sözlerini arka planda çek (sunucu önbelleği ısınır).
++	LaunchedEffect(currentItemId) {
++		if (currentItemId.isNullOrBlank()) return@LaunchedEffect
++		try {
++			val next = playbackManager.queue.peekNext(2)
++			nextTitles = next.mapNotNull { it.baseItem?.name }
++			for (e in next) {
++				val nid = e.baseItem?.id?.toString() ?: continue
++				try {
++					TrsubApi.getLyrics(api, nid, null, false)
++				} catch (_: Exception) {
++				}
++			}
++		} catch (_: Exception) {
++		}
++	}
++
+ 	// Parça değiştiğinde sözleri otomatik yükle (AutoLoadLyrics açıksa)
+ 	LaunchedEffect(currentItemId, metaLoaded) {
+ 		if (metaLoaded && !currentItemId.isNullOrBlank() && currentItemId != lastAutoLoadedItem) {
+@@ -372,6 +499,49 @@
+ 				val offSec = String.format(java.util.Locale.US, "%+.1fs", lyricOffsetMs / 1000.0)
+ 				JellyfinText(text = if (lyricOffsetMs == 0L) "+0.5s" else "$offSec (+)")
+ 			}
++
++			JellyfinButton(
++				onClick = { showLangDialog = true },
++				modifier = Modifier.heightIn(min = 48.dp),
++			) {
++				JellyfinText(text = "Hedef Dil: ${targetLang.uppercase()}")
++			}
++
++			JellyfinButton(
++				onClick = { romanize = !romanize },
++				modifier = Modifier.heightIn(min = 48.dp),
++			) {
++				JellyfinText(text = if (romanize) "Romanizasyon: Açık" else "Romanizasyon: Kapalı")
++			}
++
++			JellyfinButton(
++				onClick = {
++					val steps = listOf(14, 16, 18, 20, 22, 24, 28, 32, 36)
++					lyricFontSp = steps[(steps.indexOf(lyricFontSp) + 1).mod(steps.size)]
++				},
++				modifier = Modifier.heightIn(min = 48.dp),
++			) {
++				JellyfinText(text = "Yazı: ${lyricFontSp}sp")
++			}
++
++			JellyfinButton(
++				onClick = { syncEnabled = !syncEnabled },
++				modifier = Modifier.heightIn(min = 48.dp),
++			) {
++				JellyfinText(text = if (syncEnabled) "Senkron: Açık" else "Senkron: Kapalı")
++			}
++		}
++
++		if (scrollPaused && syncEnabled) {
++			Spacer(modifier = Modifier.height(6.dp))
++			Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Start) {
++				JellyfinButton(
++					onClick = { scrollPaused = false },
++					modifier = Modifier.heightIn(min = 48.dp),
++				) {
++					JellyfinText(text = "↓ Aktif Satıra Dön")
++				}
++			}
+ 		}
+ 
+ 		Spacer(modifier = Modifier.height(6.dp))
+@@ -384,6 +554,7 @@
+ 			text = "Aktif görünüm: $modeDesc" +
+ 				(if (lyricOffsetMs != 0L) String.format(java.util.Locale.US, "  •  Senkron: %+.1fs", lyricOffsetMs / 1000.0) else "") +
+ 				(if (selectedSource.isNotEmpty()) "  •  Kaynak: ${LyricSourceLabels[selectedSource] ?: selectedSource}" else "") +
++				(if (nextTitles.isNotEmpty()) "  •  Sıradaki: ${nextTitles.joinToString(", ")}" else "") +
+ 				"  •  Satıra OK basmak zamanlamayı o satıra sarar",
+ 			color = Color(0xAAFFFFFF),
+ 			fontSize = 12.sp,
+@@ -402,6 +573,15 @@
+ 					.padding(vertical = 12.dp),
+ 			)
+ 		} else {
++			if (instrumental) {
++				JellyfinText(
++					text = "• • • Enstrümantal • • •",
++					color = Color(0xFFFFD54F),
++					fontSize = 14.sp,
++					fontWeight = FontWeight.Bold,
++					modifier = Modifier.padding(vertical = 4.dp),
++				)
++			}
+ 			LazyColumn(
+ 				state = listState,
+ 				modifier = Modifier
+@@ -432,38 +612,75 @@
+ 							.focusable()
+ 							.clickable {
+ 								val target = row.timeMs
+-								if (target != null) {
++								if (target != null && syncEnabled) {
+ 									playbackManager.state.seek(target.milliseconds)
+ 								}
+ 							}
+ 							.padding(horizontal = 14.dp, vertical = 8.dp),
+ 					) {
++						val origDisp = if (romanize) romanizeTrsub(row.text) else row.text
++						val trDisp = trText?.let { if (romanize) romanizeTrsub(it) else it }
++						val baseSp = lyricFontSp
++						val mainSp = (if (isActive) baseSp + 2 else baseSp).sp
++						val subSp = (if (isActive) baseSp else (baseSp - 2).coerceAtLeast(12)).sp
++						// Kelime karaoke: aktif satirda ve kelime zamanlari varsa kelime kelime vurgula, yoksa satira dus.
++						val karaoke: (@Composable () -> Unit)? = if (isActive && row.words.isNotEmpty()) {
++							{
++								FlowRow {
++									row.words.forEach { w ->
++										val wPos = positionMs + lyricOffsetMs
++										val wActive = wPos >= w.timeMs && wPos < w.endMs
++										val wPast = wPos >= w.endMs
++										JellyfinText(
++											text = (if (romanize) romanizeTrsub(w.text) else w.text) + " ",
++											color = when {
++												wActive -> Color(0xFFFFD54F)
++												wPast -> Color(0xFFFFFFFF)
++												else -> Color(0x99FFFFFF)
++											},
++											fontSize = mainSp,
++											fontWeight = if (wActive) FontWeight.Bold else FontWeight.Normal,
++										)
++									}
++								}
++							}
++						} else {
++							null
++						}
+ 						if (displayMode == "tr_only") {
+ 							JellyfinText(
+-								text = trText ?: row.text,
++								text = trDisp ?: origDisp,
+ 								color = if (isActive) Color(0xFFFFD54F) else Color(0xE6FFFFFF),
+-								fontSize = if (isActive) 19.sp else 16.sp,
++								fontSize = mainSp,
+ 								fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
+ 							)
+ 						} else if (displayMode == "orig") {
+-							JellyfinText(
+-								text = row.text,
+-								color = if (isActive) Color(0xFFFFD54F) else Color(0xE6FFFFFF),
+-								fontSize = if (isActive) 18.sp else 15.sp,
+-								fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
+-							)
++							if (karaoke != null) {
++								karaoke()
++							} else {
++								JellyfinText(
++									text = origDisp,
++									color = if (isActive) Color(0xFFFFD54F) else Color(0xE6FFFFFF),
++									fontSize = mainSp,
++									fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
++								)
++							}
+ 						} else {
+-							JellyfinText(
+-								text = row.text,
+-								color = if (isActive) Color(0xFFFFD54F) else Color(0xE6FFFFFF),
+-								fontSize = if (isActive) 18.sp else 15.sp,
+-								fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
+-							)
+-							if (trText != null) {
++							if (karaoke != null) {
++								karaoke()
++							} else {
++								JellyfinText(
++									text = origDisp,
++									color = if (isActive) Color(0xFFFFD54F) else Color(0xE6FFFFFF),
++									fontSize = mainSp,
++									fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
++								)
++							}
++							if (trDisp != null) {
+ 								JellyfinText(
+-									text = trText,
++									text = trDisp,
+ 									color = if (isActive) Color(0xFF80DEEA) else Color(0xB380DEEA),
+-									fontSize = if (isActive) 16.sp else 14.sp,
++									fontSize = subSp,
+ 								)
+ 							}
+ 						}
+@@ -634,6 +851,75 @@
+ 					JellyfinText(text = "Kapat")
+ 				}
+ 			}
++		}
++	}
++
++	DialogBase(visible = showLangDialog, onDismissRequest = { showLangDialog = false }) {
++		val langOptions = listOf(
++			"tr" to "Türkçe (TR)",
++			"en" to "English (EN)",
++			"de" to "Deutsch (DE)",
++			"fr" to "Français (FR)",
++			"es" to "Español (ES)",
++			"ja" to "日本語 (JA)",
++			"ko" to "한국어 (KO)",
++			"ar" to "العربية (AR)",
++			"ru" to "Русский (RU)",
++		)
++		Column(
++			modifier = Modifier
++				.width(520.dp)
++				.background(Color(0xF218202B), RoundedCornerShape(14.dp))
++				.padding(22.dp),
++		) {
++			JellyfinText(
++				text = "Çeviri Hedef Dili Seç",
++				color = Color(0xFFFFD54F),
++				fontSize = 20.sp,
++				fontWeight = FontWeight.Bold,
++			)
++			Spacer(modifier = Modifier.height(8.dp))
++			LazyColumn(modifier = Modifier.heightIn(max = 330.dp)) {
++				itemsIndexed(langOptions) { _, (key, label) ->
++					var focused by remember { mutableStateOf(false) }
++					Row(
++						verticalAlignment = Alignment.CenterVertically,
++						modifier = Modifier
++							.fillMaxWidth()
++							.heightIn(min = 48.dp)
++							.background(
++								when {
++									focused -> Color(0x5540C4FF)
++									targetLang == key -> Color(0x33FFD54F)
++									else -> Color.Transparent
++								},
++								RoundedCornerShape(8.dp),
++							)
++							.then(
++								if (focused) Modifier.border(1.dp, Color(0xFF40C4FF), RoundedCornerShape(8.dp))
++								else Modifier
++							)
++							.onFocusChanged { focused = it.isFocused }
++							.focusable()
++							.clickable {
++								targetLang = key
++								showLangDialog = false
++								if (rows.isNotEmpty() && translated.isNotEmpty()) {
++									scope.launch { fetchTranslation() }
++								}
++							}
++							.padding(horizontal = 12.dp, vertical = 10.dp),
++					) {
++						JellyfinText(text = label, color = Color.White, fontSize = 16.sp)
++					}
++				}
++			}
++			Spacer(modifier = Modifier.height(10.dp))
++			Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
++				JellyfinButton(onClick = { showLangDialog = false }, modifier = Modifier.heightIn(min = 48.dp)) {
++					JellyfinText(text = "Kapat")
++				}
++			}
+ 		}
+ 	}
+ }
