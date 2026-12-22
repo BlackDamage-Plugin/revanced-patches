@@ -132,17 +132,67 @@ def main():
         return
     stage("cdp_connect", True, page.get("url", "")[:120])
 
+    def discover_and_connect():
+        # PID/soket keşfi + hedef seçimi + ws bağlantısı (kopmada tekrar kullanılır)
+        for _try in range(10):
+            rc, out = adb_text("shell", "pidof", "org.jellyfin.mobile")
+            pids = out.split()
+            if rc != 0 or not pids:
+                time.sleep(3)
+                continue
+            sock = f"webview_devtools_remote_{pids[0]}"
+            _rc_u, unix_out = adb_text("shell", "cat", "/proc/net/unix")
+            for _line in unix_out.splitlines():
+                if "webview_devtools_remote" in _line and "@" in _line:
+                    sock = _line.rsplit("@", 1)[-1].strip().split()[-1]
+                    break
+            adb_text("forward", "tcp:9222", f"localabstract:{sock}")
+            time.sleep(1)
+            try:
+                with urllib.request.urlopen("http://127.0.0.1:9222/json/list", timeout=8) as resp:
+                    tgts = json.loads(resp.read().decode("utf-8"))
+            except Exception:  # noqa: BLE001
+                time.sleep(3)
+                continue
+            pg = next((t for t in tgts if t.get("type") == "page" and t.get("webSocketDebuggerUrl")), None)
+            if pg is None and tgts:
+                pg = tgts[0]
+            if pg and pg.get("webSocketDebuggerUrl"):
+                conn = make_cdp(pg["webSocketDebuggerUrl"])
+                conn.send("Runtime.enable")
+                conn.send("Page.enable")
+                return conn
+            time.sleep(3)
+        return None
+
+    cdp_ref = [None]
+    cdp_container = [None]
     try:
         cdp = make_cdp(page["webSocketDebuggerUrl"])
         cdp.send("Runtime.enable")
         cdp.send("Page.enable")
+        cdp_ref[0] = cdp
+        cdp_container[0] = cdp
     except Exception as ex:  # noqa: BLE001
         stage("cdp_ws_connect", False, str(ex)[:400])
         return
     stage("cdp_ws_connect", True, "")
 
     def ev(expr, await_promise=False):
-        return cdp.eval(expr, await_promise)
+        try:
+            return cdp_container[0].eval(expr, await_promise)
+        except Exception as ex1:
+            # Bağlantı koptuysa hedefi yeniden keşfet + bir kez tekrar dene
+            print(f"[cdp] ev kopması ({ex1}); yeniden bağlanma deneniyor", flush=True)
+            try:
+                fresh = discover_and_connect()
+                if fresh is not None:
+                    cdp_ref[0] = fresh
+                    cdp_container[0] = fresh
+                    return fresh.eval(expr, await_promise)
+            except Exception as ex2:
+                print(f"[cdp] yeniden bağlanma da başarısız: {ex2}", flush=True)
+            raise
 
     # ---------- Giriş (gerekirse DOM üzerinden) ----------
     logged_in = False
@@ -279,9 +329,9 @@ def main():
 
     def trusted_tap_xy(x, y):
         try:
-            cdp.send("Input.dispatchMouseEvent", {"type": "mousePressed", "x": x, "y": y, "button": "left", "clickCount": 1})
+            cdp_container[0].send("Input.dispatchMouseEvent", {"type": "mousePressed", "x": x, "y": y, "button": "left", "clickCount": 1})
             time.sleep(0.15)
-            cdp.send("Input.dispatchMouseEvent", {"type": "mouseReleased", "x": x, "y": y, "button": "left", "clickCount": 1})
+            cdp_container[0].send("Input.dispatchMouseEvent", {"type": "mouseReleased", "x": x, "y": y, "button": "left", "clickCount": 1})
             return True
         except Exception as ex:  # noqa: BLE001
             print(f"[cdp] trusted tap hatası: {ex}", flush=True)

@@ -18,9 +18,10 @@ done
 echo "boot_completed=$BOOTED"
 
 adb reverse tcp:8096 tcp:8096 || true
-adb shell wm size 1920x1080 || true
+# Boyutu/rotasyonu zorlama: TV AVD varsayilan 1920x1080 landscape duzeni korunur
+adb shell wm size reset || true
 adb shell settings put system accelerometer_rotation 0 || true
-adb shell settings put system user_rotation 1 || true
+adb shell settings put system user_rotation 0 || true
 
 adb install -r "$APK" > "$OUT/tv-install.log" 2>&1
 echo "install rc=$? ($(tail -n 2 "$OUT/tv-install.log"))"
