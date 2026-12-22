@@ -86,17 +86,26 @@ adb exec-out screencap -p > "$OUT/tv-login-select.png" 2>/dev/null
 # "Who's watching?" ekranında sunucu kartını seç: odak Add account'ta olduğu için
 # D-Pad RIGHT ile server_button'a geç + ENTER; dokunma yedek olarak denenir.
 if grep -q "server_button" "$OUT/tv-login-select.xml" 2>/dev/null; then
-  adb shell input keyevent 22 || true
-  sleep 1
-  adb shell input keyevent 23 || true
-  sleep 2
-  $TAP dump-save "$OUT/tv-user-select.xml" || true
-  if grep -q "Who's watching" "$OUT/tv-user-select.xml" 2>/dev/null; then
-    echo "D-Pad sonrasi hala Who's watching — dokunma deneniyor"
-    $TAP tap-id "server_button" || true
+  for _tur in 1 2 3; do
+    # Tur 1: D-Pad RIGHT + ENTER; Tur 2: dokunma + ENTER; Tur 3: RIGHT + ENTER tekrar
+    if [ "$_tur" = "2" ]; then
+      $TAP tap-id "server_button" || true
+    else
+      adb shell input keyevent 22 || true
+      sleep 1
+    fi
     sleep 1
     adb shell input keyevent 23 || true
-  fi
+    sleep 4
+    $TAP dump-save "$OUT/tv-user-select.xml" || true
+    ODAK=$(grep -o 'focused="true"[^>]*' "$OUT/tv-user-select.xml" 2>/dev/null | head -1)
+    echo "tur $_tur sonrasi odak ipucu: ${ODAK:-yok}"
+    if ! grep -q "Who's watching" "$OUT/tv-user-select.xml" 2>/dev/null; then
+      echo "tur $_tur: Who's watching asildi"
+      break
+    fi
+    echo "tur $_tur: hala Who's watching"
+  done
 fi
 for _try in 1 2 3; do
   sleep 4
