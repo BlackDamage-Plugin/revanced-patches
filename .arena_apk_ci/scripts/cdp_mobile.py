@@ -165,7 +165,7 @@ def main():
             time.sleep(3)
             continue
         last_info = info
-        if info and info.get("hasToken") and not info.get("hasPw"):
+        if info and info.get("hasToken") and ("#/home" in (info.get("href") or "")):
             logged_in = True
             break
         if info and info.get("hasPw") and info.get("btn"):
@@ -218,12 +218,28 @@ def main():
           const creds = JSON.parse(localStorage.getItem('jellyfin_credentials') || '{}');
           const srv = ((creds.Servers || [])[0]) || {};
           const token = srv.AccessToken || '';
-          const res = await fetch('/Items?Recursive=true&IncludeItemTypes=Audio&Limit=5&Fields=Artists,Album', {headers: {'X-Emby-Token': token}});
-          const data = await res.json();
-          const items = data.Items || data.items || [];
-          if (!items.length) return 'no-items http=' + res.status;
+          const base = ((srv.Url || location.origin) + '').replace(/\/$/, '');
+          const path = '/Items?Recursive=true&IncludeItemTypes=Audio&Limit=5&Fields=Artists,Album';
+          async function fetchItems() {
+            const res = await fetch(base + path, {headers: {'X-Emby-Token': token}});
+            const txt = await res.text();
+            let data = null;
+            try { data = JSON.parse(txt); } catch (e) { throw new Error('parse http=' + res.status + ' body=' + txt.slice(0, 160)); }
+            return data.Items || data.items || [];
+          }
+          let items = [];
+          try { items = await fetchItems(); } catch (e1) {
+            try {
+              const ac = window.ApiClient;
+              const uid = ac && typeof ac.getCurrentUserId === 'function' ? ac.getCurrentUserId() : null;
+              const r = await ac.getItems(uid, {Recursive: true, IncludeItemTypes: ['Audio'], Limit: 5, Fields: ['Artists', 'Album']});
+              items = (r && (r.Items || r.items)) || [];
+              if (!items.length) throw e1;
+            } catch (e2) { throw e1; }
+          }
+          if (!items.length) return 'no-items base=' + base + ' token=' + (token ? 'var' : 'yok');
           const pm = window.NavigationHelper.playbackManager;
-          pm.play({items: items, ids: items.map(i => i.Id), startIndex: 0});
+          pm.play({items: items, startIndex: 0});
           return 'playing:' + items.length + ':' + items.map(i => i.Name).join(',');
         })()""", await_promise=True)
     except Exception as ex:  # noqa: BLE001
