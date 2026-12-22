@@ -5,12 +5,12 @@
   "mobileApksignerExitCode": 0,
   "tvApk": {
     "exists": true,
-    "sizeBytes": 29731714,
-    "sha256": "d8754f42257bf936f1b37a6fac0de474164350074db1ac50ab7de81a30aaa708"
+    "sizeBytes": 29769863,
+    "sha256": "dfa2ca8dfb8611b2ac1b7f4b3170519a5e24cfa9d81b9232dc0085ebfeffec36"
   },
   "mobileApk": {
     "exists": true,
-    "sizeBytes": 28365274,
-    "sha256": "f38e3cea99d3028d5104ce65e3d736cbdd0f7a3b8d2c36dc97b8b9ce38d728be"
+    "sizeBytes": 28412308,
+    "sha256": "46f538020a21069dbc570c4bad028672c56c22f555e52c12c6fcc58cde9317ce"
   }
 }

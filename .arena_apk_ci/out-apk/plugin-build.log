@@ -1,11 +1,11 @@
   Determining projects to restore...
-  Restored /tmp/server-work-apk/jellyfin-plugin-trsub/Jellyfin.Plugin.TRSub.csproj (in 2.11 sec).
+  Restored /tmp/server-work-apk/jellyfin-plugin-trsub/Jellyfin.Plugin.TRSub.csproj (in 3.08 sec).
   Jellyfin.Plugin.TRSub -> /tmp/out-net10-apk/Jellyfin.Plugin.TRSub.dll
 
 Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:13.37
+Time Elapsed 00:00:10.78
 
 --- STDERR ---

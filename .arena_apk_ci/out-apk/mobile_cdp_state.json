@@ -1,8 +1,8 @@
 {
   "stages": {
-    "cdp_targets": {
-      "ok": false,
-      "detail": "Remote end closed connection without response"
+    "cdp_connect": {
+      "ok": true,
+      "detail": "http://127.0.0.1:8096/web/#/login?serverid=98057fe0362a4bf9b1249bd020bf6fca&url=%2Fhome"
     }
   }
 }
