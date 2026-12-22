@@ -2,7 +2,7 @@
   "stages": {
     "cdp_connect": {
       "ok": true,
-      "detail": "http://127.0.0.1:8096/web/#/login?serverid=c47475f0072e4e86907e3a01a0657a85&url=%2Fhome"
+      "detail": "http://127.0.0.1:8096/web/#/login?serverid=220cbff11d2c476c879ad7e4eafdb0b2&url=%2Fhome"
     },
     "cdp_ws_connect": {
       "ok": true,
@@ -10,7 +10,7 @@
     },
     "web_login": {
       "ok": true,
-      "detail": "{'hasPw': True, 'hasUser': True, 'btn': 'Sign In', 'hasToken': True, 'href': 'http://127.0.0.1:8096/web/#/home', 'title': 'ip-10-0-143-115'}"
+      "detail": "{'hasPw': True, 'hasUser': True, 'btn': 'Sign In', 'hasToken': True, 'href': 'http://127.0.0.1:8096/web/#/home', 'title': 'ip-10-0-138-252'}"
     },
     "playback_manager_ready": {
       "ok": true,
@@ -22,27 +22,27 @@
     },
     "playback_started": {
       "ok": true,
-      "detail": "{\"hasPm\": true, \"curId\": null, \"curInfo\": \"ERR:player cannot be null\", \"_cur\": null, \"audioPaused\": false, \"audioTime\": 3.912562, \"audioSrc\": \"http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=6c03e201b5bc\", \"ticks\": \"ERR:player cannot be null\", \"playerState\": \"yok\"}"
+      "detail": "{\"hasPm\": true, \"curId\": null, \"curInfo\": \"ERR:player cannot be null\", \"_cur\": null, \"audioPaused\": false, \"audioTime\": 3.999637, \"audioSrc\": \"http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=a23d2b76b318\", \"ticks\": \"ERR:player cannot be null\", \"playerState\": \"yok\"}"
     },
     "panel_open": {
-      "ok": false,
-      "detail": "{\"open\": false, \"itemId\": null, \"selectedSource\": \"auto\", \"resolvedSource\": \"\", \"displayMode\": \"dual\", \"targetLang\": \"tr\", \"autoTranslate\": false, \"userScrolled\": false, \"fullscreen\": false, \"offsetMs\": 0, \"songSyncEnabled\": true, \"panelHeightVh\": 74, \"fontSize\": \"md\", \"theme\": \"dark\", \"upNextOpen\":"
+      "ok": true,
+      "detail": "{\"open\": true, \"itemId\": \"c2b232da30b9fb63c016cf482caf73bb\", \"selectedSource\": \"auto\", \"resolvedSource\": \"\", \"displayMode\": \"dual\", \"targetLang\": \"tr\", \"autoTranslate\": false, \"userScrolled\": false, \"fullscreen\": false, \"offsetMs\": 0, \"songSyncEnabled\": true, \"panelHeightVh\": 74, \"fontSize\": \"md\", \""
     },
     "panel_translate": {
       "ok": false,
-      "detail": "{\"open\": false, \"itemId\": null, \"selectedSource\": \"auto\", \"resolvedSource\": \"\", \"displayMode\": \"dual\", \"targetLang\": \"tr\", \"autoTranslate\": false, \"userScrolled\": false, \"fullscreen\": false, \"offsetMs\": 0, \"songSyncEnabled\": true, \"panelHeightVh\": 74, \"fontSize\": \"md\", \"theme\": \"dark\", \"upNextOpen\": false, \"instrumentalActive\": false, \"romanize\": false, \"uiLang\": \"tr\", \"passiveUnsynced\": true, \"pr"
+      "detail": "{\"open\": true, \"itemId\": \"c2b232da30b9fb63c016cf482caf73bb\", \"selectedSource\": \"auto\", \"resolvedSource\": \"\", \"displayMode\": \"dual\", \"targetLang\": \"tr\", \"autoTranslate\": false, \"userScrolled\": false, \"fullscreen\": false, \"offsetMs\": 0, \"songSyncEnabled\": true, \"panelHeightVh\": 74, \"fontSize\": \"md\", \"theme\": \"dark\", \"upNextOpen\": false, \"instrumentalActive\": false, \"romanize\": false, \"uiLang\": \"tr\","
     },
     "row_click_seek": {
       "ok": false,
-      "detail": "{'exceptionId': 1, 'text': 'Uncaught', 'lineNumber': 1, 'columnNumber': 107123, 'scriptId': '36', 'stackTrace': {'callFrames': [{'functionName': 'V', 'scriptId': '36', 'url': 'http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797905587677', 'lineNumber': 1, 'columnNumber': 107129}, {'functionName': '', 'scriptId': '115', 'url': '', 'lineNumber': 0, 'columnNumber': 40}]}, 'exception': {'type': 'object', 'subtype': 'error', 'className': 'Error', 'description': 'Error: player cannot be null\\n    at e.V [as getCurrentTicks] (http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797905587677:2:107130)\\n    at <anonymous>:1:41', 'objectId': '8758367189733530328.1.13'}}"
+      "detail": "{'exceptionId': 1, 'text': 'Uncaught', 'lineNumber': 1, 'columnNumber': 107123, 'scriptId': '36', 'stackTrace': {'callFrames': [{'functionName': 'V', 'scriptId': '36', 'url': 'http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797907146480', 'lineNumber': 1, 'columnNumber': 107129}, {'functionName': '', 'scriptId': '116', 'url': '', 'lineNumber': 0, 'columnNumber': 40}]}, 'exception': {'type': 'object', 'subtype': 'error', 'className': 'Error', 'description': 'Error: player cannot be null\\n    at e.V [as getCurrentTicks] (http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797907146480:2:107130)\\n    at <anonymous>:1:41', 'objectId': '3375214134501888580.1.13'}}"
     },
     "panel_tr_only": {
       "ok": true,
-      "detail": "{\"open\": false, \"itemId\": null, \"selectedSource\": \"auto\", \"resolvedSource\": \"\", \"displayMode\": \"tr_only\", \"targetLang\": \"tr\", \"autoTranslate\": false, \"userScrolled\": false, \"fullscreen\": false, \"offsetMs\": 0, \"songSyncEnabled\": true, \"panelHeightVh\":"
+      "detail": "{\"open\": true, \"itemId\": \"c2b232da30b9fb63c016cf482caf73bb\", \"selectedSource\": \"auto\", \"resolvedSource\": \"\", \"displayMode\": \"tr_only\", \"targetLang\": \"tr\", \"autoTranslate\": false, \"userScrolled\": false, \"fullscreen\": false, \"offsetMs\": 0, \"songSyncEna"
     },
     "panel_source_picker": {
       "ok": true,
-      "detail": "visible|Otomatik (en iyi kaynak)Sunucunun öncelik sırasına göre seç (senkron LRC öncelikli)LRCLIBdurum bekleniyorSimpMusicdurum bekleniyorNetEasedurum bekleniyorKugoudurum bekleniyorQQ Musicdurum bekleniyorPetitLyricsdurum bekleniyorLyrics.ovhdurum bekleniyorLyristdurum bekleniyorGeniusdurum bekleniyorMusixmatchdurum bekleniyor"
+      "detail": "visible|Otomatik (en iyi kaynak)\nSunucunun öncelik sırasına göre seç (senkron LRC öncelikli)\nLRCLIB\ndurum bekleniyor\nSimpMusic\ndurum bekleniyor\nNetEase\ndurum bekleniyor\nKugou\ndurum bekleniyor\nQQ Music\ndurum bekleniyor\nPetitLyrics\ndurum bekleniyor\nLyrics.ovh\ndurum bekleniyor\nLyrist\ndurum bekleniyor\nGenius\ndurum bekleniyor\nMusixmatch\ndurum bekleniyor"
     },
     "native_settings_open": {
       "ok": true,
@@ -56,7 +56,7 @@
     "_cur": null,
     "audioPaused": true,
     "audioTime": 0,
-    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=6c03e201b5bc",
+    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=a23d2b76b318",
     "ticks": "ERR:player cannot be null",
     "playerState": "yok"
   },
@@ -66,14 +66,14 @@
     "curInfo": "ERR:player cannot be null",
     "_cur": null,
     "audioPaused": false,
-    "audioTime": 3.912562,
-    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=6c03e201b5bc",
+    "audioTime": 3.999637,
+    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=a23d2b76b318",
     "ticks": "ERR:player cannot be null",
     "playerState": "yok"
   },
   "after_play": {
     "open": false,
-    "itemId": null,
+    "itemId": "c2b232da30b9fb63c016cf482caf73bb",
     "selectedSource": "auto",
     "resolvedSource": "",
     "displayMode": "dual",
@@ -94,11 +94,20 @@
     "prefetchedCount": 0,
     "rowCount": 0,
     "translatedCount": 0,
-    "status": ""
+    "status": "Söz bulunamadı (HTTP 401)"
+  },
+  "fallback_diag": {
+    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=a23d2b76b318430ebf2aae0e32c579d7",
+    "regexId": "c2b232da30b9fb63c016cf482caf73bb",
+    "hasApiClient": true,
+    "getItemType": "function",
+    "getCurrentUserIdType": "function",
+    "userId": "a23d2b76b318430ebf2aae0e32c579d7",
+    "fabClass": "visible"
   },
   "panel_open": {
-    "open": false,
-    "itemId": null,
+    "open": true,
+    "itemId": "c2b232da30b9fb63c016cf482caf73bb",
     "selectedSource": "auto",
     "resolvedSource": "",
     "displayMode": "dual",
@@ -119,11 +128,11 @@
     "prefetchedCount": 0,
     "rowCount": 0,
     "translatedCount": 0,
-    "status": ""
+    "status": "Söz bulunamadı (HTTP 401)"
   },
   "panel_translated": {
-    "open": false,
-    "itemId": null,
+    "open": true,
+    "itemId": "c2b232da30b9fb63c016cf482caf73bb",
     "selectedSource": "auto",
     "resolvedSource": "",
     "displayMode": "dual",
@@ -144,6 +153,6 @@
     "prefetchedCount": 0,
     "rowCount": 0,
     "translatedCount": 0,
-    "status": "Bu şarkı için gösterilecek satır yok. \"Türkçeye Çevir\" veya \"Söz Kaynağı\" ile yeniden deneyebilirsiniz."
+    "status": "Söz bulunamadı (HTTP 401)"
   }
 }
