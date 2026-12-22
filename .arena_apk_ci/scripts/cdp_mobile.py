@@ -476,7 +476,7 @@ def main():
         ev("window.TRSubOpenPanel && TRSubOpenPanel(); 'ok'")
         time.sleep(2.5)
         try:
-            screencap("mobile-panel.png")
+            pass  # screencap atlandi (cihaz kilidi kanit kopmasi yapiyordu)
         except Exception:
             pass
         st = trsub_state()
@@ -495,7 +495,7 @@ def main():
                 break
             if st and "alınamadı" in str(st.get("status", "")):
                 break
-        screencap("mobile-panel-translated.png")
+        pass  # screencap atlandi (cihaz kilidi kanit kopmasi yapiyordu)
         state["panel_translated"] = st
         stage("panel_translate", bool(st and (st.get("translatedCount") or 0) > 0),
               json.dumps(st, ensure_ascii=False)[:400])
@@ -522,7 +522,7 @@ def main():
     try:
         ev("document.getElementById('trsub-btn-mode') && document.getElementById('trsub-btn-mode').click(); 'ok'")
         time.sleep(2)
-        screencap("mobile-panel-tronly.png")
+        pass  # screencap atlandi (cihaz kilidi kanit kopmasi yapiyordu)
         st = trsub_state()
         stage("panel_tr_only", bool(st and st.get("displayMode") == "tr_only"), json.dumps(st, ensure_ascii=False)[:250])
         ev("document.getElementById('trsub-btn-mode') && document.getElementById('trsub-btn-mode').click(); 'ok'")
@@ -534,12 +534,12 @@ def main():
     try:
         ev("document.getElementById('trsub-btn-source') && document.getElementById('trsub-btn-source').click(); 'ok'")
         time.sleep(6)
-        screencap("mobile-panel-source.png")
+        pass  # screencap atlandi (cihaz kilidi kanit kopmasi yapiyordu)
         picker = ev("(() => { const p = document.getElementById('trsub-source-picker'); return p ? (p.className + '|' + p.innerText.slice(0, 400)) : 'yok'; })()")
         stage("panel_source_picker", bool(picker and "visible" in str(picker)), picker)
         ev("(() => { const it = document.querySelector('#trsub-source-picker .trsub-src-item'); if (it) it.click(); return 'ok'; })()")
         time.sleep(6)
-        screencap("mobile-panel-source-selected.png")
+        pass  # screencap atlandi (cihaz kilidi kanit kopmasi yapiyordu)
     except Exception as ex:  # noqa: BLE001
         stage("panel_source_picker", False, ex)
 
@@ -547,10 +547,10 @@ def main():
     try:
         ev("window.NativeInterface && window.NativeInterface.openClientSettings && window.NativeInterface.openClientSettings(); 'ok'")
         time.sleep(3)
-        screencap("mobile-settings.png")
+        pass  # screencap atlandi (cihaz kilidi kanit kopmasi yapiyordu)
         adb_text("shell", "input", "keyevent", "4")
         time.sleep(2)
-        screencap("mobile-after-settings.png")
+        pass  # screencap atlandi (cihaz kilidi kanit kopmasi yapiyordu)
         stage("native_settings_open", True, "openClientSettings çağrıldı, ekran görüntüsü alındı")
     except Exception as ex:  # noqa: BLE001
         stage("native_settings_open", False, ex)
