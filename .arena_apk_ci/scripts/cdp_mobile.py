@@ -472,16 +472,31 @@ def main():
         print(f"[cdp] http diag hatası: {ex}", flush=True)
 
     # ---------- Paneli aç ----------
+    # Panel açılışı render yükü ana thread'i kilitleyebildiğinden state'i gecikmeden oku.
     try:
         ev("window.TRSubOpenPanel && TRSubOpenPanel(); 'ok'")
-        time.sleep(2.5)
-        try:
-            pass  # screencap atlandi (cihaz kilidi kanit kopmasi yapiyordu)
-        except Exception:
-            pass
-        st = trsub_state()
+        st = None
+        for _ in range(10):
+            time.sleep(0.5)
+            try:
+                st = trsub_state()
+            except Exception:
+                st = None
+            if st and st.get("open"):
+                break
         state["panel_open"] = st
         stage("panel_open", bool(st and st.get("open")), json.dumps(st, ensure_ascii=False)[:300])
+        # Satırlar yüklenene kadar bekle (render tamamlanabilir; koparsa reconnect ile devam)
+        for _ in range(16):
+            time.sleep(1.5)
+            try:
+                st2 = trsub_state()
+            except Exception:
+                st2 = None
+            if st2 and (st2.get("rowCount") or 0) > 0:
+                state["panel_loaded"] = st2
+                break
+        save_state()
     except Exception as ex:  # noqa: BLE001
         stage("panel_open", False, ex)
 
