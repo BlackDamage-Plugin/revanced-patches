@@ -58,18 +58,41 @@ adb exec-out screencap -p > "$OUT/tv-server-typed.png" 2>/dev/null || true
 adb shell input keyevent 4 || true
 sleep 2
 $TAP tap-id "confirm" || $TAP tap-text "Connect" || true
-sleep 9
+for _try in 1 2 3 4; do
+  sleep 7
+  $TAP dump-save "$OUT/tv-login-select.xml" || true
+  if grep -q "Who's watching" "$OUT/tv-login-select.xml" 2>/dev/null || grep -q "server_button" "$OUT/tv-login-select.xml" 2>/dev/null; then
+    echo "Who's watching ekrani goruldu (deneme $_try)"
+    break
+  fi
+  echo "Who's watching bekleniyor (deneme $_try) — Connect tekrar deneniyor"
+  $TAP tap-id "confirm" || $TAP tap-text "Connect" || true
+done
 adb exec-out screencap -p > "$OUT/tv-login-select.png" 2>/dev/null
-$TAP dump-save "$OUT/tv-login-select.xml" || true
 
-# "Who's watching?" ekranında sunucu kartını seç (server_button)
-$TAP tap-id "server_button" || true
-sleep 6
+# "Who's watching?" ekranında sunucu kartını seç (server_button) + D-pad ENTER
+if grep -q "server_button" "$OUT/tv-login-select.xml" 2>/dev/null; then
+  $TAP tap-id "server_button" || true
+  sleep 1
+  adb shell input keyevent 23 || true
+fi
+for _try in 1 2 3; do
+  sleep 4
+  $TAP dump-save "$OUT/tv-user-select.xml" || true
+  if grep -q "add_user_button\|use_credentials\|username and password" "$OUT/tv-user-select.xml" 2>/dev/null || grep -q "text=\"admin\|Enter your" "$OUT/tv-user-select.xml" 2>/dev/null; then
+    echo "kullanici secim ekrani (deneme $_try)"
+    break
+  fi
+  if grep -q "Enter server address" "$OUT/tv-user-select.xml" 2>/dev/null; then
+    echo "hala adres formundayiz (deneme $_try) — server_button tekrar deneniyor"
+    $TAP tap-id "server_button" || true
+    adb shell input keyevent 23 || true
+  fi
+done
 adb exec-out screencap -p > "$OUT/tv-user-select.png" 2>/dev/null
-$TAP dump-save "$OUT/tv-user-select.xml" || true
 
 # Kimlik bilgileriyle giriş (fragment_user_login_credentials)
-$TAP tap-id "use_credentials" || $TAP tap-text "username and password" || $TAP tap-text "Username" || true
+$TAP tap-id "use_credentials" || $TAP tap-text "username and password" || $TAP tap-text "Username" || $TAP tap-text "Log in manually" || true
 sleep 3
 $TAP tap-edit-id "username" || $TAP tap-id "username" || true
 sleep 2
