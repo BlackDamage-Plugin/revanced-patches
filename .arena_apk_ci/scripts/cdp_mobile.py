@@ -339,6 +339,30 @@ def main():
     state["after_play"] = trsub_state()
     save_state()
 
+    # ---------- Fallback teşhisi (audio src -> itemId yolu) ----------
+    try:
+        fb_diag = ev("""(() => {
+          const media = document.querySelector('audio, video');
+          const src = media && (media.src || media.currentSrc) || '';
+          const m = src.match(/\/Audio\/([0-9a-fA-F]{32})\//);
+          const fab = document.getElementById('trsub-fab');
+          const ac = window.ApiClient;
+          return {
+            audioSrc: src.slice(0, 110),
+            regexId: m ? m[1] : null,
+            hasApiClient: !!ac,
+            getItemType: ac ? typeof ac.getItem : 'yok',
+            getCurrentUserIdType: ac ? typeof ac.getCurrentUserId : 'yok',
+            userId: ac && typeof ac.getCurrentUserId === 'function' ? ac.getCurrentUserId() : null,
+            fabClass: fab ? fab.className : 'yok',
+          };
+        })()""")
+        state["fallback_diag"] = fb_diag
+        save_state()
+        print(f"[cdp] fallback diag: {fb_diag}", flush=True)
+    except Exception as ex:  # noqa: BLE001
+        print(f"[cdp] fallback diag hatası: {ex}", flush=True)
+
     # ---------- Paneli aç ----------
     try:
         ev("document.getElementById('trsub-fab') && document.getElementById('trsub-fab').click(); 'ok'")

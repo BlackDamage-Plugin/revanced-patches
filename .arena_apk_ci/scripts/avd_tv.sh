@@ -41,14 +41,17 @@ adb exec-out screencap -p > "$OUT/tv-server-add.png" 2>/dev/null
 $TAP tap-edit-id "address" || $TAP tap-id "address" || $TAP tap-edit || true
 sleep 3
 for _try in 1 2 3; do
+  # Önce alanı temizle (çoğalmış adresi önle): imleci sona al + 60x DEL
+  adb shell input keyevent 123 || true
+  adb shell 'for i in $(seq 1 60); do input keyevent 67; done' || true
   adb shell input text 'http://127.0.0.1:8096' || true
   sleep 2
   $TAP dump-save "$OUT/tv-server-typed.xml" || true
-  if grep -q "127.0.0.1" "$OUT/tv-server-typed.xml" 2>/dev/null; then
+  if grep -q 'text="http://127.0.0.1:8096"' "$OUT/tv-server-typed.xml" 2>/dev/null; then
     echo "sunucu adresi yazıldı (deneme $_try)"
     break
   fi
-  echo "adres yazılamadı, yeniden odaklanılıyor (deneme $_try)"
+  echo "adres doğrulanamadı (deneme $_try) — yeniden odaklanılıyor"
   $TAP tap-edit-id "address" || $TAP tap-edit || true
   sleep 2
   adb shell input keyevent 123 || true
