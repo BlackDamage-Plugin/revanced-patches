@@ -2,7 +2,7 @@
   "stages": {
     "cdp_connect": {
       "ok": true,
-      "detail": "http://127.0.0.1:8096/web/#/login?serverid=ff8cf3355ab0437b91441cfb5e7ff40b&url=%2Fhome"
+      "detail": "http://127.0.0.1:8096/web/#/login?serverid=dd855c09f81c4d8ba6b4d8f98d057f53&url=%2Fhome"
     },
     "cdp_ws_connect": {
       "ok": true,
@@ -10,7 +10,7 @@
     },
     "web_login": {
       "ok": true,
-      "detail": "{'hasPw': True, 'hasUser': True, 'btn': 'Sign In', 'hasToken': True, 'href': 'http://127.0.0.1:8096/web/#/home', 'title': 'ip-10-0-141-162'}"
+      "detail": "{'hasPw': True, 'hasUser': True, 'btn': 'Sign In', 'hasToken': True, 'href': 'http://127.0.0.1:8096/web/#/home', 'title': 'ip-10-0-138-66'}"
     },
     "playback_manager_ready": {
       "ok": true,
@@ -22,31 +22,31 @@
     },
     "playback_started": {
       "ok": true,
-      "detail": "{\"hasPm\": true, \"curId\": null, \"curInfo\": \"ERR:player cannot be null\", \"_cur\": null, \"audioPaused\": false, \"audioTime\": 3.906757, \"audioSrc\": \"http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=df85bccc74e1\", \"ticks\": \"ERR:player cannot be null\", \"playerState\": \"yok\"}"
+      "detail": "{\"hasPm\": true, \"curId\": null, \"curInfo\": \"ERR:player cannot be null\", \"_cur\": null, \"audioPaused\": false, \"audioTime\": 3.906757, \"audioSrc\": \"http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=89a03b366994\", \"ticks\": \"ERR:player cannot be null\", \"playerState\": \"yok\"}"
     },
     "panel_open": {
-      "ok": true,
-      "detail": "{\"open\": true, \"itemId\": \"c2b232da30b9fb63c016cf482caf73bb\", \"selectedSource\": \"auto\", \"resolvedSource\": \"\", \"displayMode\": \"dual\", \"targetLang\": \"tr\", \"autoTranslate\": false, \"userScrolled\": false, \"fullscreen\": false, \"offsetMs\": 0, \"songSyncEnabled\": true, \"panelHeightVh\": 74, \"fontSize\": \"md\", \""
+      "ok": false,
+      "detail": "{\"error\": \"Connection to remote host was lost.\"}"
     },
     "panel_translate": {
       "ok": false,
-      "detail": "{\"open\": true, \"itemId\": \"c2b232da30b9fb63c016cf482caf73bb\", \"selectedSource\": \"auto\", \"resolvedSource\": \"\", \"displayMode\": \"dual\", \"targetLang\": \"tr\", \"autoTranslate\": false, \"userScrolled\": false, \"fullscreen\": false, \"offsetMs\": 0, \"songSyncEnabled\": true, \"panelHeightVh\": 74, \"fontSize\": \"md\", \"theme\": \"dark\", \"upNextOpen\": false, \"instrumentalActive\": false, \"romanize\": false, \"uiLang\": \"tr\","
+      "detail": "socket is already closed."
     },
     "row_click_seek": {
       "ok": false,
-      "detail": "{'exceptionId': 1, 'text': 'Uncaught', 'lineNumber': 1, 'columnNumber': 107123, 'scriptId': '36', 'stackTrace': {'callFrames': [{'functionName': 'V', 'scriptId': '36', 'url': 'http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797910207240', 'lineNumber': 1, 'columnNumber': 107129}, {'functionName': '', 'scriptId': '118', 'url': '', 'lineNumber': 0, 'columnNumber': 40}]}, 'exception': {'type': 'object', 'subtype': 'error', 'className': 'Error', 'description': 'Error: player cannot be null\\n    at e.V [as getCurrentTicks] (http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797910207240:2:107130)\\n    at <anonymous>:1:41', 'objectId': '8376209360892878633.1.13'}}"
+      "detail": "socket is already closed."
     },
     "panel_tr_only": {
-      "ok": true,
-      "detail": "{\"open\": true, \"itemId\": \"c2b232da30b9fb63c016cf482caf73bb\", \"selectedSource\": \"auto\", \"resolvedSource\": \"\", \"displayMode\": \"tr_only\", \"targetLang\": \"tr\", \"autoTranslate\": false, \"userScrolled\": false, \"fullscreen\": false, \"offsetMs\": 0, \"songSyncEna"
+      "ok": false,
+      "detail": "socket is already closed."
     },
     "panel_source_picker": {
-      "ok": true,
-      "detail": "visible|Otomatik (en iyi kaynak)\nSunucunun öncelik sırasına göre seç (senkron LRC öncelikli)\nLRCLIB\ndurum bekleniyor\nSimpMusic\ndurum bekleniyor\nNetEase\ndurum bekleniyor\nKugou\ndurum bekleniyor\nQQ Music\ndurum bekleniyor\nPetitLyrics\ndurum bekleniyor\nLyrics.ovh\ndurum bekleniyor\nLyrist\ndurum bekleniyor\nGenius\ndurum bekleniyor\nMusixmatch\ndurum bekleniyor"
+      "ok": false,
+      "detail": "socket is already closed."
     },
     "native_settings_open": {
-      "ok": true,
-      "detail": "openClientSettings çağrıldı, ekran görüntüsü alındı"
+      "ok": false,
+      "detail": "socket is already closed."
     }
   },
   "playback_diag_1": {
@@ -56,7 +56,7 @@
     "_cur": null,
     "audioPaused": true,
     "audioTime": 0,
-    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=df85bccc74e1",
+    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=89a03b366994",
     "ticks": "ERR:player cannot be null",
     "playerState": "yok"
   },
@@ -67,7 +67,7 @@
     "_cur": null,
     "audioPaused": false,
     "audioTime": 3.906757,
-    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=df85bccc74e1",
+    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=89a03b366994",
     "ticks": "ERR:player cannot be null",
     "playerState": "yok"
   },
@@ -75,7 +75,7 @@
     "open": false,
     "itemId": "c2b232da30b9fb63c016cf482caf73bb",
     "selectedSource": "auto",
-    "resolvedSource": "",
+    "resolvedSource": "lrclib",
     "displayMode": "dual",
     "targetLang": "tr",
     "autoTranslate": false,
@@ -92,17 +92,17 @@
     "uiLang": "tr",
     "passiveUnsynced": true,
     "prefetchedCount": 0,
-    "rowCount": 0,
+    "rowCount": 37,
     "translatedCount": 0,
-    "status": "Söz bulunamadı (HTTP 401)"
+    "status": "Kaynak: lrclib • Senkron LRC (Satıra dokunarak atla) • 37 satır"
   },
   "fallback_diag": {
-    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=df85bccc74e1405da81a02f5b7c39d73",
+    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=89a03b3669944cfc98b52ec3767ccab9",
     "regexId": "c2b232da30b9fb63c016cf482caf73bb",
     "hasApiClient": true,
     "getItemType": "function",
     "getCurrentUserIdType": "function",
-    "userId": "df85bccc74e1405da81a02f5b7c39d73",
+    "userId": "89a03b3669944cfc98b52ec3767ccab9",
     "fabClass": "visible"
   },
   "auth_diag": {
@@ -122,57 +122,10 @@
     "itemId": "c2b232da30b9fb63c016cf482caf73bb",
     "fetchHttp": 401,
     "fetchBody": "",
-    "bridgeHttp": 401,
-    "bridgeBody": ""
+    "bridgeHttp": 200,
+    "bridgeBody": "{\"ok\":true,\"itemId\":\"c2b232da30b9fb63c016cf482caf73bb\",\"title\":\"Blinding Lights\",\"artist\":\"The Weeknd\",\"album\":\"After Hours\",\"durationMs\":200000,\"selectedSource\":\"lrclib\",\"provider\":\"lrclib\",\"synced\":"
   },
   "panel_open": {
-    "open": true,
-    "itemId": "c2b232da30b9fb63c016cf482caf73bb",
-    "selectedSource": "auto",
-    "resolvedSource": "",
-    "displayMode": "dual",
-    "targetLang": "tr",
-    "autoTranslate": false,
-    "userScrolled": false,
-    "fullscreen": false,
-    "offsetMs": 0,
-    "songSyncEnabled": true,
-    "panelHeightVh": 74,
-    "fontSize": "md",
-    "theme": "dark",
-    "upNextOpen": false,
-    "instrumentalActive": false,
-    "romanize": false,
-    "uiLang": "tr",
-    "passiveUnsynced": true,
-    "prefetchedCount": 0,
-    "rowCount": 0,
-    "translatedCount": 0,
-    "status": "Söz bulunamadı (HTTP 401)"
-  },
-  "panel_translated": {
-    "open": true,
-    "itemId": "c2b232da30b9fb63c016cf482caf73bb",
-    "selectedSource": "auto",
-    "resolvedSource": "",
-    "displayMode": "dual",
-    "targetLang": "tr",
-    "autoTranslate": false,
-    "userScrolled": false,
-    "fullscreen": false,
-    "offsetMs": 0,
-    "songSyncEnabled": true,
-    "panelHeightVh": 74,
-    "fontSize": "md",
-    "theme": "dark",
-    "upNextOpen": false,
-    "instrumentalActive": false,
-    "romanize": false,
-    "uiLang": "tr",
-    "passiveUnsynced": true,
-    "prefetchedCount": 0,
-    "rowCount": 0,
-    "translatedCount": 0,
-    "status": "Söz bulunamadı (HTTP 401)"
+    "error": "Connection to remote host was lost."
   }
 }
