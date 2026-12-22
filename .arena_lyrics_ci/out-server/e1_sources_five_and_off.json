@@ -5,7 +5,7 @@
       "status": "ok",
       "synced": true,
       "lineCount": 48,
-      "elapsedMs": 186,
+      "elapsedMs": 203,
       "detail": "LRCLIB senkron LRC"
     },
     {
@@ -13,7 +13,7 @@
       "status": "ok",
       "synced": true,
       "lineCount": 39,
-      "elapsedMs": 393,
+      "elapsedMs": 390,
       "detail": "SimpMusic zamanlı LRC (39 satır)"
     },
     {
@@ -21,7 +21,7 @@
       "status": "ok",
       "synced": true,
       "lineCount": 53,
-      "elapsedMs": 724,
+      "elapsedMs": 714,
       "detail": "NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: Adele)"
     },
     {
@@ -29,7 +29,7 @@
       "status": "ok",
       "synced": true,
       "lineCount": 49,
-      "elapsedMs": 483,
+      "elapsedMs": 387,
       "detail": "Kugou LRC"
     },
     {
@@ -37,7 +37,7 @@
       "status": "ok",
       "synced": true,
       "lineCount": 47,
-      "elapsedMs": 1543,
+      "elapsedMs": 1364,
       "detail": "QQ Music zamanlı LRC (47 satır)"
     },
     {
@@ -45,23 +45,23 @@
       "status": "ok",
       "synced": false,
       "lineCount": 76,
-      "elapsedMs": 234,
+      "elapsedMs": 251,
       "detail": "PetitLyrics düz metin (76 satır)"
     },
     {
       "source": "lyricsovh",
       "status": "ok",
       "synced": false,
-      "lineCount": 63,
-      "elapsedMs": 502,
-      "detail": "Lyrics.ovh düz metin (63 satır)"
+      "lineCount": 51,
+      "elapsedMs": 143,
+      "detail": "Lyrics.ovh düz metin (51 satır)"
     },
     {
       "source": "lyrist",
       "status": "error",
       "synced": false,
       "lineCount": 0,
-      "elapsedMs": 11,
+      "elapsedMs": 21,
       "detail": "Lyrist HTTP 403"
     },
     {
@@ -69,7 +69,7 @@
       "status": "ok",
       "synced": false,
       "lineCount": 51,
-      "elapsedMs": 186,
+      "elapsedMs": 181,
       "detail": "genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
     },
     {
@@ -77,7 +77,7 @@
       "status": "risk",
       "synced": false,
       "lineCount": 0,
-      "elapsedMs": 731,
+      "elapsedMs": 1531,
       "detail": "Musixmatch ücretsiz anonim erişimi kısıtlı ve doğrulanmış söz döndürmüyor: token.get HTTP 200 [uzunluk=56 (tamamı '0' — kısıtlı anonim token)]; track.search HTTP 200 → 5 kayıt, ilk sonuç: 'Casual — Doja Cat' (istenen 'Hello' ile uyuşmuyorsa önbellek/sahte yanıt) (track.subtitle.get HTTP 404 / karıştırılmış gövde — sahte metin gösterilmedi)"
     }
   ],
@@ -89,7 +89,7 @@
         "label": "LRCLIB",
         "status": "ok",
         "detail": "LRCLIB senkron LRC",
-        "elapsedMs": 200,
+        "elapsedMs": 203,
         "synced": true,
         "lineCount": 92,
         "enabled": true
@@ -99,7 +99,7 @@
         "label": "SimpMusic",
         "status": "ok",
         "detail": "SimpMusic zamanlı LRC (88 satır)",
-        "elapsedMs": 739,
+        "elapsedMs": 728,
         "synced": true,
         "lineCount": 88,
         "enabled": true
@@ -109,7 +109,7 @@
         "label": "NetEase",
         "status": "ok",
         "detail": "NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: Ed Sheeran)",
-        "elapsedMs": 638,
+        "elapsedMs": 641,
         "synced": true,
         "lineCount": 116,
         "enabled": true
@@ -119,7 +119,7 @@
         "label": "Kugou",
         "status": "ok",
         "detail": "Kugou LRC",
-        "elapsedMs": 182,
+        "elapsedMs": 19,
         "synced": true,
         "lineCount": 92,
         "enabled": true
@@ -129,7 +129,7 @@
         "label": "QQ Music",
         "status": "ok",
         "detail": "QQ Music zamanlı LRC (92 satır)",
-        "elapsedMs": 1543,
+        "elapsedMs": 1461,
         "synced": true,
         "lineCount": 92,
         "enabled": true
@@ -139,7 +139,7 @@
         "label": "PetitLyrics",
         "status": "ok",
         "detail": "PetitLyrics düz metin (133 satır)",
-        "elapsedMs": 823,
+        "elapsedMs": 521,
         "synced": false,
         "lineCount": 133,
         "enabled": true
@@ -149,7 +149,7 @@
         "label": "Lyrics.ovh",
         "status": "ok",
         "detail": "Lyrics.ovh düz metin (95 satır)",
-        "elapsedMs": 1200,
+        "elapsedMs": 641,
         "synced": false,
         "lineCount": 95,
         "enabled": true
@@ -159,7 +159,7 @@
         "label": "Lyrist",
         "status": "risk",
         "detail": "Lyrist HTTP 429",
-        "elapsedMs": 58,
+        "elapsedMs": 104,
         "synced": false,
         "lineCount": 0,
         "enabled": true
@@ -169,9 +169,9 @@
         "label": "Genius",
         "status": "ok",
         "detail": "genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)",
-        "elapsedMs": 258,
+        "elapsedMs": 212,
         "synced": false,
-        "lineCount": 90,
+        "lineCount": 95,
         "enabled": true
       },
       {

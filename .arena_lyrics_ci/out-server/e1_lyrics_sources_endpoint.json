@@ -131,7 +131,7 @@
         "priority": 1,
         "status": "ok",
         "detail": "lrclib.net erişilebilir",
-        "elapsedMs": 386
+        "elapsedMs": 393
       },
       {
         "source": "simpmusic",
@@ -141,7 +141,7 @@
         "priority": 2,
         "status": "ok",
         "detail": "SimpMusic API erişilebilir (HTTP 200)",
-        "elapsedMs": 210
+        "elapsedMs": 202
       },
       {
         "source": "netease",
@@ -151,7 +151,7 @@
         "priority": 3,
         "status": "ok",
         "detail": "music.163.com /api/search/get düz JSON erişilebilir",
-        "elapsedMs": 361
+        "elapsedMs": 354
       },
       {
         "source": "kugou",
@@ -161,7 +161,7 @@
         "priority": 4,
         "status": "ok",
         "detail": "Kugou doğrudan söz arama erişilebilir",
-        "elapsedMs": 352
+        "elapsedMs": 301
       },
       {
         "source": "qq",
@@ -171,7 +171,7 @@
         "priority": 5,
         "status": "ok",
         "detail": "QQ Music API erişilebilir (HTTP 200)",
-        "elapsedMs": 1349
+        "elapsedMs": 727
       },
       {
         "source": "petitlyrics",
@@ -181,7 +181,7 @@
         "priority": 6,
         "status": "ok",
         "detail": "PetitLyrics API erişilebilir (HTTP 200)",
-        "elapsedMs": 500
+        "elapsedMs": 321
       },
       {
         "source": "lyricsovh",
@@ -191,7 +191,7 @@
         "priority": 7,
         "status": "ok",
         "detail": "Lyrics.ovh erişilebilir (HTTP 200)",
-        "elapsedMs": 822
+        "elapsedMs": 145
       },
       {
         "source": "lyrist",
@@ -201,7 +201,7 @@
         "priority": 8,
         "status": "risk",
         "detail": "Lyrist HTTP 403",
-        "elapsedMs": 12
+        "elapsedMs": 22
       },
       {
         "source": "genius",
@@ -211,7 +211,7 @@
         "priority": 9,
         "status": "risk",
         "detail": "genius.com HTTP 403 (Cloudflare/IP engeli — istekte lyrics.ovh yedeği denenecek)",
-        "elapsedMs": 39
+        "elapsedMs": 61
       },
       {
         "source": "musixmatch",
@@ -221,7 +221,7 @@
         "priority": 10,
         "status": "risk",
         "detail": "Musixmatch token.get HTTP 200; anonim söz API'si kısıtlı (söz getirme risk durumunda)",
-        "elapsedMs": 532
+        "elapsedMs": 470
       }
     ],
     "order": [
@@ -236,7 +236,7 @@
       "genius",
       "musixmatch"
     ],
-    "elapsedMs": 1372,
+    "elapsedMs": 749,
     "autoLoadLyrics": true,
     "autoTranslateLyrics": false,
     "lyricsDisplayMode": "dual"

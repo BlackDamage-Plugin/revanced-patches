@@ -164,12 +164,12 @@
         "genius": {
           "score": [
             1,
-            95
+            90
           ],
           "status": "ok",
           "detail": "genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)",
           "synced": false,
-          "lineCount": 95,
+          "lineCount": 90,
           "fromTrack": "Shape of You"
         },
         "musixmatch": {
@@ -203,7 +203,7 @@
     },
     "genius_ok_lyrics_ovh_and_musixmatch_risk": {
       "ok": true,
-      "detail": "Genius canlı durumu ok (90 satır, synced=False, detail=genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)); Musixmatch tüm sorgularda dürüst risk (doğrulandı=True)"
+      "detail": "Genius canlı durumu ok (95 satır, synced=False, detail=genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)); Musixmatch tüm sorgularda dürüst risk (doğrulandı=True)"
     },
     "translate_timeMs_and_cache": {
       "ok": true,

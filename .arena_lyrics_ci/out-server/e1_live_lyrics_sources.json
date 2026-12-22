@@ -49,7 +49,7 @@
         "status": "ok",
         "synced": true,
         "lineCount": 92,
-        "elapsedMs": 287,
+        "elapsedMs": 308,
         "detail": "LRCLIB senkron LRC"
       },
       {
@@ -57,7 +57,7 @@
         "status": "ok",
         "synced": true,
         "lineCount": 88,
-        "elapsedMs": 739,
+        "elapsedMs": 728,
         "detail": "SimpMusic zamanlı LRC (88 satır)"
       },
       {
@@ -65,7 +65,7 @@
         "status": "ok",
         "synced": true,
         "lineCount": 116,
-        "elapsedMs": 1372,
+        "elapsedMs": 1247,
         "detail": "NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: Ed Sheeran)"
       },
       {
@@ -73,7 +73,7 @@
         "status": "ok",
         "synced": true,
         "lineCount": 92,
-        "elapsedMs": 1026,
+        "elapsedMs": 1321,
         "detail": "Kugou LRC"
       },
       {
@@ -81,7 +81,7 @@
         "status": "ok",
         "synced": true,
         "lineCount": 92,
-        "elapsedMs": 1543,
+        "elapsedMs": 1461,
         "detail": "QQ Music zamanlı LRC (92 satır)"
       },
       {
@@ -89,7 +89,7 @@
         "status": "ok",
         "synced": false,
         "lineCount": 133,
-        "elapsedMs": 823,
+        "elapsedMs": 521,
         "detail": "PetitLyrics düz metin (133 satır)"
       },
       {
@@ -97,7 +97,7 @@
         "status": "ok",
         "synced": false,
         "lineCount": 95,
-        "elapsedMs": 1200,
+        "elapsedMs": 641,
         "detail": "Lyrics.ovh düz metin (95 satır)"
       },
       {
@@ -105,15 +105,15 @@
         "status": "risk",
         "synced": false,
         "lineCount": 0,
-        "elapsedMs": 58,
+        "elapsedMs": 104,
         "detail": "Lyrist HTTP 429"
       },
       {
         "source": "genius",
         "status": "ok",
         "synced": false,
-        "lineCount": 95,
-        "elapsedMs": 1204,
+        "lineCount": 90,
+        "elapsedMs": 625,
         "detail": "genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
       },
       {
@@ -121,11 +121,11 @@
         "status": "risk",
         "synced": false,
         "lineCount": 0,
-        "elapsedMs": 1768,
+        "elapsedMs": 1451,
         "detail": "Musixmatch ücretsiz anonim erişimi kısıtlı ve doğrulanmış söz döndürmüyor: token.get HTTP 200 [uzunluk=56 (tamamı '0' — kısıtlı anonim token)]; track.search HTTP 200 → 5 kayıt, ilk sonuç: 'Casual — Doja Cat' (istenen 'Shape of You' ile uyuşmuyorsa önbellek/sahte yanıt) (track.subtitle.get HTTP 404 / karıştırılmış gövde — sahte metin gösterilmedi)"
       }
     ],
-    "elapsedMs": 1845,
+    "elapsedMs": 1527,
     "fromCache": false,
     "message": "LRCLIB: LRCLIB senkron LRC",
     "perSource": {
@@ -163,7 +163,7 @@
             "status": "ok",
             "synced": true,
             "lineCount": 92,
-            "elapsedMs": 200,
+            "elapsedMs": 203,
             "detail": "LRCLIB senkron LRC"
           },
           {
@@ -239,7 +239,7 @@
             "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
           }
         ],
-        "elapsedMs": 201,
+        "elapsedMs": 203,
         "fromCache": false,
         "message": "LRCLIB: LRCLIB senkron LRC"
       },
@@ -293,7 +293,7 @@
             "status": "ok",
             "synced": true,
             "lineCount": 116,
-            "elapsedMs": 638,
+            "elapsedMs": 641,
             "detail": "NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: Ed Sheeran)"
           },
           {
@@ -353,7 +353,7 @@
             "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
           }
         ],
-        "elapsedMs": 638,
+        "elapsedMs": 641,
         "fromCache": false,
         "message": "NETEASE: NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: Ed Sheeran)"
       },
@@ -415,7 +415,7 @@
             "status": "ok",
             "synced": true,
             "lineCount": 92,
-            "elapsedMs": 182,
+            "elapsedMs": 19,
             "detail": "Kugou LRC"
           },
           {
@@ -467,7 +467,7 @@
             "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
           }
         ],
-        "elapsedMs": 183,
+        "elapsedMs": 19,
         "fromCache": false,
         "message": "KUGOU: Kugou LRC"
       },
@@ -480,7 +480,7 @@
         "selectedSource": "genius",
         "synced": false,
         "format": "txt",
-        "totalLines": 90,
+        "totalLines": 95,
         "sampleLines": [
           {
             "text": "The club isn't the best place to find a lover"
@@ -492,7 +492,7 @@
             "text": "Me and my friends at the table doing shots"
           },
           {
-            "text": "Drinking fast, and then we talk slow"
+            "text": "Drinking faster and then we talk slow"
           }
         ],
         "sources": [
@@ -564,8 +564,8 @@
             "source": "genius",
             "status": "ok",
             "synced": false,
-            "lineCount": 90,
-            "elapsedMs": 258,
+            "lineCount": 95,
+            "elapsedMs": 212,
             "detail": "genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
           },
           {
@@ -577,7 +577,7 @@
             "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
           }
         ],
-        "elapsedMs": 259,
+        "elapsedMs": 212,
         "fromCache": false,
         "message": "GENIUS: genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
       },
@@ -670,11 +670,11 @@
             "status": "risk",
             "synced": false,
             "lineCount": 0,
-            "elapsedMs": 1329,
+            "elapsedMs": 2038,
             "detail": "Musixmatch ücretsiz anonim erişimi kısıtlı ve doğrulanmış söz döndürmüyor: token.get HTTP 200 [uzunluk=56 (tamamı '0' — kısıtlı anonim token)]; track.search HTTP 200 → 5 kayıt, ilk sonuç: 'Casual — Doja Cat' (istenen 'Shape of You' ile uyuşmuyorsa önbellek/sahte yanıt) (track.subtitle.get HTTP 404 / karıştırılmış gövde — sahte metin gösterilmedi)"
           }
         ],
-        "elapsedMs": 1329,
+        "elapsedMs": 2038,
         "fromCache": false,
         "message": "Seçilen kaynaklardan söz alınamadı: lrclib=off, simpmusic=off, netease=off, kugou=off, qq=off, petitlyrics=off, lyricsovh=off, lyrist=off, genius=off, musixmatch=risk"
       }
@@ -772,12 +772,12 @@
     "genius": {
       "score": [
         1,
-        95
+        90
       ],
       "status": "ok",
       "detail": "genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)",
       "synced": false,
-      "lineCount": 95,
+      "lineCount": 90,
       "fromTrack": "Shape of You"
     },
     "musixmatch": {
@@ -842,7 +842,7 @@
         "status": "ok",
         "synced": true,
         "lineCount": 37,
-        "elapsedMs": 200,
+        "elapsedMs": 214,
         "detail": "LRCLIB senkron LRC"
       },
       {
@@ -850,7 +850,7 @@
         "status": "ok",
         "synced": true,
         "lineCount": 39,
-        "elapsedMs": 388,
+        "elapsedMs": 408,
         "detail": "SimpMusic zamanlı LRC (39 satır)"
       },
       {
@@ -858,7 +858,7 @@
         "status": "ok",
         "synced": true,
         "lineCount": 38,
-        "elapsedMs": 648,
+        "elapsedMs": 647,
         "detail": "NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: The Weeknd)"
       },
       {
@@ -866,7 +866,7 @@
         "status": "ok",
         "synced": true,
         "lineCount": 48,
-        "elapsedMs": 478,
+        "elapsedMs": 426,
         "detail": "Kugou LRC"
       },
       {
@@ -874,7 +874,7 @@
         "status": "ok",
         "synced": true,
         "lineCount": 49,
-        "elapsedMs": 1937,
+        "elapsedMs": 1188,
         "detail": "QQ Music zamanlı LRC (49 satır)"
       },
       {
@@ -882,7 +882,7 @@
         "status": "ok",
         "synced": false,
         "lineCount": 62,
-        "elapsedMs": 165,
+        "elapsedMs": 229,
         "detail": "PetitLyrics düz metin (62 satır)"
       },
       {
@@ -890,7 +890,7 @@
         "status": "ok",
         "synced": false,
         "lineCount": 35,
-        "elapsedMs": 159,
+        "elapsedMs": 143,
         "detail": "Lyrics.ovh düz metin (35 satır)"
       },
       {
@@ -898,7 +898,7 @@
         "status": "error",
         "synced": false,
         "lineCount": 0,
-        "elapsedMs": 11,
+        "elapsedMs": 20,
         "detail": "Lyrist HTTP 403"
       },
       {
@@ -906,7 +906,7 @@
         "status": "ok",
         "synced": false,
         "lineCount": 35,
-        "elapsedMs": 189,
+        "elapsedMs": 202,
         "detail": "genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
       },
       {
@@ -914,11 +914,11 @@
         "status": "risk",
         "synced": false,
         "lineCount": 0,
-        "elapsedMs": 1950,
+        "elapsedMs": 1037,
         "detail": "Musixmatch ücretsiz anonim erişimi kısıtlı ve doğrulanmış söz döndürmüyor: token.get HTTP 200 [uzunluk=56 (tamamı '0' — kısıtlı anonim token)]; track.search HTTP 200 → 5 kayıt, ilk sonuç: 'Casual — Doja Cat' (istenen 'Blinding Lights' ile uyuşmuyorsa önbellek/sahte yanıt) (track.subtitle.get HTTP 404 / karıştırılmış gövde — sahte metin gösterilmedi)"
       }
     ],
-    "elapsedMs": 1951,
+    "elapsedMs": 1189,
     "fromCache": false,
     "message": "LRCLIB: LRCLIB senkron LRC",
     "perSource": {
@@ -956,7 +956,7 @@
             "status": "ok",
             "synced": true,
             "lineCount": 37,
-            "elapsedMs": 205,
+            "elapsedMs": 209,
             "detail": "LRCLIB senkron LRC"
           },
           {
@@ -1032,7 +1032,7 @@
             "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
           }
         ],
-        "elapsedMs": 205,
+        "elapsedMs": 209,
         "fromCache": false,
         "message": "LRCLIB: LRCLIB senkron LRC"
       },
@@ -1086,7 +1086,7 @@
             "status": "ok",
             "synced": true,
             "lineCount": 38,
-            "elapsedMs": 649,
+            "elapsedMs": 633,
             "detail": "NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: The Weeknd)"
           },
           {
@@ -1146,7 +1146,7 @@
             "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
           }
         ],
-        "elapsedMs": 650,
+        "elapsedMs": 633,
         "fromCache": false,
         "message": "NETEASE: NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: The Weeknd)"
       },
@@ -1208,7 +1208,7 @@
             "status": "ok",
             "synced": true,
             "lineCount": 48,
-            "elapsedMs": 180,
+            "elapsedMs": 18,
             "detail": "Kugou LRC"
           },
           {
@@ -1260,7 +1260,7 @@
             "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
           }
         ],
-        "elapsedMs": 180,
+        "elapsedMs": 18,
         "fromCache": false,
         "message": "KUGOU: Kugou LRC"
       },
@@ -1358,7 +1358,7 @@
             "status": "ok",
             "synced": false,
             "lineCount": 35,
-            "elapsedMs": 185,
+            "elapsedMs": 212,
             "detail": "genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
           },
           {
@@ -1370,7 +1370,7 @@
             "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
           }
         ],
-        "elapsedMs": 186,
+        "elapsedMs": 212,
         "fromCache": false,
         "message": "GENIUS: genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
       },
@@ -1463,11 +1463,11 @@
             "status": "risk",
             "synced": false,
             "lineCount": 0,
-            "elapsedMs": 1300,
+            "elapsedMs": 711,
             "detail": "Musixmatch ücretsiz anonim erişimi kısıtlı ve doğrulanmış söz döndürmüyor: token.get HTTP 200 [uzunluk=56 (tamamı '0' — kısıtlı anonim token)]; track.search HTTP 200 → 5 kayıt, ilk sonuç: 'Casual — Doja Cat' (istenen 'Blinding Lights' ile uyuşmuyorsa önbellek/sahte yanıt) (track.subtitle.get HTTP 404 / karıştırılmış gövde — sahte metin gösterilmedi)"
           }
         ],
-        "elapsedMs": 1300,
+        "elapsedMs": 711,
         "fromCache": false,
         "message": "Seçilen kaynaklardan söz alınamadı: lrclib=off, simpmusic=off, netease=off, kugou=off, qq=off, petitlyrics=off, lyricsovh=off, lyrist=off, genius=off, musixmatch=risk"
       }
@@ -1523,7 +1523,7 @@
         "status": "ok",
         "synced": true,
         "lineCount": 48,
-        "elapsedMs": 186,
+        "elapsedMs": 203,
         "detail": "LRCLIB senkron LRC"
       },
       {
@@ -1531,7 +1531,7 @@
         "status": "ok",
         "synced": true,
         "lineCount": 39,
-        "elapsedMs": 393,
+        "elapsedMs": 390,
         "detail": "SimpMusic zamanlı LRC (39 satır)"
       },
       {
@@ -1539,7 +1539,7 @@
         "status": "ok",
         "synced": true,
         "lineCount": 53,
-        "elapsedMs": 724,
+        "elapsedMs": 714,
         "detail": "NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: Adele)"
       },
       {
@@ -1547,7 +1547,7 @@
         "status": "ok",
         "synced": true,
         "lineCount": 49,
-        "elapsedMs": 483,
+        "elapsedMs": 387,
         "detail": "Kugou LRC"
       },
       {
@@ -1555,7 +1555,7 @@
         "status": "ok",
         "synced": true,
         "lineCount": 47,
-        "elapsedMs": 1543,
+        "elapsedMs": 1364,
         "detail": "QQ Music zamanlı LRC (47 satır)"
       },
       {
@@ -1563,23 +1563,23 @@
         "status": "ok",
         "synced": false,
         "lineCount": 76,
-        "elapsedMs": 234,
+        "elapsedMs": 251,
         "detail": "PetitLyrics düz metin (76 satır)"
       },
       {
         "source": "lyricsovh",
         "status": "ok",
         "synced": false,
-        "lineCount": 63,
-        "elapsedMs": 502,
-        "detail": "Lyrics.ovh düz metin (63 satır)"
+        "lineCount": 51,
+        "elapsedMs": 143,
+        "detail": "Lyrics.ovh düz metin (51 satır)"
       },
       {
         "source": "lyrist",
         "status": "error",
         "synced": false,
         "lineCount": 0,
-        "elapsedMs": 11,
+        "elapsedMs": 21,
         "detail": "Lyrist HTTP 403"
       },
       {
@@ -1587,7 +1587,7 @@
         "status": "ok",
         "synced": false,
         "lineCount": 51,
-        "elapsedMs": 186,
+        "elapsedMs": 181,
         "detail": "genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
       },
       {
@@ -1595,11 +1595,11 @@
         "status": "risk",
         "synced": false,
         "lineCount": 0,
-        "elapsedMs": 731,
+        "elapsedMs": 1531,
         "detail": "Musixmatch ücretsiz anonim erişimi kısıtlı ve doğrulanmış söz döndürmüyor: token.get HTTP 200 [uzunluk=56 (tamamı '0' — kısıtlı anonim token)]; track.search HTTP 200 → 5 kayıt, ilk sonuç: 'Casual — Doja Cat' (istenen 'Hello' ile uyuşmuyorsa önbellek/sahte yanıt) (track.subtitle.get HTTP 404 / karıştırılmış gövde — sahte metin gösterilmedi)"
       }
     ],
-    "elapsedMs": 1543,
+    "elapsedMs": 1532,
     "fromCache": false,
     "message": "LRCLIB: LRCLIB senkron LRC",
     "perSource": {
@@ -1637,7 +1637,7 @@
             "status": "ok",
             "synced": true,
             "lineCount": 48,
-            "elapsedMs": 195,
+            "elapsedMs": 211,
             "detail": "LRCLIB senkron LRC"
           },
           {
@@ -1713,7 +1713,7 @@
             "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
           }
         ],
-        "elapsedMs": 195,
+        "elapsedMs": 211,
         "fromCache": false,
         "message": "LRCLIB: LRCLIB senkron LRC"
       },
@@ -1767,7 +1767,7 @@
             "status": "ok",
             "synced": true,
             "lineCount": 53,
-            "elapsedMs": 704,
+            "elapsedMs": 726,
             "detail": "NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: Adele)"
           },
           {
@@ -1827,7 +1827,7 @@
             "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
           }
         ],
-        "elapsedMs": 704,
+        "elapsedMs": 726,
         "fromCache": false,
         "message": "NETEASE: NetEase /api/search/get (sanatçı ve süre eşleşti; eşleşen sanatçı: Adele)"
       },
@@ -1889,7 +1889,7 @@
             "status": "ok",
             "synced": true,
             "lineCount": 49,
-            "elapsedMs": 180,
+            "elapsedMs": 18,
             "detail": "Kugou LRC"
           },
           {
@@ -1941,7 +1941,7 @@
             "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
           }
         ],
-        "elapsedMs": 180,
+        "elapsedMs": 18,
         "fromCache": false,
         "message": "KUGOU: Kugou LRC"
       },
@@ -2039,7 +2039,7 @@
             "status": "ok",
             "synced": false,
             "lineCount": 63,
-            "elapsedMs": 201,
+            "elapsedMs": 197,
             "detail": "genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
           },
           {
@@ -2051,7 +2051,7 @@
             "detail": "Bu istekte sorgulanmadı (kaynak filtresi seçili)"
           }
         ],
-        "elapsedMs": 201,
+        "elapsedMs": 197,
         "fromCache": false,
         "message": "GENIUS: genius.com Cloudflare/CAPTCHA engeli (HTTP 403) → Genius tabanlı lyrics.ovh yedeği kullanıldı ([unsynced] düz metin)"
       },
@@ -2144,11 +2144,11 @@
             "status": "risk",
             "synced": false,
             "lineCount": 0,
-            "elapsedMs": 1376,
+            "elapsedMs": 1211,
             "detail": "Musixmatch ücretsiz anonim erişimi kısıtlı ve doğrulanmış söz döndürmüyor: token.get HTTP 200 [uzunluk=56 (tamamı '0' — kısıtlı anonim token)]; track.search HTTP 200 → 5 kayıt, ilk sonuç: 'Casual — Doja Cat' (istenen 'Hello' ile uyuşmuyorsa önbellek/sahte yanıt) (track.subtitle.get HTTP 404 / karıştırılmış gövde — sahte metin gösterilmedi)"
           }
         ],
-        "elapsedMs": 1376,
+        "elapsedMs": 1211,
         "fromCache": false,
         "message": "Seçilen kaynaklardan söz alınamadı: lrclib=off, simpmusic=off, netease=off, kugou=off, qq=off, petitlyrics=off, lyricsovh=off, lyrist=off, genius=off, musixmatch=risk"
       }
