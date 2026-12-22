@@ -40,74 +40,78 @@ See https://github.com/gradle/gradle/issues/2298
 Run with --info for a stacktrace.
 
 > Task :playback:core:preBuild UP-TO-DATE
-> Task :preference:preBuild UP-TO-DATE
-> Task :playback:core:preReleaseBuild UP-TO-DATE
 > Task :design:preBuild UP-TO-DATE
-> Task :preference:preReleaseBuild UP-TO-DATE
+> Task :preference:preBuild UP-TO-DATE
 > Task :design:preReleaseBuild UP-TO-DATE
+> Task :preference:preReleaseBuild UP-TO-DATE
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preReleaseBuild UP-TO-DATE
-> Task :preference:mergeReleaseJniLibFolders
-> Task :playback:core:mergeReleaseJniLibFolders
-> Task :design:mergeReleaseJniLibFolders
+> Task :playback:core:preReleaseBuild UP-TO-DATE
 > Task :app:mergeReleaseJniLibFolders
+> Task :design:mergeReleaseJniLibFolders
 > Task :playback:jellyfin:preBuild UP-TO-DATE
 > Task :playback:jellyfin:preReleaseBuild UP-TO-DATE
-> Task :preference:mergeReleaseNativeLibs NO-SOURCE
-> Task :playback:jellyfin:mergeReleaseJniLibFolders
+> Task :preference:mergeReleaseJniLibFolders
+> Task :playback:core:mergeReleaseJniLibFolders
 > Task :design:mergeReleaseNativeLibs NO-SOURCE
 > Task :playback:core:mergeReleaseNativeLibs NO-SOURCE
-> Task :playback:jellyfin:mergeReleaseNativeLibs NO-SOURCE
+> Task :preference:mergeReleaseNativeLibs NO-SOURCE
+> Task :playback:jellyfin:mergeReleaseJniLibFolders
 > Task :design:copyReleaseJniLibsProjectOnly
-> Task :preference:copyReleaseJniLibsProjectOnly
-> Task :playback:core:copyReleaseJniLibsProjectOnly
 > Task :playback:media3:exoplayer:preBuild UP-TO-DATE
 > Task :playback:media3:exoplayer:preReleaseBuild UP-TO-DATE
+> Task :playback:core:copyReleaseJniLibsProjectOnly
+> Task :preference:copyReleaseJniLibsProjectOnly
 > Task :playback:media3:session:preBuild UP-TO-DATE
-> Task :playback:jellyfin:copyReleaseJniLibsProjectOnly
 > Task :playback:media3:session:preReleaseBuild UP-TO-DATE
 > Task :playback:media3:exoplayer:mergeReleaseJniLibFolders
-> Task :design:prepareReleaseArtProfile
-> Task :preference:prepareReleaseArtProfile
-> Task :playback:media3:exoplayer:mergeReleaseNativeLibs NO-SOURCE
-> Task :playback:core:prepareReleaseArtProfile
 > Task :playback:media3:session:mergeReleaseJniLibFolders
-> Task :playback:jellyfin:prepareReleaseArtProfile
-> Task :playback:media3:exoplayer:copyReleaseJniLibsProjectOnly
+> Task :playback:jellyfin:mergeReleaseNativeLibs NO-SOURCE
+> Task :playback:media3:exoplayer:mergeReleaseNativeLibs NO-SOURCE
 > Task :playback:media3:session:mergeReleaseNativeLibs NO-SOURCE
-> Task :design:generateReleaseResources
-> Task :playback:media3:exoplayer:prepareReleaseArtProfile
+> Task :playback:jellyfin:copyReleaseJniLibsProjectOnly
+> Task :design:prepareReleaseArtProfile
+> Task :playback:media3:exoplayer:copyReleaseJniLibsProjectOnly
+> Task :preference:prepareReleaseArtProfile
 > Task :playback:media3:session:copyReleaseJniLibsProjectOnly
-> Task :playback:core:generateReleaseResources
+> Task :playback:core:prepareReleaseArtProfile
+> Task :playback:media3:exoplayer:prepareReleaseArtProfile
+> Task :playback:jellyfin:prepareReleaseArtProfile
 > Task :playback:media3:session:prepareReleaseArtProfile
-> Task :playback:jellyfin:generateReleaseResources FROM-CACHE
+> Task :playback:core:generateReleaseResources
+> Task :playback:jellyfin:generateReleaseResources
+> Task :design:generateReleaseResources
 > Task :design:packageReleaseResources
-> Task :design:processReleaseNavigationResources
 > Task :playback:core:packageReleaseResources
 > Task :playback:jellyfin:packageReleaseResources
+> Task :design:processReleaseNavigationResources
+> Task :playback:core:processReleaseNavigationResources
 > Task :playback:jellyfin:processReleaseNavigationResources FROM-CACHE
-> Task :playback:core:processReleaseNavigationResources FROM-CACHE
 > Task :playback:jellyfin:parseReleaseLocalResources
+> Task :playback:core:parseReleaseLocalResources
 > Task :design:parseReleaseLocalResources
-> Task :design:javaPreCompileRelease
-> Task :playback:core:javaPreCompileRelease
+> Task :playback:core:generateReleaseRFile
 > Task :design:generateReleaseRFile
+> Task :design:javaPreCompileRelease
 > Task :playback:jellyfin:generateReleaseRFile
+> Task :app:mergeReleaseNativeLibs
 > Task :playback:jellyfin:javaPreCompileRelease FROM-CACHE
 > Task :playback:media3:exoplayer:generateReleaseResources FROM-CACHE
 > Task :playback:media3:exoplayer:packageReleaseResources
 > Task :playback:media3:exoplayer:processReleaseNavigationResources FROM-CACHE
 > Task :playback:media3:exoplayer:parseReleaseLocalResources FROM-CACHE
-> Task :playback:core:parseReleaseLocalResources
 > Task :playback:media3:exoplayer:generateReleaseRFile
+> Task :app:mergeReleaseArtProfile
 > Task :playback:media3:exoplayer:javaPreCompileRelease FROM-CACHE
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libass.so, libasskt.so, libc++_shared.so, libffmpegJNI.so. Run with --info option to learn more.
+
 > Task :playback:media3:session:generateReleaseResources FROM-CACHE
 > Task :playback:media3:session:packageReleaseResources
 > Task :playback:media3:session:processReleaseNavigationResources FROM-CACHE
 > Task :playback:media3:session:parseReleaseLocalResources FROM-CACHE
-> Task :playback:core:generateReleaseRFile
 > Task :playback:media3:session:generateReleaseRFile
-> Task :app:mergeReleaseNativeLibs
 > Task :playback:media3:session:javaPreCompileRelease FROM-CACHE
 > Task :preference:dataBindingMergeDependencyArtifactsRelease
 > Task :preference:generateReleaseResources FROM-CACHE
@@ -115,196 +119,106 @@ Run with --info for a stacktrace.
 > Task :preference:processReleaseNavigationResources FROM-CACHE
 > Task :preference:parseReleaseLocalResources FROM-CACHE
 > Task :preference:dataBindingGenBaseClassesRelease
-> Task :app:mergeReleaseArtProfile
 > Task :preference:generateReleaseRFile
-
-> Task :app:stripReleaseDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libass.so, libasskt.so, libc++_shared.so, libffmpegJNI.so. Run with --info option to learn more.
-
 > Task :app:expandReleaseL8ArtProfileWildcards
 > Task :app:extractReleaseNativeSymbolTables
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :preference:javaPreCompileRelease FROM-CACHE
 > Task :app:checkReleaseDuplicateClasses
+> Task :playback:core:javaPreCompileRelease FROM-CACHE
+> Task :preference:javaPreCompileRelease FROM-CACHE
 > Task :app:dataBindingMergeDependencyArtifactsRelease
 > Task :app:generateReleaseResValues
 > Task :app:generateReleaseResources
+> Task :app:prepareLibraryDefinitionsRelease
 
 > Task :preference:compileReleaseKotlin
 w: file:///tmp/atv-src/preference/src/main/kotlin/migration/MigrationContext.kt:25:2 Expected performance impact from inlining is insignificant. Inlining works best for functions with parameters of function types.
 
+> Task :preference:compileReleaseJavaWithJavac NO-SOURCE
+> Task :preference:mergeReleaseGeneratedProguardFiles
 > Task :design:compileReleaseKotlin
 > Task :design:compileReleaseJavaWithJavac NO-SOURCE
 > Task :design:mergeReleaseGeneratedProguardFiles
 > Task :design:exportReleaseConsumerProguardFiles
-> Task :preference:compileReleaseJavaWithJavac NO-SOURCE
-> Task :preference:mergeReleaseGeneratedProguardFiles
 > Task :preference:exportReleaseConsumerProguardFiles
-> Task :preference:bundleLibCompileToJarRelease
 > Task :design:bundleLibCompileToJarRelease
-> Task :preference:writeReleaseAarMetadata
+> Task :preference:bundleLibCompileToJarRelease
 > Task :design:writeReleaseAarMetadata
+> Task :preference:writeReleaseAarMetadata
 > Task :playback:core:writeReleaseAarMetadata
 > Task :playback:jellyfin:writeReleaseAarMetadata
 > Task :playback:media3:exoplayer:writeReleaseAarMetadata
 > Task :playback:media3:session:writeReleaseAarMetadata
-> Task :preference:extractDeepLinksRelease
 > Task :design:extractDeepLinksRelease
 > Task :design:processReleaseManifest
+> Task :preference:extractDeepLinksRelease FROM-CACHE
 > Task :preference:processReleaseManifest
-> Task :playback:jellyfin:extractDeepLinksRelease FROM-CACHE
 > Task :playback:core:extractDeepLinksRelease FROM-CACHE
-> Task :playback:jellyfin:processReleaseManifest
 > Task :playback:core:processReleaseManifest
+> Task :playback:jellyfin:extractDeepLinksRelease FROM-CACHE
+> Task :playback:jellyfin:processReleaseManifest
 > Task :playback:media3:exoplayer:extractDeepLinksRelease FROM-CACHE
-> Task :playback:media3:session:extractDeepLinksRelease FROM-CACHE
 > Task :playback:media3:exoplayer:processReleaseManifest
+> Task :playback:media3:session:extractDeepLinksRelease FROM-CACHE
 > Task :playback:media3:session:processReleaseManifest
 > Task :design:mapReleaseSourceSetPaths
-> Task :preference:mapReleaseSourceSetPaths
-> Task :app:prepareLibraryDefinitionsRelease
-> Task :preference:compileReleaseLibraryResources
 > Task :design:compileReleaseLibraryResources
-> Task :playback:jellyfin:mapReleaseSourceSetPaths
+> Task :preference:mapReleaseSourceSetPaths
+> Task :preference:compileReleaseLibraryResources FROM-CACHE
 > Task :playback:core:mapReleaseSourceSetPaths
 > Task :playback:core:compileReleaseLibraryResources FROM-CACHE
+> Task :playback:jellyfin:mapReleaseSourceSetPaths
 > Task :playback:jellyfin:compileReleaseLibraryResources FROM-CACHE
-> Task :playback:media3:session:mapReleaseSourceSetPaths
 > Task :playback:media3:exoplayer:mapReleaseSourceSetPaths
-> Task :playback:media3:session:compileReleaseLibraryResources FROM-CACHE
 > Task :playback:media3:exoplayer:compileReleaseLibraryResources FROM-CACHE
+> Task :playback:media3:session:mapReleaseSourceSetPaths
+> Task :playback:media3:session:compileReleaseLibraryResources FROM-CACHE
 > Task :design:bundleLibRuntimeToJarRelease
 > Task :preference:bundleLibRuntimeToJarRelease
 > Task :design:compressReleaseJavaRes
-> Task :design:generateReleaseAssets UP-TO-DATE
 > Task :preference:compressReleaseJavaRes
-> Task :preference:generateReleaseAssets UP-TO-DATE
+> Task :design:generateReleaseAssets UP-TO-DATE
 > Task :design:mergeReleaseAssets
-> Task :playback:core:generateReleaseAssets UP-TO-DATE
+> Task :preference:generateReleaseAssets UP-TO-DATE
 > Task :preference:mergeReleaseAssets
-> Task :playback:jellyfin:generateReleaseAssets UP-TO-DATE
+> Task :playback:core:generateReleaseAssets UP-TO-DATE
 > Task :playback:core:mergeReleaseAssets
-> Task :playback:media3:exoplayer:generateReleaseAssets UP-TO-DATE
+> Task :playback:jellyfin:generateReleaseAssets UP-TO-DATE
 > Task :playback:jellyfin:mergeReleaseAssets
+> Task :playback:media3:exoplayer:generateReleaseAssets UP-TO-DATE
+> Task :playback:media3:exoplayer:mergeReleaseAssets
 > Task :playback:media3:session:generateReleaseAssets UP-TO-DATE
 > Task :playback:media3:session:mergeReleaseAssets
-> Task :playback:media3:exoplayer:mergeReleaseAssets
 > Task :design:createFullJarRelease
-> Task :preference:createFullJarRelease
-> Task :preference:extractProguardFiles
 > Task :design:extractProguardFiles
+> Task :app:packageReleaseResources
+> Task :app:processReleaseNavigationResources
+> Task :app:mergeReleaseResources
+> Task :preference:createFullJarRelease
+> Task :app:generateReleaseBuildConfig
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:parseReleaseLocalResources
+> Task :preference:extractProguardFiles
+> Task :app:checkReleaseAarMetadata
 > Task :preference:generateReleaseLintModel
+> Task :design:generateReleaseLintModel
 > Task :preference:prepareLintJarForPublish
+> Task :design:prepareLintJarForPublish
+> Task :playback:jellyfin:extractProguardFiles
 > Task :playback:core:extractProguardFiles
 > Task :playback:core:prepareLintJarForPublish
-> Task :playback:jellyfin:extractProguardFiles
-> Task :playback:jellyfin:prepareLintJarForPublish
 > Task :playback:media3:exoplayer:extractProguardFiles
+> Task :playback:jellyfin:prepareLintJarForPublish
 > Task :playback:media3:exoplayer:prepareLintJarForPublish
 > Task :playback:media3:session:extractProguardFiles
 > Task :playback:media3:session:prepareLintJarForPublish
 > Task :preference:checkReleaseAarMetadata
 > Task :preference:extractDeepLinksForAarRelease
-> Task :design:generateReleaseLintModel
-> Task :design:prepareLintJarForPublish
 > Task :design:checkReleaseAarMetadata
 > Task :design:extractDeepLinksForAarRelease FROM-CACHE
-
-> Task :playback:core:compileReleaseKotlin
-w: file:///tmp/atv-src/playback/core/src/main/kotlin/timedevent/TimedEventService.kt:17:5 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
-
-> Task :playback:core:compileReleaseJavaWithJavac NO-SOURCE
-> Task :playback:core:bundleLibCompileToJarRelease
-> Task :app:mergeReleaseResources
-> Task :playback:jellyfin:compileReleaseKotlin
-> Task :playback:jellyfin:compileReleaseJavaWithJavac NO-SOURCE
-> Task :playback:jellyfin:mergeReleaseGeneratedProguardFiles
-> Task :playback:jellyfin:exportReleaseConsumerProguardFiles
-> Task :preference:extractReleaseAnnotations
-> Task :design:extractReleaseAnnotations
-> Task :playback:core:mergeReleaseGeneratedProguardFiles
-> Task :playback:core:exportReleaseConsumerProguardFiles
-> Task :playback:jellyfin:bundleLibCompileToJarRelease
-> Task :playback:core:bundleLibRuntimeToJarRelease
-> Task :playback:jellyfin:bundleLibRuntimeToJarRelease
-> Task :playback:core:compressReleaseJavaRes
-> Task :playback:jellyfin:compressReleaseJavaRes
-> Task :playback:core:createFullJarRelease
-> Task :playback:media3:exoplayer:compileReleaseKotlin
-> Task :playback:media3:exoplayer:compileReleaseJavaWithJavac NO-SOURCE
-> Task :playback:media3:exoplayer:mergeReleaseGeneratedProguardFiles
-> Task :playback:media3:exoplayer:exportReleaseConsumerProguardFiles
-> Task :app:packageReleaseResources
-> Task :playback:media3:exoplayer:bundleLibCompileToJarRelease
-> Task :playback:media3:exoplayer:bundleLibRuntimeToJarRelease
-> Task :app:processReleaseNavigationResources
-> Task :playback:media3:exoplayer:compressReleaseJavaRes
-> Task :playback:jellyfin:createFullJarRelease
-> Task :app:generateReleaseBuildConfig
-> Task :app:javaPreCompileRelease FROM-CACHE
-> Task :playback:core:generateReleaseLintModel
-> Task :app:parseReleaseLocalResources
-> Task :playback:media3:exoplayer:createFullJarRelease
-
-> Task :playback:media3:session:compileReleaseKotlin
-w: file:///tmp/atv-src/playback/media3/session/src/main/kotlin/MediaSessionPlayer.kt:75:8 'static field COMMAND_GET_MEDIA_ITEMS_METADATA: Int' is deprecated. Deprecated in Java.
-w: file:///tmp/atv-src/playback/media3/session/src/main/kotlin/MediaSessionService.kt:72:7 Unused return value of 'fold'. It was coerced to 'Unit' due to a functional parameter type.
-
-> Task :app:checkReleaseAarMetadata
-> Task :playback:media3:session:compileReleaseJavaWithJavac NO-SOURCE
-> Task :playback:media3:session:mergeReleaseGeneratedProguardFiles
-> Task :playback:media3:session:exportReleaseConsumerProguardFiles
-> Task :playback:media3:session:bundleLibCompileToJarRelease
-> Task :playback:media3:session:bundleLibRuntimeToJarRelease
-> Task :playback:media3:session:compressReleaseJavaRes
-> Task :playback:media3:session:createFullJarRelease
 > Task :app:dataBindingGenBaseClassesRelease
 > Task :app:generateReleaseRFile
-> Task :playback:media3:session:generateReleaseLintModel
-> Task :preference:mergeReleaseConsumerProguardFiles
-> Task :playback:media3:exoplayer:generateReleaseLintModel
-> Task :design:mergeReleaseConsumerProguardFiles
-> Task :design:mergeReleaseJavaResource
-> Task :preference:mergeReleaseJavaResource
-> Task :design:syncReleaseLibJars
-> Task :preference:syncReleaseLibJars
-> Task :design:bundleReleaseLocalLintAar
-> Task :preference:bundleReleaseLocalLintAar
-> Task :playback:media3:session:checkReleaseAarMetadata
-> Task :playback:media3:session:extractDeepLinksForAarRelease FROM-CACHE
-> Task :playback:media3:exoplayer:extractDeepLinksForAarRelease FROM-CACHE
-> Task :playback:jellyfin:generateReleaseLintModel
-> Task :playback:jellyfin:checkReleaseAarMetadata
-> Task :playback:media3:exoplayer:checkReleaseAarMetadata
-> Task :playback:jellyfin:extractDeepLinksForAarRelease FROM-CACHE
-> Task :playback:jellyfin:extractReleaseAnnotations
-> Task :playback:jellyfin:mergeReleaseConsumerProguardFiles
-> Task :playback:media3:session:extractReleaseAnnotations
-> Task :playback:media3:session:mergeReleaseConsumerProguardFiles
-> Task :playback:media3:exoplayer:extractReleaseAnnotations
-> Task :playback:media3:exoplayer:mergeReleaseConsumerProguardFiles
-> Task :playback:media3:session:mergeReleaseJavaResource
-> Task :playback:media3:exoplayer:mergeReleaseJavaResource
-> Task :playback:media3:session:syncReleaseLibJars
-> Task :playback:media3:exoplayer:syncReleaseLibJars
-> Task :playback:media3:session:bundleReleaseLocalLintAar
-> Task :playback:media3:exoplayer:bundleReleaseLocalLintAar
-> Task :playback:jellyfin:mergeReleaseJavaResource
-> Task :playback:jellyfin:syncReleaseLibJars
-> Task :playback:jellyfin:bundleReleaseLocalLintAar
-> Task :playback:core:extractDeepLinksForAarRelease FROM-CACHE
-> Task :playback:core:extractReleaseAnnotations
-> Task :playback:core:mergeReleaseConsumerProguardFiles
-> Task :playback:core:mergeReleaseJavaResource
-> Task :playback:core:checkReleaseAarMetadata
-> Task :design:writeReleaseLintModelMetadata
-> Task :playback:core:syncReleaseLibJars
-> Task :playback:core:bundleReleaseLocalLintAar
-> Task :preference:writeReleaseLintModelMetadata
-> Task :design:lintVitalAnalyzeRelease
-> Task :preference:lintVitalAnalyzeRelease
 > Task :app:mapReleaseSourceSetPaths
-> Task :playback:core:writeReleaseLintModelMetadata
 > Task :app:compileReleaseNavigationResources
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease
@@ -315,17 +229,103 @@ w: file:///tmp/atv-src/playback/media3/session/src/main/kotlin/MediaSessionServi
 
 > Task :app:processReleaseManifest
 > Task :app:processReleaseManifestForPackage
-> Task :playback:jellyfin:lintVitalAnalyzeRelease
+
+> Task :playback:core:compileReleaseKotlin
+w: file:///tmp/atv-src/playback/core/src/main/kotlin/timedevent/TimedEventService.kt:17:5 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+
+> Task :playback:core:compileReleaseJavaWithJavac NO-SOURCE
+> Task :playback:core:bundleLibCompileToJarRelease
+> Task :app:processReleaseResources
+> Task :playback:jellyfin:compileReleaseKotlin
+> Task :playback:jellyfin:compileReleaseJavaWithJavac NO-SOURCE
+> Task :playback:jellyfin:mergeReleaseGeneratedProguardFiles
+> Task :playback:jellyfin:exportReleaseConsumerProguardFiles
+> Task :preference:extractReleaseAnnotations
+> Task :design:extractReleaseAnnotations
+> Task :playback:core:mergeReleaseGeneratedProguardFiles
+> Task :playback:core:exportReleaseConsumerProguardFiles
+> Task :playback:jellyfin:bundleLibCompileToJarRelease
+> Task :playback:jellyfin:bundleLibRuntimeToJarRelease
+> Task :playback:core:bundleLibRuntimeToJarRelease
 > Task :app:extractProguardFiles
+> Task :playback:jellyfin:compressReleaseJavaRes
+> Task :playback:core:compressReleaseJavaRes
 > Task :app:mergeReleaseStartupProfile
 > Task :app:generateReleaseAssets UP-TO-DATE
+> Task :playback:core:createFullJarRelease
 > Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
+> Task :playback:jellyfin:createFullJarRelease
+> Task :preference:mergeReleaseConsumerProguardFiles
+> Task :preference:mergeReleaseJavaResource
+> Task :preference:syncReleaseLibJars
+> Task :preference:bundleReleaseLocalLintAar
+> Task :design:mergeReleaseConsumerProguardFiles
+> Task :design:mergeReleaseJavaResource
+> Task :design:syncReleaseLibJars
+> Task :design:bundleReleaseLocalLintAar
+> Task :playback:media3:exoplayer:compileReleaseKotlin
+> Task :playback:media3:exoplayer:compileReleaseJavaWithJavac NO-SOURCE
+> Task :playback:media3:exoplayer:mergeReleaseGeneratedProguardFiles
+> Task :playback:media3:exoplayer:exportReleaseConsumerProguardFiles
+> Task :playback:media3:exoplayer:bundleLibCompileToJarRelease
+> Task :playback:media3:exoplayer:bundleLibRuntimeToJarRelease
+> Task :playback:media3:exoplayer:compressReleaseJavaRes
+> Task :playback:media3:exoplayer:createFullJarRelease
+
+> Task :playback:media3:session:compileReleaseKotlin
+w: file:///tmp/atv-src/playback/media3/session/src/main/kotlin/MediaSessionPlayer.kt:75:8 'static field COMMAND_GET_MEDIA_ITEMS_METADATA: Int' is deprecated. Deprecated in Java.
+w: file:///tmp/atv-src/playback/media3/session/src/main/kotlin/MediaSessionService.kt:72:7 Unused return value of 'fold'. It was coerced to 'Unit' due to a functional parameter type.
+
+> Task :playback:media3:session:compileReleaseJavaWithJavac NO-SOURCE
+> Task :playback:media3:session:mergeReleaseGeneratedProguardFiles
+> Task :playback:jellyfin:checkReleaseAarMetadata
+> Task :playback:media3:session:exportReleaseConsumerProguardFiles
+> Task :playback:jellyfin:extractDeepLinksForAarRelease FROM-CACHE
+> Task :playback:media3:session:bundleLibCompileToJarRelease
+> Task :playback:media3:exoplayer:checkReleaseAarMetadata
+> Task :playback:media3:exoplayer:extractDeepLinksForAarRelease FROM-CACHE
+> Task :playback:media3:session:bundleLibRuntimeToJarRelease
+> Task :playback:media3:session:compressReleaseJavaRes
+> Task :playback:media3:session:createFullJarRelease
+> Task :playback:core:generateReleaseLintModel
+> Task :playback:media3:exoplayer:extractReleaseAnnotations
+> Task :playback:jellyfin:extractReleaseAnnotations
+> Task :playback:media3:session:generateReleaseLintModel
+> Task :playback:jellyfin:generateReleaseLintModel
+> Task :playback:jellyfin:mergeReleaseConsumerProguardFiles
+> Task :playback:jellyfin:mergeReleaseJavaResource
+> Task :playback:media3:session:checkReleaseAarMetadata
+> Task :playback:media3:session:extractDeepLinksForAarRelease FROM-CACHE
+> Task :playback:jellyfin:syncReleaseLibJars
+> Task :playback:media3:session:extractReleaseAnnotations
+> Task :playback:media3:session:mergeReleaseConsumerProguardFiles
+> Task :playback:jellyfin:bundleReleaseLocalLintAar
+> Task :playback:media3:exoplayer:generateReleaseLintModel
+> Task :playback:media3:exoplayer:mergeReleaseConsumerProguardFiles
+> Task :playback:core:checkReleaseAarMetadata
+> Task :playback:media3:exoplayer:mergeReleaseJavaResource
+> Task :playback:core:extractDeepLinksForAarRelease FROM-CACHE
+> Task :playback:media3:exoplayer:syncReleaseLibJars
+> Task :playback:core:extractReleaseAnnotations
+> Task :playback:core:mergeReleaseConsumerProguardFiles
+> Task :playback:media3:exoplayer:bundleReleaseLocalLintAar
+> Task :playback:core:mergeReleaseJavaResource
+> Task :playback:media3:session:mergeReleaseJavaResource
+> Task :playback:media3:session:syncReleaseLibJars
+> Task :playback:media3:session:bundleReleaseLocalLintAar
+> Task :playback:core:syncReleaseLibJars
+> Task :design:writeReleaseLintModelMetadata
+> Task :playback:core:bundleReleaseLocalLintAar
+> Task :design:lintVitalAnalyzeRelease
+> Task :preference:writeReleaseLintModelMetadata
+> Task :preference:lintVitalAnalyzeRelease
+> Task :playback:core:writeReleaseLintModelMetadata
 > Task :playback:jellyfin:writeReleaseLintModelMetadata
-> Task :playback:core:lintVitalAnalyzeRelease
+> Task :playback:jellyfin:lintVitalAnalyzeRelease
 > Task :playback:media3:exoplayer:writeReleaseLintModelMetadata
-> Task :app:processReleaseResources
+> Task :playback:core:lintVitalAnalyzeRelease
 > Task :playback:media3:session:writeReleaseLintModelMetadata
 > Task :design:generateReleaseLintVitalModel
 > Task :preference:generateReleaseLintVitalModel
@@ -336,8 +336,8 @@ w: file:///tmp/atv-src/playback/media3/session/src/main/kotlin/MediaSessionServi
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
-> Task :playback:media3:session:lintVitalAnalyzeRelease
 > Task :playback:media3:exoplayer:lintVitalAnalyzeRelease
+> Task :playback:media3:session:lintVitalAnalyzeRelease
 > Task :app:compileReleaseKotlin
 w: file:///tmp/atv-src/app/src/main/java/org/jellyfin/androidtv/ui/ItemListViewHelper.kt:24:17 Unnecessary safe call on a receiver of non-null type 'List<BaseItemDto>'.
 w: file:///tmp/atv-src/app/src/main/java/org/jellyfin/androidtv/ui/browsing/composable/inforow/BaseItemInfoRow.kt:223:21 Unnecessary safe call on a receiver of non-null type 'MediaStream'.
@@ -404,6 +404,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 6m 9s
-272 actionable tasks: 242 executed, 30 from cache
+BUILD SUCCESSFUL in 6m 13s
+272 actionable tasks: 241 executed, 31 from cache
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html
