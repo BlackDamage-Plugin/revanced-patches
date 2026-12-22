@@ -48,10 +48,10 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:dataBindingMergeDependencyArtifactsLibreRelease
 > Task :app:extractLibreReleaseSupportedLocales
 > Task :app:mapLibreReleaseSourceSetPaths
-> Task :app:generateLibreReleaseLocaleConfig
 > Task :app:generateLibreReleaseResources
-> Task :app:packageLibreReleaseResources
+> Task :app:generateLibreReleaseLocaleConfig
 > Task :app:processLibreReleaseNavigationResources
+> Task :app:packageLibreReleaseResources
 > Task :app:generateLibreReleaseBuildConfig
 > Task :app:parseLibreReleaseLocalResources
 > Task :app:mergeLibreReleaseResources
@@ -66,9 +66,9 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:processLibreReleaseManifest
 > Task :app:extractProguardFiles
 > Task :app:mergeLibreReleaseStartupProfile
-> Task :app:processLibreReleaseManifestForPackage
 > Task :app:generateLibreReleaseAssets UP-TO-DATE
 > Task :app:mergeLibreReleaseAssets
+> Task :app:processLibreReleaseManifestForPackage
 > Task :app:compressLibreReleaseAssets
 > Task :app:extractLibreReleaseVersionControlInfo
 > Task :app:validateSigningLibreRelease
@@ -76,7 +76,6 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:writeLibreReleaseSigningConfigVersions
 > Task :app:processLibreReleaseResources
 > Task :app:kspLibreReleaseKotlin
-
 > Task :app:compileLibreReleaseKotlin
 w: file:///tmp/mobile-src/app/src/main/java/org/jellyfin/mobile/sessionbrowser/SessionBrowserCallback.kt:89:51 'class MediaConstants : Any' is deprecated. Deprecated in Java.
 w: file:///tmp/mobile-src/app/src/main/java/org/jellyfin/mobile/utils/LocaleUtils.kt:38:14 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
@@ -112,6 +111,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 42s
+BUILD SUCCESSFUL in 5m 33s
 60 actionable tasks: 60 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.0/userguide/configuration_cache_enabling.html

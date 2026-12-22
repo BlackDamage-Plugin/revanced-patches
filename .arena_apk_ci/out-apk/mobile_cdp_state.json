@@ -2,7 +2,122 @@
   "stages": {
     "cdp_connect": {
       "ok": true,
-      "detail": "http://127.0.0.1:8096/web/#/login?serverid=98057fe0362a4bf9b1249bd020bf6fca&url=%2Fhome"
+      "detail": "http://127.0.0.1:8096/web/#/login?serverid=1bd7836381564eee8225232adb7a0f2b&url=%2Fhome"
+    },
+    "cdp_ws_connect": {
+      "ok": true,
+      "detail": ""
+    },
+    "web_login": {
+      "ok": false,
+      "detail": "{'hasPw': True, 'hasUser': True, 'btn': 'Sign In', 'hasToken': True, 'href': 'http://127.0.0.1:8096/web/#/home', 'title': 'runnervmdxvd2'}"
+    },
+    "playback_manager_ready": {
+      "ok": true,
+      "detail": ""
+    },
+    "play_first_track": {
+      "ok": false,
+      "detail": "hata: {'exceptionId': 1, 'text': \"Uncaught (in promise) SyntaxError: Failed to execute 'json' on 'Response': Unexpected end of JSON input\", 'lineNumber': 6, 'columnNumber': 34, 'scriptId': '102', 'stackTrace': {'callFrames': [{'functionName': '', 'scriptId': '102', 'url': '', 'lineNumber': 5, 'columnNumber': 33}]}, 'exception': {'type': 'object', 'subtype': 'error', 'className': 'SyntaxError', 'description': \"SyntaxError: Failed to execute 'json' on 'Response': Unexpected end of JSON input\\n    at <anonymous>:6:34\", 'objectId': '752600903597675173.1.33'}}"
+    },
+    "panel_open": {
+      "ok": false,
+      "detail": "{\"open\": false, \"itemId\": null, \"selectedSource\": \"auto\", \"resolvedSource\": \"\", \"displayMode\": \"dual\", \"targetLang\": \"tr\", \"autoTranslate\": false, \"userScrolled\": false, \"fullscreen\": false, \"offsetMs\": 0, \"songSyncEnabled\": true, \"panelHeightVh\": 74, \"fontSize\": \"md\", \"theme\": \"dark\", \"upNextOpen\":"
+    },
+    "panel_translate": {
+      "ok": false,
+      "detail": "{\"open\": false, \"itemId\": null, \"selectedSource\": \"auto\", \"resolvedSource\": \"\", \"displayMode\": \"dual\", \"targetLang\": \"tr\", \"autoTranslate\": false, \"userScrolled\": false, \"fullscreen\": false, \"offsetMs\": 0, \"songSyncEnabled\": true, \"panelHeightVh\": 74, \"fontSize\": \"md\", \"theme\": \"dark\", \"upNextOpen\": false, \"instrumentalActive\": false, \"romanize\": false, \"uiLang\": \"tr\", \"passiveUnsynced\": true, \"pr"
+    },
+    "row_click_seek": {
+      "ok": false,
+      "detail": "{'exceptionId': 2, 'text': 'Uncaught', 'lineNumber': 1, 'columnNumber': 107123, 'scriptId': '36', 'stackTrace': {'callFrames': [{'functionName': 'V', 'scriptId': '36', 'url': 'http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797901389547', 'lineNumber': 1, 'columnNumber': 107129}, {'functionName': '', 'scriptId': '107', 'url': '', 'lineNumber': 0, 'columnNumber': 40}]}, 'exception': {'type': 'object', 'subtype': 'error', 'className': 'Error', 'description': 'Error: player cannot be null\\n    at e.V [as getCurrentTicks] (http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797901389547:2:107130)\\n    at <anonymous>:1:41', 'objectId': '752600903597675173.1.35'}}"
+    },
+    "panel_tr_only": {
+      "ok": true,
+      "detail": "{\"open\": false, \"itemId\": null, \"selectedSource\": \"auto\", \"resolvedSource\": \"\", \"displayMode\": \"tr_only\", \"targetLang\": \"tr\", \"autoTranslate\": false, \"userScrolled\": false, \"fullscreen\": false, \"offsetMs\": 0, \"songSyncEnabled\": true, \"panelHeightVh\":"
+    },
+    "panel_source_picker": {
+      "ok": true,
+      "detail": "visible|Otomatik (en iyi kaynak)Sunucunun öncelik sırasına göre seç (senkron LRC öncelikli)LRCLIBdurum bekleniyorSimpMusicdurum bekleniyorNetEasedurum bekleniyorKugoudurum bekleniyorQQ Musicdurum bekleniyorPetitLyricsdurum bekleniyorLyrics.ovhdurum bekleniyorLyristdurum bekleniyorGeniusdurum bekleniyorMusixmatchdurum bekleniyor"
+    },
+    "native_settings_open": {
+      "ok": true,
+      "detail": "openClientSettings çağrıldı, ekran görüntüsü alındı"
     }
+  },
+  "after_play": {
+    "open": false,
+    "itemId": null,
+    "selectedSource": "auto",
+    "resolvedSource": "",
+    "displayMode": "dual",
+    "targetLang": "tr",
+    "autoTranslate": false,
+    "userScrolled": false,
+    "fullscreen": false,
+    "offsetMs": 0,
+    "songSyncEnabled": true,
+    "panelHeightVh": 74,
+    "fontSize": "md",
+    "theme": "dark",
+    "upNextOpen": false,
+    "instrumentalActive": false,
+    "romanize": false,
+    "uiLang": "tr",
+    "passiveUnsynced": true,
+    "prefetchedCount": 0,
+    "rowCount": 0,
+    "translatedCount": 0,
+    "status": ""
+  },
+  "panel_open": {
+    "open": false,
+    "itemId": null,
+    "selectedSource": "auto",
+    "resolvedSource": "",
+    "displayMode": "dual",
+    "targetLang": "tr",
+    "autoTranslate": false,
+    "userScrolled": false,
+    "fullscreen": false,
+    "offsetMs": 0,
+    "songSyncEnabled": true,
+    "panelHeightVh": 74,
+    "fontSize": "md",
+    "theme": "dark",
+    "upNextOpen": false,
+    "instrumentalActive": false,
+    "romanize": false,
+    "uiLang": "tr",
+    "passiveUnsynced": true,
+    "prefetchedCount": 0,
+    "rowCount": 0,
+    "translatedCount": 0,
+    "status": ""
+  },
+  "panel_translated": {
+    "open": false,
+    "itemId": null,
+    "selectedSource": "auto",
+    "resolvedSource": "",
+    "displayMode": "dual",
+    "targetLang": "tr",
+    "autoTranslate": false,
+    "userScrolled": false,
+    "fullscreen": false,
+    "offsetMs": 0,
+    "songSyncEnabled": true,
+    "panelHeightVh": 74,
+    "fontSize": "md",
+    "theme": "dark",
+    "upNextOpen": false,
+    "instrumentalActive": false,
+    "romanize": false,
+    "uiLang": "tr",
+    "passiveUnsynced": true,
+    "prefetchedCount": 0,
+    "rowCount": 0,
+    "translatedCount": 0,
+    "status": "Bu şarkı için gösterilecek satır yok. \"Türkçeye Çevir\" veya \"Söz Kaynağı\" ile yeniden deneyebilirsiniz."
   }
 }
