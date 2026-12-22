@@ -2,7 +2,7 @@
   "stages": {
     "cdp_connect": {
       "ok": true,
-      "detail": "http://127.0.0.1:8096/web/#/login?serverid=db1f9bdc77ae4ed082e3af56e399ec20&url=%2Fhome"
+      "detail": "http://127.0.0.1:8096/web/#/login?serverid=888f5fa8d4134700a538a7f00cefddfc&url=%2Fhome"
     },
     "cdp_ws_connect": {
       "ok": true,
@@ -22,15 +22,15 @@
     },
     "playback_started": {
       "ok": true,
-      "detail": "{\"hasPm\": true, \"curId\": null, \"curInfo\": \"ERR:player cannot be null\", \"_cur\": null, \"audioPaused\": false, \"audioTime\": 3.999637, \"audioSrc\": \"http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=52860fac336c\", \"ticks\": \"ERR:player cannot be null\", \"playerState\": \"yok\"}"
+      "detail": "{\"hasPm\": true, \"curId\": null, \"curInfo\": \"ERR:player cannot be null\", \"_cur\": null, \"audioPaused\": false, \"audioTime\": 3.912562, \"audioSrc\": \"http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=5b528d8ad2c8\", \"ticks\": \"ERR:player cannot be null\", \"playerState\": \"yok\"}"
     },
     "panel_open": {
-      "ok": false,
-      "detail": "{\"error\": \"Connection timed out\"}"
+      "ok": true,
+      "detail": "{\"open\": true, \"itemId\": \"c2b232da30b9fb63c016cf482caf73bb\", \"selectedSource\": \"auto\", \"resolvedSource\": \"lrclib\", \"displayMode\": \"dual\", \"targetLang\": \"tr\", \"autoTranslate\": false, \"userScrolled\": false, \"fullscreen\": false, \"offsetMs\": 0, \"songSyncEnabled\": true, \"panelHeightVh\": 74, \"fontSize\": \""
     },
     "panel_translate": {
       "ok": false,
-      "detail": "Connection to remote host was lost."
+      "detail": "{\"error\": \"socket is already closed.\"}"
     },
     "row_click_seek": {
       "ok": false,
@@ -56,7 +56,7 @@
     "_cur": null,
     "audioPaused": true,
     "audioTime": 0,
-    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=52860fac336c",
+    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=5b528d8ad2c8",
     "ticks": "ERR:player cannot be null",
     "playerState": "yok"
   },
@@ -66,8 +66,8 @@
     "curInfo": "ERR:player cannot be null",
     "_cur": null,
     "audioPaused": false,
-    "audioTime": 3.999637,
-    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=52860fac336c",
+    "audioTime": 3.912562,
+    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=5b528d8ad2c8",
     "ticks": "ERR:player cannot be null",
     "playerState": "yok"
   },
@@ -97,12 +97,12 @@
     "status": "Kaynak: lrclib • Senkron LRC (Satıra dokunarak atla) • 37 satır"
   },
   "fallback_diag": {
-    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=52860fac336c4e7cb5ad34cddde58d7b",
+    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=5b528d8ad2c84a49a1f1417db956296c",
     "regexId": "c2b232da30b9fb63c016cf482caf73bb",
     "hasApiClient": true,
     "getItemType": "function",
     "getCurrentUserIdType": "function",
-    "userId": "52860fac336c4e7cb5ad34cddde58d7b",
+    "userId": "5b528d8ad2c84a49a1f1417db956296c",
     "fabClass": "visible"
   },
   "auth_diag": {
@@ -126,6 +126,56 @@
     "bridgeBody": "{\"ok\":true,\"itemId\":\"c2b232da30b9fb63c016cf482caf73bb\",\"title\":\"Blinding Lights\",\"artist\":\"The Weeknd\",\"album\":\"After Hours\",\"durationMs\":200000,\"selectedSource\":\"lrclib\",\"provider\":\"lrclib\",\"synced\":"
   },
   "panel_open": {
-    "error": "Connection timed out"
+    "open": true,
+    "itemId": "c2b232da30b9fb63c016cf482caf73bb",
+    "selectedSource": "auto",
+    "resolvedSource": "lrclib",
+    "displayMode": "dual",
+    "targetLang": "tr",
+    "autoTranslate": false,
+    "userScrolled": false,
+    "fullscreen": false,
+    "offsetMs": 0,
+    "songSyncEnabled": true,
+    "panelHeightVh": 74,
+    "fontSize": "md",
+    "theme": "dark",
+    "upNextOpen": false,
+    "instrumentalActive": true,
+    "romanize": false,
+    "uiLang": "tr",
+    "passiveUnsynced": true,
+    "prefetchedCount": 0,
+    "rowCount": 37,
+    "translatedCount": 0,
+    "status": "Kaynak: lrclib • Senkron LRC (Satıra dokunarak atla) • 37 satır"
+  },
+  "panel_loaded": {
+    "open": true,
+    "itemId": "c2b232da30b9fb63c016cf482caf73bb",
+    "selectedSource": "auto",
+    "resolvedSource": "lrclib",
+    "displayMode": "dual",
+    "targetLang": "tr",
+    "autoTranslate": false,
+    "userScrolled": false,
+    "fullscreen": false,
+    "offsetMs": 0,
+    "songSyncEnabled": true,
+    "panelHeightVh": 74,
+    "fontSize": "md",
+    "theme": "dark",
+    "upNextOpen": false,
+    "instrumentalActive": true,
+    "romanize": false,
+    "uiLang": "tr",
+    "passiveUnsynced": true,
+    "prefetchedCount": 0,
+    "rowCount": 37,
+    "translatedCount": 0,
+    "status": "Kaynak: lrclib • Senkron LRC (Satıra dokunarak atla) • 37 satır"
+  },
+  "panel_translated": {
+    "error": "socket is already closed."
   }
 }
