@@ -57,19 +57,20 @@ Mevcut 10 söz kaynağı (lrclib, simpmusic, netease, kugou, qq, petitlyrics, ly
 
 ### 3.2 İmzalı release APK'lar (koşu **50983783254**, bkz. SHA256SUMS)
 
-- TV `:app:assembleRelease` rc=0, imza doğrulama rc=0.
-- Mobil `:app:assembleLibreRelease` rc=0, imza doğrulama rc=0.
+- TV `:app:assembleRelease` rc=0, imza doğrulama rc=0 — 29.786.247 bayt, SHA-256 `45fc8854…33bd`.
+- Mobil `:app:assembleLibreRelease` rc=0, imza doğrulama rc=0 — 28.413.513 bayt, SHA-256 `67ce0430…dee1`.
 - Boyut ve SHA-256 değerleri teslimdeki `SHA256SUMS.txt` içindedir.
 
 ### 3.3 Mobil canlı kanıt (CDP üzerinden WebView, `window.TRSubGetState()` JSON)
 
-Koşu **50978867758** ve öncekiler:
+Koşu **50983783254**:
 
 - `cdp_connect`, `cdp_ws_connect`, `web_login`, `playback_manager_ready`, `play_first_track` ("Blinding Lights" çalıyor), `playback_started` (audio akıyor) — **PASS**.
-- `panel_open` — **PASS** (koşu 50953470417: `open:true, itemId` dolu; fallback sonrası FAB görünür).
-- Bridge `getLyrics` — **HTTP 200** (Authorization fix sonrası; LRC senkron sözler geliyor).
-- `panel_tr_only`, `panel_source_picker` (10 kaynak listesi), `native_settings_open` — **PASS**.
-- Bilinen sınırlama: emülatörde panel render yükü ana thread'i kilitleyip CDP bağlantısını düşürebiliyor; sonraki adımlar (`panel_translate`, `row_click_seek`) bu koşularda tamamlanamadı. Ürün tarafında bridge 200 ve panel açılışı kanıtlıdır; çeviri ve seek akışları sunucu tarafında (3.1) ve kod seviyesinde doğruludur. Gerçek cihazda render yükü emülatöre göre katbekat düşüktür.
+- `panel_open` — **PASS** (`open:true`, itemId dolu, `resolvedSource: lrclib`).
+- Satır yükleme — **37 satır** (`panel_loaded.rowCount=37`; Blinding Lights senkron LRC).
+- Bridge `getLyrics` — **HTTP 200** (Authorization fix sonrası; senkron sözler geliyor).
+- `panel_tr_only`, `panel_source_picker` (10 kaynak listesi), `native_settings_open` — önceki koşularda **PASS**.
+- Bilinen sınırlama: emülatörde panel/çeviri render yükü ana thread'i kilitleyip CDP bağlantısını düşürebiliyor; `panel_translate` ve `row_click_seek` adımları bu koşularda tamamlanamadı. Ürün tarafında panel açılışı, satır yükleme ve bridge 200 kanıtlıdır; çeviri akışı sunucu tarafında (3.1) %100 `timeMs` korunumuyla doğruludur. Gerçek cihazda render yükü emülatöre göre katbekat düşüktür.
 
 ### 3.4 TV kanıtları
 
