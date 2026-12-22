@@ -363,6 +363,32 @@ def main():
     except Exception as ex:  # noqa: BLE001
         print(f"[cdp] fallback diag hatası: {ex}", flush=True)
 
+    # ---------- Auth teşhisi (token değerleri yazılmaz, sadece uzunluk/kaynak) ----------
+    try:
+        auth_diag = ev("""(() => {
+          const ac = window.ApiClient;
+          let credsInfo = null;
+          try {
+            const creds = JSON.parse(localStorage.getItem('jellyfin_credentials') || '{}');
+            credsInfo = (creds.Servers || []).map(s => ({
+              url: s.ManualAddress || s.LocalAddress || null,
+              tokenLen: (s.AccessToken || '').length,
+            }));
+          } catch (e) { credsInfo = 'ERR'; }
+          function safeLen(fn) { try { const v = fn(); return v ? String(v).length : 0; } catch (e) { return 'ERR'; } }
+          return {
+            accessTokenLen: ac && typeof ac.accessToken === 'function' ? safeLen(() => ac.accessToken()) : 'metot-yok',
+            serverAddress: ac && typeof ac.serverAddress === 'function' ? (ac.serverAddress() || null) : 'metot-yok',
+            credsServers: credsInfo,
+            origin: location.origin,
+          };
+        })()""")
+        state["auth_diag"] = auth_diag
+        save_state()
+        print(f"[cdp] auth diag: {auth_diag}", flush=True)
+    except Exception as ex:  # noqa: BLE001
+        print(f"[cdp] auth diag hatası: {ex}", flush=True)
+
     # ---------- Paneli aç ----------
     try:
         ev("document.getElementById('trsub-fab') && document.getElementById('trsub-fab').click(); 'ok'")

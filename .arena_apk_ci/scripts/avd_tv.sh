@@ -60,7 +60,17 @@ adb exec-out screencap -p > "$OUT/tv-server-typed.png" 2>/dev/null || true
 # Klavyeyi kapat (confirm butonu klavye altında kalmasın)
 adb shell input keyevent 4 || true
 sleep 2
+# DONE (IME) dene — form onayini tetikleyebilir
+$TAP tap-text "DONE" || true
+sleep 2
 $TAP tap-id "confirm" || $TAP tap-text "Connect" || true
+sleep 1
+# D-Pad ile confirm'e inip ENTER (dokunmatik odak tutmuyorsa yedek)
+adb shell input keyevent 20 || true
+sleep 1
+adb shell input keyevent 20 || true
+sleep 1
+adb shell input keyevent 23 || true
 for _try in 1 2 3 4; do
   sleep 7
   $TAP dump-save "$OUT/tv-login-select.xml" || true
