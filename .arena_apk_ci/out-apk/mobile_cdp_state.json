@@ -2,7 +2,7 @@
   "stages": {
     "cdp_connect": {
       "ok": true,
-      "detail": "http://127.0.0.1:8096/web/#/login?serverid=dd855c09f81c4d8ba6b4d8f98d057f53&url=%2Fhome"
+      "detail": "http://127.0.0.1:8096/web/#/login?serverid=19ef1b80f95c42a38b6fd72108dced3f&url=%2Fhome"
     },
     "cdp_ws_connect": {
       "ok": true,
@@ -10,7 +10,7 @@
     },
     "web_login": {
       "ok": true,
-      "detail": "{'hasPw': True, 'hasUser': True, 'btn': 'Sign In', 'hasToken': True, 'href': 'http://127.0.0.1:8096/web/#/home', 'title': 'ip-10-0-138-66'}"
+      "detail": "{'hasPw': True, 'hasUser': True, 'btn': 'Sign In', 'hasToken': True, 'href': 'http://127.0.0.1:8096/web/#/home', 'title': 'runnervmdxvd2'}"
     },
     "playback_manager_ready": {
       "ok": true,
@@ -22,7 +22,7 @@
     },
     "playback_started": {
       "ok": true,
-      "detail": "{\"hasPm\": true, \"curId\": null, \"curInfo\": \"ERR:player cannot be null\", \"_cur\": null, \"audioPaused\": false, \"audioTime\": 3.906757, \"audioSrc\": \"http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=89a03b366994\", \"ticks\": \"ERR:player cannot be null\", \"playerState\": \"yok\"}"
+      "detail": "{\"hasPm\": true, \"curId\": null, \"curInfo\": \"ERR:player cannot be null\", \"_cur\": null, \"audioPaused\": false, \"audioTime\": 3.819683, \"audioSrc\": \"http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=f590ca3ad8e8\", \"ticks\": \"ERR:player cannot be null\", \"playerState\": \"yok\"}"
     },
     "panel_open": {
       "ok": false,
@@ -56,7 +56,7 @@
     "_cur": null,
     "audioPaused": true,
     "audioTime": 0,
-    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=89a03b366994",
+    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=f590ca3ad8e8",
     "ticks": "ERR:player cannot be null",
     "playerState": "yok"
   },
@@ -66,8 +66,8 @@
     "curInfo": "ERR:player cannot be null",
     "_cur": null,
     "audioPaused": false,
-    "audioTime": 3.906757,
-    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=89a03b366994",
+    "audioTime": 3.819683,
+    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=f590ca3ad8e8",
     "ticks": "ERR:player cannot be null",
     "playerState": "yok"
   },
@@ -97,12 +97,12 @@
     "status": "Kaynak: lrclib • Senkron LRC (Satıra dokunarak atla) • 37 satır"
   },
   "fallback_diag": {
-    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=89a03b3669944cfc98b52ec3767ccab9",
+    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=f590ca3ad8e848a68ff172179869bdff",
     "regexId": "c2b232da30b9fb63c016cf482caf73bb",
     "hasApiClient": true,
     "getItemType": "function",
     "getCurrentUserIdType": "function",
-    "userId": "89a03b3669944cfc98b52ec3767ccab9",
+    "userId": "f590ca3ad8e848a68ff172179869bdff",
     "fabClass": "visible"
   },
   "auth_diag": {
