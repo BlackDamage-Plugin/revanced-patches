@@ -2,4 +2,4 @@ Generating 2,048 bit RSA key pair and self-signed certificate (SHA384withRSA) wi
 	for: CN=TRSub CI, O=TRSub, C=TR
 [Storing /tmp/apk-signing/trsub-release.keystore]
 trsub, Dec 22, 2026, PrivateKeyEntry, 
-Certificate fingerprint (SHA-256): 46:00:12:D5:5C:DB:3F:ED:DD:18:36:6E:E6:AA:57:26:31:5E:C7:B8:33:EA:12:37:DB:C6:9C:DD:04:CA:8E:CC
+Certificate fingerprint (SHA-256): 72:10:D9:07:15:F0:2F:7F:A8:51:89:23:7D:00:36:96:20:24:E0:A9:32:9E:8E:D3:3B:56:9D:DF:77:14:19:23

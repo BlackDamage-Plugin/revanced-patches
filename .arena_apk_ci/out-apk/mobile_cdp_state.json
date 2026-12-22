@@ -2,14 +2,14 @@
   "stages": {
     "cdp_connect": {
       "ok": true,
-      "detail": "http://127.0.0.1:8096/web/#/login?serverid=1bd7836381564eee8225232adb7a0f2b&url=%2Fhome"
+      "detail": "http://127.0.0.1:8096/web/#/login?serverid=325d764b2eeb46f79697279a3c34b159&url=%2Fhome"
     },
     "cdp_ws_connect": {
       "ok": true,
       "detail": ""
     },
     "web_login": {
-      "ok": false,
+      "ok": true,
       "detail": "{'hasPw': True, 'hasUser': True, 'btn': 'Sign In', 'hasToken': True, 'href': 'http://127.0.0.1:8096/web/#/home', 'title': 'runnervmdxvd2'}"
     },
     "playback_manager_ready": {
@@ -17,8 +17,8 @@
       "detail": ""
     },
     "play_first_track": {
-      "ok": false,
-      "detail": "hata: {'exceptionId': 1, 'text': \"Uncaught (in promise) SyntaxError: Failed to execute 'json' on 'Response': Unexpected end of JSON input\", 'lineNumber': 6, 'columnNumber': 34, 'scriptId': '102', 'stackTrace': {'callFrames': [{'functionName': '', 'scriptId': '102', 'url': '', 'lineNumber': 5, 'columnNumber': 33}]}, 'exception': {'type': 'object', 'subtype': 'error', 'className': 'SyntaxError', 'description': \"SyntaxError: Failed to execute 'json' on 'Response': Unexpected end of JSON input\\n    at <anonymous>:6:34\", 'objectId': '752600903597675173.1.33'}}"
+      "ok": true,
+      "detail": "playing:3:Blinding Lights,Hello,Shape of You"
     },
     "panel_open": {
       "ok": false,
@@ -30,7 +30,7 @@
     },
     "row_click_seek": {
       "ok": false,
-      "detail": "{'exceptionId': 2, 'text': 'Uncaught', 'lineNumber': 1, 'columnNumber': 107123, 'scriptId': '36', 'stackTrace': {'callFrames': [{'functionName': 'V', 'scriptId': '36', 'url': 'http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797901389547', 'lineNumber': 1, 'columnNumber': 107129}, {'functionName': '', 'scriptId': '107', 'url': '', 'lineNumber': 0, 'columnNumber': 40}]}, 'exception': {'type': 'object', 'subtype': 'error', 'className': 'Error', 'description': 'Error: player cannot be null\\n    at e.V [as getCurrentTicks] (http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797901389547:2:107130)\\n    at <anonymous>:1:41', 'objectId': '752600903597675173.1.35'}}"
+      "detail": "{'exceptionId': 1, 'text': 'Uncaught', 'lineNumber': 1, 'columnNumber': 107123, 'scriptId': '36', 'stackTrace': {'callFrames': [{'functionName': 'V', 'scriptId': '36', 'url': 'http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797902586737', 'lineNumber': 1, 'columnNumber': 107129}, {'functionName': '', 'scriptId': '107', 'url': '', 'lineNumber': 0, 'columnNumber': 40}]}, 'exception': {'type': 'object', 'subtype': 'error', 'className': 'Error', 'description': 'Error: player cannot be null\\n    at e.V [as getCurrentTicks] (http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797902586737:2:107130)\\n    at <anonymous>:1:41', 'objectId': '7044785389263799478.1.11'}}"
     },
     "panel_tr_only": {
       "ok": true,
