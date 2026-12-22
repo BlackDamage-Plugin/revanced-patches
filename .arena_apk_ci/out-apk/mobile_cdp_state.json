@@ -2,7 +2,7 @@
   "stages": {
     "cdp_connect": {
       "ok": true,
-      "detail": "http://127.0.0.1:8096/web/#/login?serverid=d74c113b6651438a9f5247bf0939b1b4&url=%2Fhome"
+      "detail": "http://127.0.0.1:8096/web/#/login?serverid=ff8cf3355ab0437b91441cfb5e7ff40b&url=%2Fhome"
     },
     "cdp_ws_connect": {
       "ok": true,
@@ -10,7 +10,7 @@
     },
     "web_login": {
       "ok": true,
-      "detail": "{'hasPw': True, 'hasUser': True, 'btn': 'Sign In', 'hasToken': True, 'href': 'http://127.0.0.1:8096/web/#/home', 'title': 'runnervmdxvd2'}"
+      "detail": "{'hasPw': True, 'hasUser': True, 'btn': 'Sign In', 'hasToken': True, 'href': 'http://127.0.0.1:8096/web/#/home', 'title': 'ip-10-0-141-162'}"
     },
     "playback_manager_ready": {
       "ok": true,
@@ -22,7 +22,7 @@
     },
     "playback_started": {
       "ok": true,
-      "detail": "{\"hasPm\": true, \"curId\": null, \"curInfo\": \"ERR:player cannot be null\", \"_cur\": null, \"audioPaused\": false, \"audioTime\": 3.819683, \"audioSrc\": \"http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=b8bcbdc9d7c9\", \"ticks\": \"ERR:player cannot be null\", \"playerState\": \"yok\"}"
+      "detail": "{\"hasPm\": true, \"curId\": null, \"curInfo\": \"ERR:player cannot be null\", \"_cur\": null, \"audioPaused\": false, \"audioTime\": 3.906757, \"audioSrc\": \"http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=df85bccc74e1\", \"ticks\": \"ERR:player cannot be null\", \"playerState\": \"yok\"}"
     },
     "panel_open": {
       "ok": true,
@@ -34,7 +34,7 @@
     },
     "row_click_seek": {
       "ok": false,
-      "detail": "{'exceptionId': 1, 'text': 'Uncaught', 'lineNumber': 1, 'columnNumber': 107123, 'scriptId': '36', 'stackTrace': {'callFrames': [{'functionName': 'V', 'scriptId': '36', 'url': 'http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797908758282', 'lineNumber': 1, 'columnNumber': 107129}, {'functionName': '', 'scriptId': '117', 'url': '', 'lineNumber': 0, 'columnNumber': 40}]}, 'exception': {'type': 'object', 'subtype': 'error', 'className': 'Error', 'description': 'Error: player cannot be null\\n    at e.V [as getCurrentTicks] (http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797908758282:2:107130)\\n    at <anonymous>:1:41', 'objectId': '-6990028712158074859.1.13'}}"
+      "detail": "{'exceptionId': 1, 'text': 'Uncaught', 'lineNumber': 1, 'columnNumber': 107123, 'scriptId': '36', 'stackTrace': {'callFrames': [{'functionName': 'V', 'scriptId': '36', 'url': 'http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797910207240', 'lineNumber': 1, 'columnNumber': 107129}, {'functionName': '', 'scriptId': '118', 'url': '', 'lineNumber': 0, 'columnNumber': 40}]}, 'exception': {'type': 'object', 'subtype': 'error', 'className': 'Error', 'description': 'Error: player cannot be null\\n    at e.V [as getCurrentTicks] (http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797910207240:2:107130)\\n    at <anonymous>:1:41', 'objectId': '8376209360892878633.1.13'}}"
     },
     "panel_tr_only": {
       "ok": true,
@@ -56,7 +56,7 @@
     "_cur": null,
     "audioPaused": true,
     "audioTime": 0,
-    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=b8bcbdc9d7c9",
+    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=df85bccc74e1",
     "ticks": "ERR:player cannot be null",
     "playerState": "yok"
   },
@@ -66,8 +66,8 @@
     "curInfo": "ERR:player cannot be null",
     "_cur": null,
     "audioPaused": false,
-    "audioTime": 3.819683,
-    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=b8bcbdc9d7c9",
+    "audioTime": 3.906757,
+    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=df85bccc74e1",
     "ticks": "ERR:player cannot be null",
     "playerState": "yok"
   },
@@ -97,12 +97,12 @@
     "status": "Söz bulunamadı (HTTP 401)"
   },
   "fallback_diag": {
-    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=b8bcbdc9d7c947868b65510b5f47cd97",
+    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=df85bccc74e1405da81a02f5b7c39d73",
     "regexId": "c2b232da30b9fb63c016cf482caf73bb",
     "hasApiClient": true,
     "getItemType": "function",
     "getCurrentUserIdType": "function",
-    "userId": "b8bcbdc9d7c947868b65510b5f47cd97",
+    "userId": "df85bccc74e1405da81a02f5b7c39d73",
     "fabClass": "visible"
   },
   "auth_diag": {
@@ -115,6 +115,15 @@
       }
     ],
     "origin": "http://127.0.0.1:8096"
+  },
+  "http_diag": {
+    "tokenLen": 32,
+    "base": "http://127.0.0.1:8096",
+    "itemId": "c2b232da30b9fb63c016cf482caf73bb",
+    "fetchHttp": 401,
+    "fetchBody": "",
+    "bridgeHttp": 401,
+    "bridgeBody": ""
   },
   "panel_open": {
     "open": true,
