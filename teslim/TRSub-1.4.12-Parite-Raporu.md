@@ -90,3 +90,4 @@ Koşu **50983783254**:
 - `TRSub-1.4.12-Parite-Raporu.md` — bu rapor.
 - `SHA256SUMS.txt` — imzalı APK'ların SHA-256 özetleri.
 - Kaynak tarball'ları bu repoda `.arena_lyrics_ci/server-src.tar.gz`, `.arena_apk_ci/tv-src.tar.gz`, `.arena_apk_ci/mobile-src.tar.gz` olarak günceldir; CI kanıtları `.arena_lyrics_ci/out-server/` ve `.arena_apk_ci/out-apk/` altındadır.
+- İmzalı APK'lar GitHub Actions koşusu 50983783254'ün **`trsub-apks`** artifact'ındadır (30 MB). Bu çalışma ortamından Azure artifact deposuna ağ erişimi olmadığı için APK'lar Drive klasörüne ayrıca kopyalanamadı; hash'leri `SHA256SUMS.txt` içindedir ve artifact içindeki dosyalarla birebir eşleşir.
