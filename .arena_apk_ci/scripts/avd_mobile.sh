@@ -46,7 +46,8 @@ for _ in $(seq 1 20); do
 done
 
 # CDP ile giriş + çalma + panel etkileşimleri (trsub.js)
-python3 "$WS/.arena_apk_ci/scripts/cdp_mobile.py" || true
+python3 "$WS/.arena_apk_ci/scripts/cdp_mobile.py" > "$OUT/mobile-cdp.log" 2>&1 || true
+tail -n 20 "$OUT/mobile-cdp.log" || true
 
 ls -lh "$OUT" | tail -n 40
 exit 0
