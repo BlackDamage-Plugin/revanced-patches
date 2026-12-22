@@ -6,11 +6,11 @@
   "tvApk": {
     "exists": true,
     "sizeBytes": 29786247,
-    "sha256": "223d18cf8f6253b3034969fe70c4ee349fbc536c8927009315d3424ba8c40075"
+    "sha256": "08eda8893d5558252b109b6cc401c49125527720528416f696e67f457e78a758"
   },
   "mobileApk": {
     "exists": true,
-    "sizeBytes": 28412780,
-    "sha256": "53a9a8d279822e67a5bacaf315071b792b3ec468d03cc326546c29993a51a88c"
+    "sizeBytes": 28413206,
+    "sha256": "8974c9e522d1daff333c401ea327a770b15852e3741a3e2387e88a71a73d6641"
   }
 }
