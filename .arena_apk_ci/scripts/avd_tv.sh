@@ -39,10 +39,24 @@ $TAP tap-text "Add server" || $TAP tap-text "Add Server" || $TAP tap-desc "Add" 
 sleep 3
 adb exec-out screencap -p > "$OUT/tv-server-add.png" 2>/dev/null
 $TAP tap-edit-id "address" || $TAP tap-id "address" || $TAP tap-edit || true
-sleep 1
-adb shell input text 'http://127.0.0.1:8096' || true
-sleep 1
-adb exec-out screencap -p > "$OUT/tv-server-typed.png" 2>/dev/null
+sleep 3
+for _try in 1 2 3; do
+  adb shell input text 'http://127.0.0.1:8096' || true
+  sleep 2
+  $TAP dump-save "$OUT/tv-server-typed.xml" || true
+  if grep -q "127.0.0.1" "$OUT/tv-server-typed.xml" 2>/dev/null; then
+    echo "sunucu adresi yazıldı (deneme $_try)"
+    break
+  fi
+  echo "adres yazılamadı, yeniden odaklanılıyor (deneme $_try)"
+  $TAP tap-edit-id "address" || $TAP tap-edit || true
+  sleep 2
+  adb shell input keyevent 123 || true
+done
+adb exec-out screencap -p > "$OUT/tv-server-typed.png" 2>/dev/null || true
+# Klavyeyi kapat (confirm butonu klavye altında kalmasın)
+adb shell input keyevent 4 || true
+sleep 2
 $TAP tap-id "confirm" || $TAP tap-text "Connect" || true
 sleep 9
 adb exec-out screencap -p > "$OUT/tv-login-select.png" 2>/dev/null
@@ -52,14 +66,24 @@ $TAP dump-save "$OUT/tv-login-select.xml" || true
 $TAP tap-id "use_credentials" || $TAP tap-text "username and password" || $TAP tap-text "Username" || true
 sleep 3
 $TAP tap-edit-id "username" || $TAP tap-id "username" || true
-sleep 1
+sleep 2
 adb shell input text 'admin' || true
-$TAP tap-edit-id "password" || $TAP tap-id "password" || true
 sleep 1
+$TAP dump-save "$OUT/tv-login-user.xml" || true
+if ! grep -q "admin" "$OUT/tv-login-user.xml" 2>/dev/null; then
+  $TAP tap-edit-id "username" || $TAP tap-edit || true
+  sleep 2
+  adb shell input text 'admin' || true
+  sleep 1
+fi
+$TAP tap-edit-id "password" || $TAP tap-id "password" || true
+sleep 2
 adb shell input text 'TrsubAdmin!2026x' || true
 sleep 1
 adb exec-out screencap -p > "$OUT/tv-login-filled.png" 2>/dev/null
 $TAP dump-save "$OUT/tv-login-filled.xml" || true
+adb shell input keyevent 4 || true
+sleep 2
 $TAP tap-id "confirm" || $TAP tap-text "Login" || $TAP tap-text "Sign In" || true
 sleep 12
 adb exec-out screencap -p > "$OUT/tv-home.png" 2>/dev/null

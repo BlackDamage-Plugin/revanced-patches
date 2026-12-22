@@ -57,7 +57,7 @@ def make_cdp(url):
 
     class _CDP:
         def __init__(self, ws_url):
-            self.ws = websocket.create_connection(ws_url, timeout=30)
+            self.ws = websocket.create_connection(ws_url, timeout=30, suppress_origin=True)
             self._id = 0
 
         def send(self, method, params=None):
@@ -132,9 +132,14 @@ def main():
         return
     stage("cdp_connect", True, page.get("url", "")[:120])
 
-    cdp = make_cdp(page["webSocketDebuggerUrl"])
-    cdp.send("Runtime.enable")
-    cdp.send("Page.enable")
+    try:
+        cdp = make_cdp(page["webSocketDebuggerUrl"])
+        cdp.send("Runtime.enable")
+        cdp.send("Page.enable")
+    except Exception as ex:  # noqa: BLE001
+        stage("cdp_ws_connect", False, str(ex)[:400])
+        return
+    stage("cdp_ws_connect", True, "")
 
     def ev(expr, await_promise=False):
         return cdp.eval(expr, await_promise)
