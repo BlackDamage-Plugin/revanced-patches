@@ -389,6 +389,38 @@ def main():
     except Exception as ex:  # noqa: BLE001
         print(f"[cdp] auth diag hatası: {ex}", flush=True)
 
+    # ---------- Bridge vs fetch HTTP karşılaştırması (401 teşhisi) ----------
+    try:
+        http_diag = ev("""(async () => {
+          const out = {};
+          const ac = window.ApiClient;
+          const token = ac && typeof ac.accessToken === 'function' ? ac.accessToken() : '';
+          const base = (ac && typeof ac.serverAddress === 'function' ? ac.serverAddress() : location.origin) || '';
+          const itemId = window.TRSubGetState ? (JSON.parse(window.TRSubGetState()).itemId || '') : '';
+          out.tokenLen = token ? token.length : 0;
+          out.base = base;
+          out.itemId = itemId;
+          try {
+            const r = await fetch(base.replace(/\/$/, '') + '/TRSub/Lyrics/' + itemId, {headers: {'X-Emby-Token': token}});
+            out.fetchHttp = r.status;
+            out.fetchBody = (await r.text()).slice(0, 200);
+          } catch (e) { out.fetchErr = String(e).slice(0, 160); }
+          try {
+            const b = window.TRSubBridge;
+            if (b && typeof b.getLyrics === 'function' && itemId) {
+              const w = JSON.parse(b.getLyrics(base, token, itemId, '', false));
+              out.bridgeHttp = w.http;
+              out.bridgeBody = String(w.body || '').slice(0, 200);
+            } else out.bridgeErr = 'bridge yok/itemId yok';
+          } catch (e) { out.bridgeErr = String(e).slice(0, 160); }
+          return out;
+        })()""", await_promise=True)
+        state["http_diag"] = http_diag
+        save_state()
+        print(f"[cdp] http diag: {http_diag}", flush=True)
+    except Exception as ex:  # noqa: BLE001
+        print(f"[cdp] http diag hatası: {ex}", flush=True)
+
     # ---------- Paneli aç ----------
     try:
         ev("document.getElementById('trsub-fab') && document.getElementById('trsub-fab').click(); 'ok'")

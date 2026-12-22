@@ -83,11 +83,20 @@ for _try in 1 2 3 4; do
 done
 adb exec-out screencap -p > "$OUT/tv-login-select.png" 2>/dev/null
 
-# "Who's watching?" ekranında sunucu kartını seç (server_button) + D-pad ENTER
+# "Who's watching?" ekranında sunucu kartını seç: odak Add account'ta olduğu için
+# D-Pad RIGHT ile server_button'a geç + ENTER; dokunma yedek olarak denenir.
 if grep -q "server_button" "$OUT/tv-login-select.xml" 2>/dev/null; then
-  $TAP tap-id "server_button" || true
+  adb shell input keyevent 22 || true
   sleep 1
   adb shell input keyevent 23 || true
+  sleep 2
+  $TAP dump-save "$OUT/tv-user-select.xml" || true
+  if grep -q "Who's watching" "$OUT/tv-user-select.xml" 2>/dev/null; then
+    echo "D-Pad sonrasi hala Who's watching — dokunma deneniyor"
+    $TAP tap-id "server_button" || true
+    sleep 1
+    adb shell input keyevent 23 || true
+  fi
 fi
 for _try in 1 2 3; do
   sleep 4
