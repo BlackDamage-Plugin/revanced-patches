@@ -39,6 +39,12 @@ sleep 10
 adb exec-out screencap -p > "$OUT/mobile-webview-login.png" 2>/dev/null
 python3 "$WS/.arena_apk_ci/scripts/ui_tap.py" dump-save "$OUT/mobile-webview-login.xml" || true
 
+# Uygulama süreci canlı olana kadar bekle (CDP pidof için)
+for _ in $(seq 1 20); do
+  adb shell pidof org.jellyfin.mobile >/dev/null 2>&1 && break
+  sleep 2
+done
+
 # CDP ile giriş + çalma + panel etkileşimleri (trsub.js)
 python3 "$WS/.arena_apk_ci/scripts/cdp_mobile.py" || true
 

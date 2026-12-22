@@ -88,19 +88,41 @@ def main():
         stage("websocket_client", False, "websocket-client kurulu değil")
         return
 
-    rc, out = adb_text("shell", "pidof", "org.jellyfin.mobile")
-    pids = out.split()
-    if rc != 0 or not pids:
-        stage("find_pid", False, out[:200])
+    # PID + devtools soketini keşfet ve CDP hedef listesini sabırla bekle
+    # (uygulama geç açılabilir / soket adı pid içerebilir / forward ilk denemede düşebilir).
+    targets = None
+    last_err = ""
+    found_pid = ""
+    for _try in range(30):
+        rc, out = adb_text("shell", "pidof", "org.jellyfin.mobile")
+        pids = out.split()
+        if rc != 0 or not pids:
+            last_err = f"pidof bulunamadı: {out[:120]}"
+            time.sleep(3)
+            continue
+        found_pid = pids[0]
+        sock = f"webview_devtools_remote_{found_pid}"
+        _rc_u, unix_out = adb_text("shell", "cat", "/proc/net/unix")
+        for _line in unix_out.splitlines():
+            if "webview_devtools_remote" in _line and "@" in _line:
+                sock = _line.rsplit("@", 1)[-1].strip().split()[-1]
+                break
+        adb_text("forward", "tcp:9222", f"localabstract:{sock}")
+        time.sleep(1)
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:9222/json/list", timeout=8) as resp:
+                targets = json.loads(resp.read().decode("utf-8"))
+            if targets:
+                break
+            last_err = "hedef listesi boş"
+        except Exception as ex:  # noqa: BLE001
+            last_err = str(ex)
+        time.sleep(3)
+    if not found_pid:
+        stage("find_pid", False, last_err)
         return
-    pid = pids[0]
-    adb_text("forward", "tcp:9222", f"localabstract:webview_devtools_remote_{pid}")
-    time.sleep(2)
-    try:
-        with urllib.request.urlopen("http://127.0.0.1:9222/json/list", timeout=15) as resp:
-            targets = json.loads(resp.read().decode("utf-8"))
-    except Exception as ex:  # noqa: BLE001
-        stage("cdp_targets", False, str(ex))
+    if not targets:
+        stage("cdp_targets", False, f"pid={found_pid} hata={last_err}")
         return
     page = next((t for t in targets if t.get("type") == "page" and t.get("webSocketDebuggerUrl")), None)
     if page is None and targets:
