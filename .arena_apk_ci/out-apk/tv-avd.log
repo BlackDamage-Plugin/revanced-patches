@@ -1,0 +1,117 @@
+APK=/home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/out-apk/androidtv-release-1.4.0.apk
+-rw-r--r-- 1 runner runner 29M Dec 22 05:37 /home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/out-apk/androidtv-release-1.4.0.apk
+boot_completed=1
+8096
+install rc=0 (Performing Streamed Install
+Success)
+dump kaydedildi: /home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/out-apk/tv-launch.xml (12158 bayt)
+bulunamadı: mode=tap-text value='OK'
+bulunamadı: mode=tap-text value='Add server'
+bulunamadı: mode=tap-text value='Add Server'
+bulunamadı: mode=tap-desc value='Add'
+bulunamadı: mode=tap-edit-id value='address'
+hedef: text='Enter server address' desc='' rid='org.jellyfin.androidtv:id/enter_server_address' class='android.widget.Button' bounds=(95, 703, 692, 825)
+tap (393,764) rc=0
+dump kaydedildi: /home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/out-apk/tv-server-typed.xml (5803 bayt)
+sunucu adresi yazıldı (deneme 1)
+bulunamadı: mode=tap-text value='DONE'
+hedef: text='Connect' desc='' rid='org.jellyfin.androidtv:id/confirm' class='android.widget.Button' bounds=(168, 1207, 476, 1329)
+tap (322,1268) rc=0
+dump kaydedildi: /home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/out-apk/tv-login-select.xml (14645 bayt)
+Who's watching bekleniyor (deneme 1) — Connect tekrar deneniyor
+bulunamadı: mode=tap-id value='confirm'
+bulunamadı: mode=tap-text value='Connect'
+dump kaydedildi: /home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/out-apk/tv-login-select.xml (14645 bayt)
+Who's watching bekleniyor (deneme 2) — Connect tekrar deneniyor
+bulunamadı: mode=tap-id value='confirm'
+bulunamadı: mode=tap-text value='Connect'
+dump kaydedildi: /home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/out-apk/tv-login-select.xml (14645 bayt)
+Who's watching bekleniyor (deneme 3) — Connect tekrar deneniyor
+bulunamadı: mode=tap-id value='confirm'
+bulunamadı: mode=tap-text value='Connect'
+dump kaydedildi: /home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/out-apk/tv-login-select.xml (14645 bayt)
+Who's watching bekleniyor (deneme 4) — Connect tekrar deneniyor
+bulunamadı: mode=tap-id value='confirm'
+bulunamadı: mode=tap-text value='Connect'
+dump kaydedildi: /home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/out-apk/tv-user-select.xml (14645 bayt)
+hala adres formundayiz (deneme 1) — server_button tekrar deneniyor
+bulunamadı: mode=tap-id value='server_button'
+dump kaydedildi: /home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/out-apk/tv-user-select.xml (12010 bayt)
+kullanici secim ekrani (deneme 2)
+bulunamadı: mode=tap-id value='use_credentials'
+bulunamadı: mode=tap-text value='username and password'
+bulunamadı: mode=tap-text value='Username'
+bulunamadı: mode=tap-text value='Log in manually'
+bulunamadı: mode=tap-edit-id value='username'
+bulunamadı: mode=tap-id value='username'
+dump kaydedildi: /home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/out-apk/tv-login-user.xml (12010 bayt)
+bulunamadı: mode=tap-edit-id value='username'
+bulunamadı: mode=tap-edit value=''
+bulunamadı: mode=tap-edit-id value='password'
+bulunamadı: mode=tap-id value='password'
+dump kaydedildi: /home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/out-apk/tv-login-filled.xml (12010 bayt)
+bulunamadı: mode=tap-id value='confirm'
+bulunamadı: mode=tap-text value='Login'
+bulunamadı: mode=tap-text value='Sign In'
+dump kaydedildi: /home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/out-apk/tv-home.xml (14645 bayt)
+bulunamadı: mode=tap-text value='Muzik'
+bulunamadı: mode=tap-text value='Music'
+dump kaydedildi: /home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/out-apk/tv-library.xml (14645 bayt)
+bulunamadı: mode=tap-text value='Shape of You'
+bulunamadı: mode=tap-text value='Blinding Lights'
+bulunamadı: mode=tap-text value='Hello'
+dump kaydedildi: /home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/out-apk/tv-nowplaying.xml (14645 bayt)
+bulunamadı: mode=tap-desc value='Settings'
+bulunamadı: mode=tap-text value='Settings'
+bulunamadı: mode=tap-text value='TRSub'
+dump kaydedildi: /home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/out-apk/tv-settings-trsub.xml (6406 bayt)
+-rw-r--r-- 1 runner runner  241 Dec 22 05:38 jellyfin_server_info_avd.json
+-rw-r--r-- 1 runner runner  362 Dec 22 05:37 keytool.log
+-rw-r--r-- 1 runner runner 190K Dec 22 05:37 mobile-after-settings.png
+-rw-r--r-- 1 runner runner 3.0K Dec 22 05:37 mobile-cdp.log
+-rw-r--r-- 1 runner runner 203K Dec 22 05:37 mobile-connect-typed.png
+-rw-r--r-- 1 runner runner 104K Dec 22 05:37 mobile-connect.png
+-rw-r--r-- 1 runner runner 9.2K Dec 22 05:37 mobile-connect.xml
+-rw-r--r-- 1 runner runner   36 Dec 22 05:37 mobile-install.log
+-rw-r--r-- 1 runner runner  28M Dec 22 05:37 mobile-libre-release-1.4.0.apk
+-rw-r--r-- 1 runner runner 226K Dec 22 05:37 mobile-panel-source-selected.png
+-rw-r--r-- 1 runner runner 238K Dec 22 05:37 mobile-panel-source.png
+-rw-r--r-- 1 runner runner 226K Dec 22 05:37 mobile-panel-translated.png
+-rw-r--r-- 1 runner runner 227K Dec 22 05:37 mobile-panel-tronly.png
+-rw-r--r-- 1 runner runner 227K Dec 22 05:37 mobile-panel.png
+-rw-r--r-- 1 runner runner 205K Dec 22 05:37 mobile-playing-after-gesture.png
+-rw-r--r-- 1 runner runner 418K Dec 22 05:37 mobile-playing.png
+-rw-r--r-- 1 runner runner 232K Dec 22 05:37 mobile-settings.png
+-rw-r--r-- 1 runner runner 610K Dec 22 05:37 mobile-webview-after-login.png
+-rw-r--r-- 1 runner runner 121K Dec 22 05:37 mobile-webview-login.png
+-rw-r--r-- 1 runner runner 4.6K Dec 22 05:37 mobile-webview-login.xml
+-rw-r--r-- 1 runner runner 4.1K Dec 22 05:37 mobile_cdp_state.json
+-rw-r--r-- 1 runner runner    0 Dec 22 05:38 mock-llm.log
+-rw-r--r-- 1 runner runner    4 Dec 22 05:38 mock_llm_pid.txt
+-rw-r--r-- 1 runner runner  744 Dec 22 05:38 music_items.json
+-rw-r--r-- 1 runner runner  299 Dec 22 05:38 plugin-build.log
+-rw-r--r-- 1 runner runner   81 Dec 22 05:38 start_flow_avd.json
+-rw-r--r-- 1 runner runner 4.3K Dec 22 05:44 tv-avd.log
+-rw-r--r-- 1 runner runner 137K Dec 22 05:43 tv-home.png
+-rw-r--r-- 1 runner runner  15K Dec 22 05:43 tv-home.xml
+-rw-r--r-- 1 runner runner   36 Dec 22 05:40 tv-install.log
+-rw-r--r-- 1 runner runner 138K Dec 22 05:40 tv-launch.png
+-rw-r--r-- 1 runner runner  12K Dec 22 05:40 tv-launch.xml
+-rw-r--r-- 1 runner runner 137K Dec 22 05:43 tv-library.png
+-rw-r--r-- 1 runner runner  15K Dec 22 05:43 tv-library.xml
+-rw-r--r-- 1 runner runner 100K Dec 22 05:43 tv-login-filled.png
+-rw-r--r-- 1 runner runner  12K Dec 22 05:43 tv-login-filled.xml
+-rw-r--r-- 1 runner runner 133K Dec 22 05:42 tv-login-select.png
+-rw-r--r-- 1 runner runner  15K Dec 22 05:42 tv-login-select.xml
+-rw-r--r-- 1 runner runner  12K Dec 22 05:42 tv-login-user.xml
+-rw-r--r-- 1 runner runner 135K Dec 22 05:44 tv-nowplaying.png
+-rw-r--r-- 1 runner runner  15K Dec 22 05:44 tv-nowplaying.xml
+-rw-r--r-- 1 runner runner  89K Dec 22 05:44 tv-nowplaying2.png
+-rw-r--r-- 1 runner runner 138K Dec 22 05:40 tv-server-add.png
+-rw-r--r-- 1 runner runner 182K Dec 22 05:41 tv-server-typed.png
+-rw-r--r-- 1 runner runner 5.7K Dec 22 05:41 tv-server-typed.xml
+-rw-r--r-- 1 runner runner  89K Dec 22 05:44 tv-settings-list.png
+-rw-r--r-- 1 runner runner  89K Dec 22 05:44 tv-settings-trsub.png
+-rw-r--r-- 1 runner runner 6.3K Dec 22 05:44 tv-settings-trsub.xml
+-rw-r--r-- 1 runner runner  99K Dec 22 05:42 tv-user-select.png
+-rw-r--r-- 1 runner runner  12K Dec 22 05:42 tv-user-select.xml
