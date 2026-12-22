@@ -1,12 +1,16 @@
 {
-  "tvBuildExitCode": 1,
-  "mobileBuildExitCode": 1,
-  "tvApksignerExitCode": 1,
-  "mobileApksignerExitCode": 1,
+  "tvBuildExitCode": 0,
+  "mobileBuildExitCode": 0,
+  "tvApksignerExitCode": 0,
+  "mobileApksignerExitCode": 0,
   "tvApk": {
-    "exists": false
+    "exists": true,
+    "sizeBytes": 29786247,
+    "sha256": "a6233ec7c1c85a2a16298b1efc32f644e5c31992417bc985f1216f6a50d39c59"
   },
   "mobileApk": {
-    "exists": false
+    "exists": true,
+    "sizeBytes": 28413518,
+    "sha256": "cd1db1eaa9c98b6af895dd258ea42fc8cdf73833ca26d8733df350a2ef307fc6"
   }
 }
