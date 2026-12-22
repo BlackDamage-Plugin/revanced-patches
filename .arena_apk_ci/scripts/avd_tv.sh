@@ -104,6 +104,8 @@ if grep -q "server_button" "$OUT/tv-login-select.xml" 2>/dev/null; then
     fi
     sleep 5
     $TAP dump-save "$OUT/tv-user-select.xml" || true
+    grep -o 'text="[^"]*"[^>]*focused="true"' "$OUT/tv-user-select.xml" 2>/dev/null | head -2 || true
+    grep -o 'focused="true"[^>]*' "$OUT/tv-user-select.xml" 2>/dev/null | head -2 || true
     if ! grep -q "Who's watching" "$OUT/tv-user-select.xml" 2>/dev/null; then
       echo "tur $_tur: Who's watching asildi"
       break

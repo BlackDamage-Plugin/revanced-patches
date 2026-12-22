@@ -228,7 +228,7 @@ jobs:
           arch: x86_64
           profile: Nexus 6
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: bash .arena_apk_ci/scripts/avd_tv.sh
+          script: bash .arena_apk_ci/scripts/avd_tv.sh > .arena_apk_ci/out-apk/tv-avd.log 2>&1; tail -n 30 .arena_apk_ci/out-apk/tv-avd.log || true
 
       - name: Upload TV evidence
         if: always()

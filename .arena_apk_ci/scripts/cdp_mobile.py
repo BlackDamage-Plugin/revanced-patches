@@ -43,7 +43,7 @@ def adb_text(*args, timeout=60):
 def screencap(name):
     try:
         r = subprocess.run(["adb", "exec-out", "screencap", "-p"],
-                           capture_output=True, timeout=60)
+                           capture_output=True, timeout=15)
         if r.returncode == 0 and r.stdout:
             (OUT / name).write_bytes(r.stdout)
             return True
@@ -473,9 +473,12 @@ def main():
 
     # ---------- Paneli aç ----------
     try:
-        ev("document.getElementById('trsub-fab') && document.getElementById('trsub-fab').click(); 'ok'")
+        ev("window.TRSubOpenPanel && TRSubOpenPanel(); 'ok'")
         time.sleep(2.5)
-        screencap("mobile-panel.png")
+        try:
+            screencap("mobile-panel.png")
+        except Exception:
+            pass
         st = trsub_state()
         state["panel_open"] = st
         stage("panel_open", bool(st and st.get("open")), json.dumps(st, ensure_ascii=False)[:300])
