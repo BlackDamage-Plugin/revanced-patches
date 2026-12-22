@@ -35,7 +35,7 @@ Get:15 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libzvbi-commo
 Get:16 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libzvbi0t64 amd64 0.2.42-2 [261 kB]
 Get:17 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 ocl-icd-libopencl1 amd64 2.3.2-1build1 [38.5 kB]
 Get:18 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libjemalloc2 amd64 5.3.0-2build1 [256 kB]
-Fetched 4998 kB in 1s (6980 kB/s)
+Fetched 4998 kB in 1s (9414 kB/s)
 Selecting previously unselected package libudfread0:amd64.
 (Reading database ... 
 (Reading database ... 5%

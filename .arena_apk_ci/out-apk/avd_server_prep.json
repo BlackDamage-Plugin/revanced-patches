@@ -14,7 +14,7 @@
     },
     "mock_llm_started": {
       "ok": true,
-      "detail": "pid=3895"
+      "detail": "pid=3178"
     },
     "start_server": {
       "ok": true,

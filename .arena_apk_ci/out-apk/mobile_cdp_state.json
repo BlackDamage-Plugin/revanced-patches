@@ -2,7 +2,7 @@
   "stages": {
     "cdp_connect": {
       "ok": true,
-      "detail": "http://127.0.0.1:8096/web/#/login?serverid=325d764b2eeb46f79697279a3c34b159&url=%2Fhome"
+      "detail": "http://127.0.0.1:8096/web/#/login?serverid=8c671d0b9afc480eb49f3c3f495f9b33&url=%2Fhome"
     },
     "cdp_ws_connect": {
       "ok": true,
@@ -20,6 +20,10 @@
       "ok": true,
       "detail": "playing:3:Blinding Lights,Hello,Shape of You"
     },
+    "playback_started": {
+      "ok": true,
+      "detail": "{\"hasPm\": true, \"curId\": null, \"curInfo\": \"ERR:player cannot be null\", \"_cur\": null, \"audioPaused\": false, \"audioTime\": 3.996958, \"audioSrc\": \"http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=22e1c3dd5087\", \"ticks\": \"ERR:player cannot be null\", \"playerState\": \"yok\"}"
+    },
     "panel_open": {
       "ok": false,
       "detail": "{\"open\": false, \"itemId\": null, \"selectedSource\": \"auto\", \"resolvedSource\": \"\", \"displayMode\": \"dual\", \"targetLang\": \"tr\", \"autoTranslate\": false, \"userScrolled\": false, \"fullscreen\": false, \"offsetMs\": 0, \"songSyncEnabled\": true, \"panelHeightVh\": 74, \"fontSize\": \"md\", \"theme\": \"dark\", \"upNextOpen\":"
@@ -30,7 +34,7 @@
     },
     "row_click_seek": {
       "ok": false,
-      "detail": "{'exceptionId': 1, 'text': 'Uncaught', 'lineNumber': 1, 'columnNumber': 107123, 'scriptId': '36', 'stackTrace': {'callFrames': [{'functionName': 'V', 'scriptId': '36', 'url': 'http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797902586737', 'lineNumber': 1, 'columnNumber': 107129}, {'functionName': '', 'scriptId': '107', 'url': '', 'lineNumber': 0, 'columnNumber': 40}]}, 'exception': {'type': 'object', 'subtype': 'error', 'className': 'Error', 'description': 'Error: player cannot be null\\n    at e.V [as getCurrentTicks] (http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797902586737:2:107130)\\n    at <anonymous>:1:41', 'objectId': '7044785389263799478.1.11'}}"
+      "detail": "{'exceptionId': 1, 'text': 'Uncaught', 'lineNumber': 1, 'columnNumber': 107123, 'scriptId': '36', 'stackTrace': {'callFrames': [{'functionName': 'V', 'scriptId': '36', 'url': 'http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797904047403', 'lineNumber': 1, 'columnNumber': 107129}, {'functionName': '', 'scriptId': '115', 'url': '', 'lineNumber': 0, 'columnNumber': 40}]}, 'exception': {'type': 'object', 'subtype': 'error', 'className': 'Error', 'description': 'Error: player cannot be null\\n    at e.V [as getCurrentTicks] (http://127.0.0.1:8096/web/main.jellyfin.bundle.js?d66e3c0638b9381c83a7?deferred=true&ts=1797904047403:2:107130)\\n    at <anonymous>:1:41', 'objectId': '-3098814208343693162.1.13'}}"
     },
     "panel_tr_only": {
       "ok": true,
@@ -44,6 +48,28 @@
       "ok": true,
       "detail": "openClientSettings çağrıldı, ekran görüntüsü alındı"
     }
+  },
+  "playback_diag_1": {
+    "hasPm": true,
+    "curId": null,
+    "curInfo": "ERR:player cannot be null",
+    "_cur": null,
+    "audioPaused": true,
+    "audioTime": 0,
+    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=22e1c3dd5087",
+    "ticks": "ERR:player cannot be null",
+    "playerState": "yok"
+  },
+  "playback_diag_2": {
+    "hasPm": true,
+    "curId": null,
+    "curInfo": "ERR:player cannot be null",
+    "_cur": null,
+    "audioPaused": false,
+    "audioTime": 3.996958,
+    "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=22e1c3dd5087",
+    "ticks": "ERR:player cannot be null",
+    "playerState": "yok"
   },
   "after_play": {
     "open": false,
