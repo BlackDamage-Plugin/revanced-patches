@@ -62,6 +62,12 @@ sleep 9
 adb exec-out screencap -p > "$OUT/tv-login-select.png" 2>/dev/null
 $TAP dump-save "$OUT/tv-login-select.xml" || true
 
+# "Who's watching?" ekranında sunucu kartını seç (server_button)
+$TAP tap-id "server_button" || true
+sleep 6
+adb exec-out screencap -p > "$OUT/tv-user-select.png" 2>/dev/null
+$TAP dump-save "$OUT/tv-user-select.xml" || true
+
 # Kimlik bilgileriyle giriş (fragment_user_login_credentials)
 $TAP tap-id "use_credentials" || $TAP tap-text "username and password" || $TAP tap-text "Username" || true
 sleep 3

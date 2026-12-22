@@ -248,6 +248,87 @@ def main():
     time.sleep(5)
     screencap("mobile-playing.png")
 
+    # ---------- Teşhis + gerekirse gerçek kullanıcı jesti (trusted click) ----------
+    # WebView varsayılanı mediaPlaybackRequiresUserGesture=true olduğundan,
+    # saf JS ile pm.play() jestsiz çağrıldığında medya başlamayabilir.
+    def playback_diag():
+        try:
+            return ev("""(() => {
+              const pm = window.NavigationHelper && window.NavigationHelper.playbackManager;
+              const audio = document.querySelector('audio, video');
+              function safe(fn) { try { return fn(); } catch (e) { return 'ERR:' + e.message; } }
+              let curId = null, curInfo = null;
+              if (pm) {
+                const c = safe(() => typeof pm.currentItem === 'function' ? pm.currentItem() : undefined);
+                if (c && typeof c === 'object') { curId = c.Id || c.id || null; curInfo = (c.Type || c.MediaType || '') + '/' + (c.Name || ''); }
+                else curInfo = String(c);
+              }
+              return {
+                hasPm: !!pm,
+                curId: curId, curInfo: curInfo,
+                _cur: pm && pm._currentItem ? (pm._currentItem.Id || pm._currentItem.id || 'var') : null,
+                audioPaused: audio ? audio.paused : null,
+                audioTime: audio ? audio.currentTime : null,
+                audioSrc: audio && audio.src ? audio.src.slice(0, 90) : null,
+                ticks: safe(() => pm && typeof pm.getCurrentTicks === 'function' ? pm.getCurrentTicks() : 'yok'),
+                playerState: safe(() => pm && pm.getPlayer ? String(pm.getPlayer()) : 'yok'),
+              };
+            })()""")
+        except Exception as ex:  # noqa: BLE001
+            return {"error": str(ex)[:200]}
+
+    def trusted_tap_xy(x, y):
+        try:
+            cdp.send("Input.dispatchMouseEvent", {"type": "mousePressed", "x": x, "y": y, "button": "left", "clickCount": 1})
+            time.sleep(0.15)
+            cdp.send("Input.dispatchMouseEvent", {"type": "mouseReleased", "x": x, "y": y, "button": "left", "clickCount": 1})
+            return True
+        except Exception as ex:  # noqa: BLE001
+            print(f"[cdp] trusted tap hatası: {ex}", flush=True)
+            return False
+
+    diag = playback_diag()
+    state["playback_diag_1"] = diag
+    save_state()
+    playing_ok = bool(diag.get("curId")) and diag.get("audioPaused") is False
+    if not playing_ok:
+        # Görünür ilk karta trusted tıklama (kullanıcı jesti) -> sonra pm.play tekrarı
+        try:
+            rect = ev("""(() => {
+              const els = Array.from(document.querySelectorAll('.card, .cardBox, [data-id], .horizontalSection .card'));
+              for (const el of els) {
+                const r = el.getBoundingClientRect();
+                if (r.width > 40 && r.height > 40 && r.top >= 0 && r.left >= 0) {
+                  return {x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), cls: el.className.toString().slice(0, 40)};
+                }
+              }
+              return null;
+            })()""")
+        except Exception:  # noqa: BLE001
+            rect = None
+        print(f"[cdp] jest tıklama hedefi: {rect}", flush=True)
+        if rect:
+            trusted_tap_xy(rect["x"], rect["y"])
+            time.sleep(3)
+        # Jest sonrası tekrar çalmayı dene (aynı API akışı)
+        try:
+            ev("""(async () => {
+              const pm = window.NavigationHelper.playbackManager;
+              if (pm && typeof pm.unpause === 'function') pm.unpause();
+              else if (pm && typeof pm.play === 'function' && pm.currentItem && pm.currentItem()) pm.play();
+              const audio = document.querySelector('audio, video');
+              if (audio && audio.paused) { try { await audio.play(); } catch (e) { } }
+              return 'jest-sonrasi-ok';
+            })()""", await_promise=True)
+        except Exception as ex:  # noqa: BLE001
+            print(f"[cdp] jest sonrası play hatası: {ex}", flush=True)
+        time.sleep(4)
+        diag = playback_diag()
+        state["playback_diag_2"] = diag
+        save_state()
+        screencap("mobile-playing-after-gesture.png")
+    stage("playback_started", bool(diag.get("curId")) or diag.get("audioPaused") is False, json.dumps(diag, ensure_ascii=False)[:400])
+
     def trsub_state():
         try:
             raw = ev("window.TRSubGetState && window.TRSubGetState()")
