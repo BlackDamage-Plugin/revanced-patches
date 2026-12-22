@@ -1,0 +1,30 @@
+/home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/scripts/cdp_mobile.py:267: SyntaxWarning: invalid escape sequence '\/'
+  play_detail = ev("""(async () => {
+/home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/scripts/cdp_mobile.py:394: SyntaxWarning: invalid escape sequence '\/'
+  fb_diag = ev("""(() => {
+/home/runner/work/revanced-patches/revanced-patches/.arena_apk_ci/scripts/cdp_mobile.py:444: SyntaxWarning: invalid escape sequence '\/'
+  http_diag = ev("""(async () => {
+[cdp] PASS cdp_connect: http://127.0.0.1:8096/web/#/login?serverid=8b480348bec34e9dab2297722891e84c&url=%2Fhome
+[cdp] PASS cdp_ws_connect: 
+[cdp] PASS web_login: {'hasPw': True, 'hasUser': True, 'btn': 'Sign In', 'hasToken': True, 'href': 'http://127.0.0.1:8096/web/#/home', 'title': 'runnervmdxvd2'}
+[cdp] PASS playback_manager_ready: 
+[cdp] PASS play_first_track: playing:3:Blinding Lights,Hello,Shape of You
+[cdp] jest tıklama hedefi: {'x': 162, 'y': 196, 'cls': 'card overflowBackdropCard card-withuserd'}
+[cdp] PASS playback_started: {"hasPm": true, "curId": null, "curInfo": "ERR:player cannot be null", "_cur": null, "audioPaused": false, "audioTime": 3.999637, "audioSrc": "http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=04a8f0baa038", "ticks": "ERR:
+[cdp] fallback diag: {'audioSrc': 'http://127.0.0.1:8096/Audio/c2b232da30b9fb63c016cf482caf73bb/universal?UserId=04a8f0baa0384e6a952409d67b4e0e0e', 'regexId': 'c2b232da30b9fb63c016cf482caf73bb', 'hasApiClient': True, 'getItemType': 'function', 'getCurrentUserIdType': 'function', 'userId': '04a8f0baa0384e6a952409d67b4e0e0e', 'fabClass': 'visible'}
+[cdp] auth diag: {'accessTokenLen': 32, 'serverAddress': 'http://127.0.0.1:8096', 'credsServers': [{'url': 'http://127.0.0.1:8096', 'tokenLen': 32}], 'origin': 'http://127.0.0.1:8096'}
+[cdp] http diag: {'tokenLen': 32, 'base': 'http://127.0.0.1:8096', 'itemId': 'c2b232da30b9fb63c016cf482caf73bb', 'fetchHttp': 401, 'fetchBody': '', 'bridgeHttp': 200, 'bridgeBody': '{"ok":true,"itemId":"c2b232da30b9fb63c016cf482caf73bb","title":"Blinding Lights","artist":"The Weeknd","album":"After Hours","durationMs":200000,"selectedSource":"lrclib","provider":"lrclib","synced":'}
+screencap hatası mobile-panel.png: Command '['adb', 'exec-out', 'screencap', '-p']' timed out after 60 seconds
+[cdp] ev kopması (Connection to remote host was lost.); yeniden bağlanma deneniyor
+[cdp] FAIL panel_open: {"error": "Connection to remote host was lost."}
+[cdp] ev kopması (socket is already closed.); yeniden bağlanma deneniyor
+[cdp] FAIL panel_translate: socket is already closed.
+[cdp] ev kopması (socket is already closed.); yeniden bağlanma deneniyor
+[cdp] FAIL row_click_seek: socket is already closed.
+[cdp] ev kopması (socket is already closed.); yeniden bağlanma deneniyor
+[cdp] FAIL panel_tr_only: socket is already closed.
+[cdp] ev kopması (socket is already closed.); yeniden bağlanma deneniyor
+[cdp] FAIL panel_source_picker: socket is already closed.
+[cdp] ev kopması (socket is already closed.); yeniden bağlanma deneniyor
+[cdp] FAIL native_settings_open: socket is already closed.
+[cdp] tamamlandı
