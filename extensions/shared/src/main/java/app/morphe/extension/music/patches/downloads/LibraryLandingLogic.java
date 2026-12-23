@@ -1,4 +1,5 @@
 /*
+ * Modified by lavin33, 2026-12-04.
  * Copyright (C) 2026 lavinhoque33
  * Licensed under the GNU General Public License v3.0.
  * Modified by lavinhoque33, 2026-11-27.
@@ -21,6 +22,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.WeakHashMap;
 import java.util.concurrent.CancellationException;
+
+import app.morphe.extension.music.patches.downloads.DownloadsPageLogic.Layout;
 
 /**
  * Native Library and shelf wire shapes. The exact native message/companion pair can be replaced without
@@ -50,6 +53,29 @@ final class LibraryLandingLogic {
     private LibraryLandingLogic() {}
 
     enum Target { OTHER, PLAIN, ELEMENTS_PLAIN }
+
+    /** A lone selected filter has two actions: clear and the filter itself. */
+    static boolean plainHeader(int buttons, boolean clearIcon) {
+        return buttons > 2 && !clearIcon;
+    }
+
+    /** A standalone filter shows just the clear icon and one named action. Downloads owns its subchips. */
+    static Layout selectedFilter(int buttons, boolean clearIcon, @Nullable CharSequence action,
+                                 String songs, String playlists) {
+        if (buttons != 2 || !clearIcon) return Layout.NONE;
+        if (matchesLabel(action, songs)) return Layout.SONGS;
+        if (matchesLabel(action, playlists)) return Layout.PLAYLISTS;
+        return Layout.NONE;
+    }
+
+    static boolean matchesLabel(@Nullable CharSequence description, String title) {
+        if (description == null || title.isEmpty()) return false;
+        String action = description.toString();
+        for (int i = 0; i <= action.length() - title.length(); i++) {
+            if (action.regionMatches(true, i, title, 0, title.length())) return true;
+        }
+        return false;
+    }
 
     enum BrowseFailure { NONE, OS_OFFLINE, UPSTREAM_DEAD, TRANSPORT }
 
@@ -98,6 +124,31 @@ final class LibraryLandingLogic {
     private static final int RELOAD_ENDPOINT = 120_837_120;
     private static final int CONTINUATION_ENDPOINT = 60_487_319;
     private static final int ELEMENTS_HEADER = 153_515_154;
+    private static final int ELEMENTS_COMMAND = 0xa1a4ad6;
+
+    /** The loading bar has a cancel icon but no action. Give it the offline filter bar's Library action. */
+    @Nullable
+    static byte[] loadingSongs(byte[] row, String title) {
+        byte[] cancel = new ProtoWriter().int32(4, 6).string(7, "cancel").string(8, "cancel").toByteArray();
+        byte[] prefix = new ProtoWriter().message(1, cancel).toByteArray();
+        if (row.length < prefix.length) return null;
+        for (int i = 0; i < prefix.length; i++) if (row[i] != prefix[i]) return null;
+
+        // A browse of FEmusic_offline_songs is normalized to Downloads. Use the native sub-chip reload instead.
+        byte[] continuation = new ProtoWriter().string(1, "CONTENT_RELOAD_CONTINUATION_TOKEN_TRACKS_DOWNLOADED_SUBCHIP")
+                .bool(4, true).toByteArray();
+        byte[] group = new ProtoWriter().message(CONTINUATION_ENDPOINT, continuation).toByteArray();
+        byte[] reload = new ProtoWriter().message(1, group).toByteArray();
+        byte[] endpoint = new ProtoWriter().message(RELOAD_ENDPOINT, reload).toByteArray();
+        byte[] command = new ProtoWriter().message(ELEMENTS_COMMAND, endpoint).toByteArray();
+        byte[] clear = new ProtoWriter().message(ELEMENTS_COMMAND,
+                OfflineLibraryLogic.browseCommand("FEmusic_library_landing")).toByteArray();
+        byte[] chip = new ProtoWriter().string(1, title).message(2, command).message(3, clear)
+                .string(7, "loading_state_chip_songs").string(8, "root").toByteArray();
+        byte[] reset = new ProtoWriter().raw(cancel, 0, cancel.length).message(3, clear).toByteArray();
+        return new ProtoWriter().message(1, reset).raw(row, prefix.length, row.length - prefix.length)
+                .message(1, chip).toByteArray();
+    }
 
     /** Debug-only slots of BrowseSectionListReloadEndpoint, as read by the native resolver. */
     static String reloadShape(@Nullable byte[] command, @Nullable byte[] plainElements) {

@@ -7,7 +7,9 @@
  */
 package app.morphe.extension.music.patches.downloads;
 
+import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 
 import androidx.annotation.Nullable;
 
@@ -20,6 +22,7 @@ import app.morphe.extension.music.patches.downloads.LibraryLandingLogic.BrowseFa
 import app.morphe.extension.music.patches.downloads.LibraryLandingLogic.Target;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.utils.Logger;
+import app.morphe.extension.shared.utils.ResourceUtils;
 import app.morphe.extension.shared.utils.Utils;
 
 /** Adds playable local copies to the plain offline Library using the app's native tab and adapter. */
@@ -65,6 +68,10 @@ public final class LibraryLanding {
         Object rvxLandingAdapter();
     }
 
+    public interface LocalSection {
+        void rvxApplyLibrarySection(byte[] section);
+    }
+
     public interface ErrorPanel {
         void rvxDismissLandingError();
     }
@@ -90,13 +97,26 @@ public final class LibraryLanding {
     private static final AtomicLong contentEpoch = new AtomicLong();
     private static final AtomicLong requestEpoch = new AtomicLong();
     private static long pageEpoch;
-    // The page service forgets the chip on request, before the observer reports success or failure.
-    private static WeakReference<ChipHost> downloadsHost = new WeakReference<>(null);
-    private static WeakReference<Object> downloadsAdapter = new WeakReference<>(null);
+    private static WeakReference<ChipHost> libraryHost = new WeakReference<>(null);
+    private static final LibraryLandingLogic.RowsCache songs = new LibraryLandingLogic.RowsCache();
+    private static final LibraryLandingLogic.RowsCache playlists = new LibraryLandingLogic.RowsCache();
+    private static WeakReference<Object> localFilter = new WeakReference<>(null);
+    private static Layout localLayout = Layout.NONE;
+
+    private record FilterWait(LibraryLandingLogic.RowsCache rows, int revision, Runnable apply) {}
+
+    @Nullable private static FilterWait pendingFilter;
+    private static WeakReference<Object> loadingAdapter = new WeakReference<>(null);
+    private static WeakReference<ChipHost> reconnectHost = new WeakReference<>(null);
+    private static WeakReference<Object> libraryAdapter = new WeakReference<>(null);
     @Nullable
     private static volatile LibraryLandingLogic.Ownership pending;
 
     private LibraryLanding() {}
+
+    public static void homeSectionWrapped() {
+        Logger.printDebug(() -> "LibraryLanding: wrapped raw offline Home section");
+    }
 
     /** Readiness for markers, not an acknowledgement of a Downloads response. */
     static boolean hasBuilt() {
@@ -107,7 +127,11 @@ public final class LibraryLanding {
     public static void pageStarted() {
         if (!Utils.isCurrentlyOnMainThread()) return;
         pageEpoch++;
-        downloadsAdapter.clear();
+        pendingFilter = null;
+        libraryHost.clear();
+        libraryAdapter.clear();
+        loadingAdapter.clear();
+        localFilter.clear();
         pending = null;
     }
 
@@ -118,6 +142,12 @@ public final class LibraryLanding {
 
     public static void reloadRequested(Object adapter) {
         if (!(adapter instanceof Adapter)) return;
+        ChipHost host = libraryHost.get();
+        if (Utils.isCurrentlyOnMainThread() && host instanceof ErrorPanel && host.rvxLandingAdapter() == adapter) {
+            localFilter.clear();
+            pendingFilter = null;
+            if (streamModeOffline()) prepareSongs();
+        }
         requestEpoch.incrementAndGet();
         adapterChanging(adapter);
     }
@@ -125,11 +155,22 @@ public final class LibraryLanding {
     /** Failed online continuations do not run the ordinary native section commit hook. */
     public static void reloadObserved(Object host, @Nullable String token, @Nullable Object nativeCommand) {
         if (!Utils.isCurrentlyOnMainThread() || !(host instanceof ChipHost owner)) return;
-        downloadsAdapter.clear();
-        if (DownloadsPageLogic.layoutOf(token) == Layout.ALL && nativeCommand != null && streamModeEnabled()) {
-            downloadsHost = new WeakReference<>(owner);
-            downloadsAdapter = new WeakReference<>(owner.rvxLandingAdapter());
+        Layout layout = DownloadsPageLogic.layoutOf(token);
+        if (layout != Layout.NONE && streamModeEnabled()) {
+            rememberLibrary(owner);
+            if (layout == Layout.SONGS && owner.rvxLandingAdapter() == loadingAdapter.get()) {
+                localFilter = new WeakReference<>(owner.rvxLandingAdapter());
+                localLayout = layout;
+            }
             buildRows(DownloadsPage.copiesGeneration());
+        } else if (pendingFilter == null && !DownloadsPageLogic.isLibraryToken(token) && streamModeOffline()
+                && owner == libraryHost.get() && owner.rvxLandingAdapter() instanceof LocalSection adapter) {
+            // Elements may not have laid out the new chip selection when the continuation fails.
+            ViewGroup chips = owner.rvxLandingHeaderContainer();
+            if (chips != null) {
+                Runnable apply = filterCommit(owner, chips, adapter, token);
+                chips.postOnAnimation(() -> chips.post(apply));
+            }
         }
         Logger.printDebug(() -> {
             var chipHost = (ChipHost) host;
@@ -144,25 +185,203 @@ public final class LibraryLanding {
         });
     }
 
-    /** Answer only a failed reload away from Downloads, before native error observers replace the adapter. */
+    private static void rememberLibrary(ChipHost owner) {
+        libraryHost = new WeakReference<>(owner);
+        libraryAdapter = new WeakReference<>(owner.rvxLandingAdapter());
+    }
+
+    static boolean hasSongRows() {
+        return songs.rowsFor(DownloadsPage.copiesGeneration()) != null;
+    }
+
+    static void networkChanged(boolean online) {
+        ChipHost host = libraryHost.get();
+        if (host == null || !host.rvxLive()) return;
+        if (!online) {
+            if (streamModeOffline()) prepareSongs();
+        } else if (localFilter.get() != null && localFilter.get() == host.rvxLandingAdapter()
+                && host instanceof DownloadsPage.PageHost page) {
+            localFilter.clear();
+            // Refresh repeats the last successful continuation, which may be the unfiltered Library.
+            // Reopen the landing and reselect the filter on the new connected header instead.
+            DownloadsPage.plainLibraryShown();
+            if (localLayout != Layout.NONE) reconnectHost = new WeakReference<>(host);
+            if (!OfflineReplay.dispatchCommand(OfflineLibraryLogic.browseCommand("FEmusic_library_landing"))) {
+                reconnectHost.clear();
+                page.rvxRefreshPage();
+            }
+        }
+    }
+
+    private static void restoreFilter(ChipHost host, Adapter adapter, Layout filter) {
+        ViewGroup chips = host.rvxLandingHeaderContainer();
+        int id = ResourceUtils.getStringIdentifier(filter == Layout.PLAYLISTS
+                ? "library_playlists_shelf_title" : "library_songs_shelf_title");
+        if (chips == null || id == 0) return;
+        String title = chips.getResources().getString(id);
+        long request = requestEpoch.get();
+        long page = pageEpoch;
+        var observer = chips.getViewTreeObserver();
+        observer.addOnGlobalLayoutListener(new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override public void onGlobalLayout() {
+                boolean current = request == requestEpoch.get() && page == pageEpoch && host.rvxLive()
+                        && host.rvxLandingAdapter() == adapter && PlaybackConnectivity.reachable();
+                var selection = new ChipSelection();
+                if (current) selection.collect(chips, title);
+                // Loading chips can still occupy the header when the native tab is first attached.
+                if (current && selection.buttons <= 3 && !selection.clearIcon && chips.isAttachedToWindow()) return;
+                if (observer.isAlive()) observer.removeOnGlobalLayoutListener(this);
+                View button = selection.filterButton;
+                if (current && !selection.clearIcon && button != null) {
+                    button.post(() -> {
+                        if (page == pageEpoch && request == requestEpoch.get() && button.isShown()
+                                && host.rvxLive() && host.rvxLandingAdapter() == adapter
+                                && PlaybackConnectivity.reachable()) {
+                            debug(filter == Layout.PLAYLISTS ? "reselect-online-playlists" : "reselect-online-songs",
+                                    host, adapter);
+                            button.performClick();
+                        }
+                    });
+                }
+            }
+        });
+    }
+
+    private static void prepareSongs() {
+        int revision = DownloadsPage.copiesGeneration();
+        if (!songs.startBuild(revision)) return;
+        Utils.runOnBackgroundThread(() -> {
+            try {
+                OfflineCopyStore.loadPlaybackData();
+                songRows(revision);
+            } catch (Exception ex) {
+                songs.failed(revision);
+                filterFinished(songs, revision, false);
+                Logger.printException(() -> "LibraryLanding: cannot prepare Songs", ex);
+            }
+        });
+    }
+
+    static List<byte[]> songRows(int revision) {
+        byte[] shelf = songs.rowsFor(revision);
+        if (shelf == null) {
+            var items = DownloadsPage.songSections().items();
+            shelf = items.isEmpty() ? LibraryLandingLogic.NO_ROWS : items.get(0);
+            filterFinished(songs, revision, songs.publish(revision, DownloadsPage.copiesGeneration(), shelf));
+        }
+        return shelf.length == 0 ? List.of() : List.of(shelf);
+    }
+
+    private static Runnable filterCommit(ChipHost host, ViewGroup chips, LocalSection adapter, String token) {
+        long request = requestEpoch.get();
+        long page = pageEpoch;
+        return () -> {
+            if (request != requestEpoch.get() || page != pageEpoch || host != libraryHost.get()
+                    || chips != host.rvxLandingHeaderContainer()) return;
+            byte[] section = disconnectedSection(adapter, token);
+            if (section != null) adapter.rvxApplyLibrarySection(section);
+        };
+    }
+
+    private static void filterFinished(LibraryLandingLogic.RowsCache source, int revision, boolean published) {
+        Utils.runOnMainThread(() -> {
+            FilterWait waiting = pendingFilter;
+            if (waiting == null || waiting.rows() != source || waiting.revision() != revision) return;
+            pendingFilter = null;
+            if (published || revision != DownloadsPage.copiesGeneration()) waiting.apply().run();
+        });
+    }
+
+    private static final class ChipSelection {
+        int buttons;
+        boolean clearIcon;
+        @Nullable CharSequence action;
+
+        @Nullable View filterButton;
+
+        void collect(View child, String title) {
+            if (child.getVisibility() != View.VISIBLE) return;
+            if (child instanceof ImageView && buttons == 1) clearIcon = true;
+            if (child.isClickable()) {
+                CharSequence description = child.getContentDescription();
+                if (description == null) {
+                    var node = child.createAccessibilityNodeInfo();
+                    if (node != null) {
+                        description = node.getContentDescription();
+                        node.recycle();
+                    }
+                }
+                if (description != null && description.length() != 0) {
+                    buttons++;
+                    if (buttons == 2) action = description;
+                    if (LibraryLandingLogic.matchesLabel(description, title)) filterButton = child;
+                }
+            }
+            if (child instanceof ViewGroup group) {
+                for (int i = 0; i < group.getChildCount(); i++) collect(group.getChildAt(i), title);
+            }
+        }
+
+        Layout selectedFilter(ViewGroup chips) {
+            String songs = label(chips, "library_songs_shelf_title");
+            collect(chips, songs);
+            Logger.printDebug(() -> "LibraryLanding: chip actions=" + buttons + " clear=" + clearIcon);
+            return LibraryLandingLogic.selectedFilter(buttons, clearIcon, action, songs,
+                    label(chips, "library_playlists_shelf_title"));
+        }
+
+        private static String label(ViewGroup chips, String name) {
+            int id = ResourceUtils.getStringIdentifier(name);
+            return id == 0 ? "" : chips.getResources().getString(id);
+        }
+    }
+
+    /** Recover the selected local filter, or the plain Library after clearing a filter. */
     @Nullable
     public static byte[] disconnectedSection(Object adapter, String token) {
-        if (!Utils.isCurrentlyOnMainThread() || downloadsAdapter.get() != adapter) return null;
-        downloadsAdapter.clear();
-        ChipHost host = downloadsHost.get();
+        if (!Utils.isCurrentlyOnMainThread()) return null;
+        ChipHost host = libraryHost.get();
+        // A Library entered via the native loading chips can retain a parameterized Downloads model even
+        // after X. Require its actual live adapter, proven by a Library bind or a local Downloads response.
         if (!(host instanceof ErrorPanel panel) || !host.rvxLive() || host.rvxLandingAdapter() != adapter
-                || DownloadsPageLogic.isLibraryToken(token) || !streamModeOffline() || host.rvxLandingSelected()
-                || !(host.rvxLandingModel() instanceof Page page)
-                || !LibraryLandingLogic.isPlainCommand(page.rvxLandingCommand())) return null;
+                || libraryAdapter.get() != adapter || DownloadsPageLogic.isLibraryToken(token)
+                || !streamModeOffline()) return null;
         ViewGroup chips = host.rvxLandingHeaderContainer();
-        if (chips == null || chips.getChildCount() == 0 || selected(chips)) return null;
-        byte[] rows = cache.rowsFor(DownloadsPage.copiesGeneration());
+        if (chips == null || chips.getChildCount() == 0) return null;
+        var selection = new ChipSelection();
+        Layout filter = selection.selectedFilter(chips);
+        // Back from a playlist can rebuild the adapter. Check the live unfiltered header, not the adapter
+        // that last rendered Downloads. A selected or partially constructed header must stay native.
+        if (filter == Layout.NONE && (!LibraryLandingLogic.plainHeader(selection.buttons, selection.clearIcon)
+                || host.rvxLandingSelected() || selected(chips))) return null;
+
+        var source = switch (filter) {
+            case SONGS -> songs;
+            case PLAYLISTS -> playlists;
+            default -> cache;
+        };
+        int revision = DownloadsPage.copiesGeneration();
+        byte[] rows = source.rowsFor(revision);
+        if (rows == null && adapter instanceof LocalSection local) {
+            pendingFilter = new FilterWait(source, revision, filterCommit(host, chips, local, token));
+            if (filter == Layout.SONGS) prepareSongs();
+            else if (filter == Layout.PLAYLISTS) buildPlaylistRows(revision);
+            else buildRows(revision);
+        }
         if (rows == null || rows.length == 0) return null;
         byte[] section = DownloadsPageLogic.merge(LibraryLandingLogic.NO_ROWS, List.of(rows));
         if (section == null) return null;
+        pendingFilter = null;
+        localFilter = new WeakReference<>(adapter);
+        localLayout = filter;
+        if (filter != Layout.NONE) buildRows(revision);
         panel.rvxDismissLandingError();
         DownloadsPage.plainLibraryShown();
-        debug("local-reload", host, adapter);
+        debug(switch (filter) {
+            case SONGS -> "local-songs";
+            case PLAYLISTS -> "local-playlists";
+            default -> "local-reload";
+        }, host, adapter);
         return section;
     }
 
@@ -184,6 +403,7 @@ public final class LibraryLanding {
     /** A hidden or destroyed Library view can no longer publish. */
     public static void hostChanging(Object host) {
         requestEpoch.incrementAndGet();
+        if (host == libraryHost.get()) pendingFilter = null;
         LibraryLandingLogic.Ownership waiting = pending;
         if (waiting != null && waiting.host() == host) contentEpoch.incrementAndGet();
     }
@@ -193,7 +413,19 @@ public final class LibraryLanding {
     }
 
     public static void hostHidden(Object host, boolean hidden) {
-        if (hidden) hostChanging(host);
+        if (hidden) {
+            if (reconnectHost.get() == host) reconnectHost.clear();
+            hostChanging(host);
+        }
+    }
+
+    /** The native no-cache chip bar normally only contains Downloads and Device files. */
+    @Nullable
+    public static byte[] loadingSongs(byte[] row) {
+        if (!streamModeOffline()) return null;
+        int label = ResourceUtils.getStringIdentifier("library_songs_shelf_title");
+        if (label == 0) return null;
+        return LibraryLandingLogic.loadingSongs(row, Utils.getContext().getString(label));
     }
 
     public static void loadingHeaderStarted(Object owner) {
@@ -276,6 +508,19 @@ public final class LibraryLanding {
             if ((!offline && !canRememberHeader) || host.rvxLandingSelected()) return;
             Target target = LibraryLandingLogic.commandTarget(page.rvxLandingCommand());
             if (target == Target.OTHER) return;
+            if (host instanceof ChipHost chips && source != Bind.RELOAD) {
+                rememberLibrary(chips);
+                if (nativeNoCache) {
+                    loadingAdapter = new WeakReference<>(adapter);
+                    localFilter = new WeakReference<>(adapter);
+                    localLayout = Layout.NONE;
+                }
+                if (reconnectHost.get() == chips && source == Bind.FRESH && !offline) {
+                    reconnectHost.clear();
+                    restoreFilter(chips, adapter, localLayout);
+                }
+                if (streamModeOffline()) prepareSongs();
+            }
             if (canRememberHeader) {
                 Object stockHeader = ((ChipHost) host).rvxLandingReadHeader(holder);
                 if (stockHeader != null) {
@@ -388,7 +633,7 @@ public final class LibraryLanding {
         long epoch = PlaybackConnectivity.reconnectEpoch();
         int revision = DownloadsPage.copiesGeneration();
         byte[] rows = cache.rowsFor(revision);
-        if (rows == null && cache.startBuild(revision)) rows = loadRows(revision);
+        if (rows == null && cache.startBuild(revision)) rows = loadRows(revision, Layout.ALL, cache);
         return rows != null && rows.length != 0 && revision == DownloadsPage.copiesGeneration()
                 && epoch == PlaybackConnectivity.reconnectEpoch() && canPrepareRows(failure);
     }
@@ -407,27 +652,36 @@ public final class LibraryLanding {
         return rows != null && rows.length != 0;
     }
 
+    private static void buildPlaylistRows(int revision) {
+        if (!playlists.startBuild(revision)) return;
+        Utils.runOnBackgroundThread(() -> loadRows(revision, Layout.PLAYLISTS, playlists));
+    }
+
     private static void buildRows(int revision) {
         if (!cache.startBuild(revision)) return;
         Utils.runOnBackgroundThread(() -> {
-            byte[] rows = loadRows(revision);
+            byte[] rows = loadRows(revision, Layout.ALL, cache);
             Utils.runOnMainThread(() -> finishBuild(revision, rows));
         });
     }
 
     @Nullable
-    private static byte[] loadRows(int revision) {
+    private static byte[] loadRows(int revision, Layout layout, LibraryLandingLogic.RowsCache source) {
         try {
             OfflineCopyStore.loadPlaybackData();
-            var sections = DownloadsPage.sectionsOf(Layout.ALL, false);
+            var sections = DownloadsPage.sectionsOf(layout, false);
             byte[] rows = sections.playable() ? LibraryLandingLogic.shelfItem(sections.items())
                     : LibraryLandingLogic.NO_ROWS;
-            if (rows != null && rows.length != 0) rows = LibraryLandingLogic.markShelf(rows);
-            if (rows != null && cache.publish(revision, DownloadsPage.copiesGeneration(), rows)) return rows;
+            if (layout == Layout.ALL && rows != null && rows.length != 0) rows = LibraryLandingLogic.markShelf(rows);
+            if (rows != null && source.publish(revision, DownloadsPage.copiesGeneration(), rows)) {
+                filterFinished(source, revision, true);
+                return rows;
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "LibraryLanding: cannot build offline rows", ex);
         }
-        cache.failed(revision);
+        source.failed(revision);
+        filterFinished(source, revision, false);
         return null;
     }
 

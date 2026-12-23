@@ -2,6 +2,81 @@
 
 ### Features
 
+* **YouTube Music – Offline mixes:** Open **Library → Downloads → Offline mixes** to play radio and mixes made
+  from your stream downloads, online or offline. Start an offline radio from any downloaded song, or pick
+  **Fresh rotation**, **Rediscover an artist**, **Album shuffle** or a **Road trip** mix that fits your journey.
+  Save your own smart mixes by artist, playlist, song length, plays and download date. Nothing is downloaded
+  automatically. **Never played** and **Forgotten favorites** use an optional listening history that stays on
+  the device, skips incognito and can be cleared at any time. Hide the row with **RVX → Downloads → Offline mixes**.
+* **YouTube Music – Lyrics:** Turn on **RVX → Lyrics → Save lyrics for downloads** to keep the lyrics of songs you
+  download with Stream download, so they show without a connection. They are saved when a download finishes, and
+  for an earlier download the next time it plays online. They stay when you clear stored lyrics and go when the
+  download is removed. **Save translations for downloads** also keeps a translation from Google or DeepL.
+  **Clear downloaded lyrics** deletes them without touching your downloads. Off by default (Music 9.00 and newer).
+* **YouTube Music – Player:** **Set start time** in the player menu saves a position for the playing song, such
+  as `1:23` to skip a long intro. The song starts there every time it plays again, and **Clear** removes it.
+  Turn the menu item off with **RVX → Player → Save start time** (Music 9.40.51 and newer).
+* **YouTube Music – Share:** The system share sheet of a song has an **External player** button that copies the
+  song's Spotify, Apple Music, Deezer or TIDAL link, or a search link when the song is not found there. The title
+  and artist are sent to Apple Music or Deezer to find their link, and to ListenBrainz to find the Spotify link.
+  Exclude the **Share links of other music services** patch to leave the button out.
+* **YouTube Music – Player:** **RVX → Player → Show view count** shows how many times the playing song or video
+  was played, before the like button of the player. It is off by default (Music 8.12.54 and newer).
+* **YouTube – Playlists:** **RVX → Feed → Search within playlist** adds a second search button to playlist pages
+  that searches only that playlist, including Watch later and private playlists. **Search in Save to playlist menu**
+  adds a search field to the Save to playlist menu to find a playlist by its name. Both are off by default.
+* **YouTube – Transcript:** **RVX → Captions → Transcript** finds spoken words in the transcript of a video. Matches
+  show as pins on the seekbar, and a small bar on the player jumps between them. The transcript panel also gets
+  buttons to copy the transcript or save it as TXT, SRT or WebVTT, in any language the video has, or translated
+  to the language of the app. Both are off by default.
+* **YouTube – Home:** **RVX → Feed → Restore Home feed** shows an undo button in the toolbar after Home is
+  refreshed. It brings back the feed the refresh replaced, as far as it was scrolled, and then becomes a redo
+  button. It is off by default.
+* **YouTube – Shorts:** **RVX → Captions → Auto captions visibility in Shorts** sets when captions are shown in
+  Shorts, apart from the setting of the regular videos. By default it is the same as for regular videos.
+
+### Bug Fixes
+
+* **YouTube Music – Library:** The **Playlists** filter now shows downloaded playlists and **No Playlist**
+  without a connection, even after scrolling through Downloads.
+* **YouTube Music – Library:** Clearing a filter offline brings back saved albums and playlists, even after
+  opening a playlist and returning to the Library.
+* **YouTube Music – Downloads:** Checking downloaded playlists in the background no longer scrolls the list
+  back to the top when nothing has changed.
+* **YouTube – Startup:** Fixed a crash on startup after YouTube switched to a new layout on 21.49.128.
+* **YouTube – Subscriptions:** Hiding community posts also removes the shelf heading and **Create a post**
+  card on YouTube 21.49.128.
+* **YouTube Music – Mini-player:** After reopening Music, resuming the last song uses the saved playback
+  position instead of starting at 0:00 when the server has no progress (Music 9.40.51 and newer).
+  Music 9.50.51 and newer also keep saving your position when the app would otherwise save only the queue.
+* **YouTube – Description:** Hiding shopping links no longer leaves the top of the description with square corners.
+* **YouTube – Channel search:** Sorting a search with thousands of results no longer freezes the app. The first
+  50 videos show, and **Show more** adds more of them.
+* **YouTube and YouTube Music – Settings:** Opening settings with debug alerts enabled no longer reports an
+  error for the custom font picker.
+* **YouTube Music – Library:** Online, the songs of **No Playlist** join Up next together and in the order shown,
+  in front of the started song's radio (Music 9.15.51 and newer).
+* **YouTube Music – Settings:** The monochrome RVX icon now follows the text color in the light theme.
+* **YouTube Music – Stream downloads:** Fixed Music closing when you press play on a downloaded song that Music
+  restored paused after reopening.
+* **YouTube – Shopping:** Hiding tagged products in Shorts or the banner in the player no longer removes items
+  from regular videos' product cards. **View products** opens the list even when popup ads are hidden.
+  Use **Hide shopping links** for the description.
+* **YouTube Music – Stream downloads:** Reopening Music offline keeps the whole restored queue. Before, only the
+  song it stopped on was left and Next was disabled.
+* **YouTube – Comments:** Enhanced ambient mode now lights the comments list even if you go fullscreen before
+  opening comments.
+* **YouTube Music – Stream downloads:** Offline, the header above **Up next** names the album or playlist that
+  plays instead of keeping the name of the queue before it.
+* **YouTube Music – Animated artwork:** Removed the oval behind the lyrics and seekbar when the fullscreen
+  player controls fade out.
+
+## [1.73.0](https://github.com/lavinhoque33/revanced-patches/compare/v1.72.1...v1.73.0) (2026-12-21)
+
+### Features
+
+* **YouTube Music – Player:** Turn on **Apple Music player** to show song artwork edge to edge in portrait,
+  fading into the player background. Music videos keep their usual layout (#217).
 * **YouTube Music – Stream downloads:** Tap the progress ring to pause or resume. Hold it to manage the download.
   Song downloads can resume from verified ranges. See progress, speed and estimated time for the current file.
   In **RVX → Downloads → Stream downloads**, set a shared speed limit, choose how many downloads
@@ -9,11 +84,16 @@
 * **YouTube Music – Library:** Tap a downloaded playlist or album check to update, retry missing copies,
   apply the selected download quality or remove the download. In **No Playlist**, search or sort songs, play all,
   shuffle, or hold a song to select several and queue them together.
+* **YouTube Music – Library:** Filter by **Songs** offline to play saved tracks from albums and playlists.
+  Shared tracks appear once. Separate downloads stay grouped under **No Playlist**.
 
 ### Bug Fixes
 
 * **YouTube Music – Library:** Clearing the Downloads chip offline now keeps saved playlists and albums visible
   on 9.40.51 without restarting Music.
+* **YouTube Music – Home:** Fixed an error loading Home when Music goes offline.
+* **YouTube – Built-in downloader:** The quality picker opens again after returning from a separate
+  Search activity (#216).
 
 ### Translations
 

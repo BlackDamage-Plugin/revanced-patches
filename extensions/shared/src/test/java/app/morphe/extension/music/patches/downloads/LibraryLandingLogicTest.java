@@ -7,6 +7,8 @@
  */
 package app.morphe.extension.music.patches.downloads;
 
+import static app.morphe.extension.music.patches.downloads.DownloadsPageLogic.Layout;
+import static app.morphe.extension.music.patches.downloads.LibraryLandingLogic.selectedFilter;
 import static app.morphe.extension.music.patches.downloads.OfflineLibraryLogic.SourceRow;
 import static org.junit.Assert.*;
 
@@ -22,6 +24,51 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 
 public class LibraryLandingLogicTest {
+    @Test public void clearingAFilterCanRestoreTheLibraryOnANewAdapter() {
+        assertTrue(LibraryLandingLogic.plainHeader(5, false));
+        assertTrue(LibraryLandingLogic.plainHeader(3, false));
+        assertFalse(LibraryLandingLogic.plainHeader(0, false));
+        assertFalse(LibraryLandingLogic.plainHeader(2, false));
+        assertFalse(LibraryLandingLogic.plainHeader(2, true));
+        assertFalse(LibraryLandingLogic.plainHeader(5, true));
+    }
+
+    @Test public void standaloneFiltersSelectTheirOwnOfflineRowsByLocalizedAction() {
+        assertEquals(Layout.SONGS, selectedFilter(2, true, "Show songs", "Songs", "Playlists"));
+        assertEquals(Layout.SONGS, selectedFilter(2, true, "Mostrar músicas", "Músicas", "Playlists"));
+        assertEquals(Layout.PLAYLISTS, selectedFilter(2, true, "Show playlists", "Songs", "Playlists"));
+        assertEquals(Layout.PLAYLISTS, selectedFilter(2, true, "Mis listas de reproducción",
+                "Canciones", "Listas de reproducción"));
+        assertEquals(Layout.NONE, selectedFilter(2, true, "Show albums", "Songs", "Playlists"));
+        assertEquals(Layout.NONE, selectedFilter(2, true, "Show podcasts", "Songs", "Playlists"));
+        assertEquals(Layout.NONE, selectedFilter(2, true, null, "Songs", "Playlists"));
+        assertEquals(Layout.NONE, selectedFilter(2, true, "Show playlists", "Songs", ""));
+    }
+
+    @Test public void aVisibleChipOrDownloadsSubchipDoesNotSelectTheStandaloneFilter() {
+        assertEquals(Layout.NONE, selectedFilter(5, false, "Show songs", "Songs", "Playlists"));
+        assertEquals(Layout.NONE, selectedFilter(2, false, "Show playlists", "Songs", "Playlists"));
+        assertEquals(Layout.NONE, selectedFilter(6, true, "Show downloaded songs", "Songs", "Playlists"));
+        assertEquals(Layout.NONE, selectedFilter(3, true, "Show playlists", "Songs", "Playlists"));
+    }
+
+    @Test public void coldSongsRequestsTracksRatherThanTheDefaultDownloadsShelf() throws IOException {
+        byte[] cancel = new ProtoWriter().int32(4, 6).string(7, "cancel").string(8, "cancel").toByteArray();
+        byte[] downloads = new ProtoWriter().string(1, "Downloads").toByteArray();
+        byte[] row = new ProtoWriter().message(1, cancel).message(1, downloads).toByteArray();
+        var chips = ProtoFields.all(LibraryLandingLogic.loadingSongs(row, "Songs"), 1);
+        assertTrue(LibraryLandingLogic.isPlainCommand(ProtoFields.one(ProtoFields.one(chips.get(0), 3), 0xa1a4ad6)));
+        assertArrayEquals(downloads, chips.get(1));
+        assertNull(LibraryLandingLogic.loadingSongs(downloads, "Songs"));
+        byte[] chip = chips.get(2);
+        byte[] tap = ProtoFields.one(ProtoFields.one(chip, 2), 0xa1a4ad6);
+        byte[] group = ProtoFields.one(ProtoFields.one(tap, 120_837_120), 1);
+        byte[] continuation = ProtoFields.one(group, 60_487_319);
+        assertEquals(DownloadsPageLogic.Layout.SONGS, DownloadsPageLogic.layoutOf(ProtoFields.string(continuation, 1)));
+        assertEquals(1, ProtoFields.varint(continuation, 4));
+        assertTrue(LibraryLandingLogic.isPlainCommand(ProtoFields.one(ProtoFields.one(chip, 3), 0xa1a4ad6)));
+    }
+
     private static final int SECTION_CONTENT = 1;
     private static final int ITEM_CONTENT = 50_195_462;
     private static final int MESSAGE_SLOT = 1;

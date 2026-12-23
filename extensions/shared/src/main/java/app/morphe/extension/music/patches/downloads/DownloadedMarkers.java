@@ -84,6 +84,7 @@ public final class DownloadedMarkers {
         /** The playlist is a row of the Library page that carries no marker of ours: it is checked there only. */
         boolean libraryRow;
         final RowEndCheck end = new RowEndCheck();
+        @Nullable WeakReference<View> songMenu;
         String lastOutcome = "";
 
         RowState(String kind) {
@@ -163,7 +164,11 @@ public final class DownloadedMarkers {
     public static void onRowBound(View view, Object model) {
         try {
             RowState state = rows.get(view);
-            if (!enabled()) {
+            if (state != null && state.songMenu != null) {
+                View old = state.songMenu.get();
+                if (old != null) RowEndIndicators.visibility(old, false);
+            }
+            if (!enabled() && !LibraryLanding.hasSongRows()) {
                 if (state != null && state != RowState.NOT_A_ROW) {
                     StreamIndicators.hide(view);
                     state.model = null;
@@ -182,6 +187,10 @@ public final class DownloadedMarkers {
             }
             if (state == RowState.NOT_A_ROW) return;
 
+            if (LibraryLanding.hasSongRows()) {
+                String song = DownloadsPageLogic.songId(DownloadedModels.serialize(model));
+                if (song != null) bindSongMenu(view, state, song);
+            }
             state.model = new WeakReference<>(model);
             state.playlistSourceId = null;
             state.libraryRow = false;
@@ -229,6 +238,23 @@ public final class DownloadedMarkers {
         } catch (Exception ex) {
             Logger.printException(() -> "Could not mark a downloaded playlist", ex);
         }
+    }
+
+    private static void bindSongMenu(View row, RowState state, String id) {
+        View menu = state.songMenu == null ? null : state.songMenu.get();
+        if (menu == null || menu.getParent() == null) {
+            var icon = new android.widget.TextView(row.getContext());
+            icon.setText("\u22EE");
+            icon.setGravity(android.view.Gravity.CENTER);
+            icon.setTextSize(22);
+            icon.setTextColor(app.morphe.extension.shared.utils.BaseThemeUtils.getAppForegroundColor());
+            if (!RowEndIndicators.add(row, icon, 40)) return;
+            state.songMenu = new WeakReference<>(icon);
+            menu = icon;
+        }
+        menu.setContentDescription(app.morphe.extension.shared.utils.StringRef.str("morphe_music_transfer_manage"));
+        menu.setOnClickListener(v -> StreamSheet.song(id));
+        RowEndIndicators.visibility(menu, true);
     }
 
     private static void applyRow(View view, RowState state) {
@@ -602,6 +628,7 @@ public final class DownloadedMarkers {
      * whose tracks have no stream copy: a remembered playlist is checked through the stream copies of its tracks.
      */
     private static void recoverEarlierPlaylists(Map<String, Long> nativePlaylists) {
+        boolean recovered = false;
         Map<Long, List<Long>> nativeTracks = null;
         Map<Long, String> videoIdByMediaId = null;
         for (Map.Entry<String, Long> saved : nativePlaylists.entrySet()) {
@@ -617,14 +644,17 @@ public final class DownloadedMarkers {
             if (videoIds != null) {
                 synchronized (PlaylistSync.MUTATION) {
                     try {
-                        if (!registry.hasSource(saved.getKey())) rememberSource(saved.getKey(), videoIds, null, false);
+                        if (!registry.hasSource(saved.getKey())) {
+                            rememberSource(saved.getKey(), videoIds, null, false);
+                            recovered = true;
+                        }
                     } catch (Exception ex) {
                         Logger.printException(() -> "Could not recover the tracks of a downloaded playlist", ex);
                     }
                 }
             }
         }
-        refreshLater();
+        if (recovered) refreshLater();
     }
 
     /** Checks in the background that the stream copies still exist; at most once in a while. */
@@ -652,11 +682,12 @@ public final class DownloadedMarkers {
         Set<String> knownBefore = registry.snapshot();
         Set<String> present = OfflineCopyStore.readyIds();
 
+        boolean changed;
         synchronized (PlaylistSync.MUTATION) {
-            registry.prune(knownBefore, present);
-            registry.setAliases(RawAudioStore.aliases());
+            changed = registry.revalidate(knownBefore, present, RawAudioStore.aliases());
         }
-        refreshLater();
+        // Binding playlist rows while scrolling starts this check. A page reload resets the scroll position.
+        if (changed) refreshLater();
     }
 
     /** Re-evaluates every known row and header on the main thread; requests made while queued are merged. */

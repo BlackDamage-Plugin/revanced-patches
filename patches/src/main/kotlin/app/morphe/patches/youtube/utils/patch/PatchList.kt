@@ -1,3 +1,4 @@
+// Modified by lavin33, 2026-12-04.
 package app.morphe.patches.youtube.utils.patch
 
 import app.morphe.patches.shared.misc.assistant.SETTINGS_ASSISTANT_DESCRIPTION
@@ -355,6 +356,11 @@ internal enum class PatchList(
         "Restore Cast Play/Queue",
         "Adds an option to restore the Play/Queue prompt when selecting another video during an active Cast session."
     ),
+    RESTORE_HOME_FEED(
+        "Restore home feed",
+        "Adds an option to show an undo button after the Home feed is refreshed, " +
+                "which brings back the feed the refresh replaced."
+    ),
     RESTORE_PLAYBACK_SESSION(
         "Continue watching on startup",
         "Adds an option to reopen the last watched video, paused, in the miniplayer when the app starts."
@@ -379,6 +385,11 @@ internal enum class PatchList(
         "Playlist improvements",
         "Adds options to widen playlist drag handles, reorder videos by long press, " +
                 "hide removal confirmations, and restore the old button that opens the playlist below the player."
+    ),
+    PLAYLIST_SEARCH(
+        "Playlist search",
+        "Adds options to search the videos of a playlist from its page, " +
+                "and to find a playlist by its name in the Save to playlist menu."
     ),
     SAVE_TO_WATCH_LATER(
         "Save to Watch later",
@@ -447,6 +458,10 @@ internal enum class PatchList(
     TOOLBAR_COMPONENTS(
         "Toolbar components",
         "Adds options to hide or change components located on the toolbar, such as the search bar, header, and toolbar buttons."
+    ),
+    TRANSCRIPT_TOOLS(
+        "Transcript tools",
+        "Adds options to search the transcript of a video, and to copy it or save it to a file."
     ),
     TRANSLATE_LIVE_CHAT(
         "Translate live chat",

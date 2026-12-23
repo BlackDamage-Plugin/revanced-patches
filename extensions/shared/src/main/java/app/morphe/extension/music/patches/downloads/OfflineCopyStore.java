@@ -395,14 +395,17 @@ final class OfflineCopyStore {
     static void storeDownloaded(String videoId, Format format, VideoDetails details, AudioTagger.Tags tags)
             throws Exception {
         Utils.verifyOffMainThread();
-        long duration = format.getApproxDurationMs() > 0
-                ? format.getApproxDurationMs() : details.getLengthSeconds() * 1000L;
         OfflineCopyMetadata metadata = new OfflineCopyMetadata(videoId, tags.title, tags.artist, tags.album,
-                duration, OfflineCopyMetadata.largestThumbnail(details), System.currentTimeMillis(),
-                OfflineCopyMetadata.SOURCE_DOWNLOAD);
+                durationMs(format, details), OfflineCopyMetadata.largestThumbnail(details),
+                System.currentTimeMillis(), OfflineCopyMetadata.SOURCE_DOWNLOAD);
         if (write(metadata, OfflineResponseTrim.fromDownload(format, details), tags.artwork) == null) {
             throw new IOException("Could not store the playback response");
         }
+    }
+
+    /** How long a downloaded stream plays: the stream's own length, or else the length the song reports. */
+    static long durationMs(Format format, VideoDetails details) {
+        return format.getApproxDurationMs() > 0 ? format.getApproxDurationMs() : details.getLengthSeconds() * 1000L;
     }
 
     /**
@@ -569,8 +572,14 @@ final class OfflineCopyStore {
             Storage.copies.retainOnly(copyIds, copyIdsReadAt);
             Set<String> retained = new HashSet<>(copyIds);
             retained.addAll(RawAudioStore.aliases().keySet());
+            boolean removed;
             synchronized (PlaylistSync.MUTATION) {
-                Storage.sources.retainWithCopies(retained, DownloadedMarkers.pendingPlaylistIds());
+                removed = Storage.sources.retainWithCopies(retained, DownloadedMarkers.pendingPlaylistIds());
+            }
+            if (removed) {
+                // A playlist can lose its last file even when no playable track was in the marker registry.
+                DownloadsPage.onCopiesChanged();
+                AndroidAutoPatch.onPlaylistsChanged();
             }
             OfflineBrowsePages.retainOnly(Storage.sources.ids());
         } catch (Exception ex) {

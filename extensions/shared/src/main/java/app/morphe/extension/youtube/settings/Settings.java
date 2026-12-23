@@ -19,6 +19,7 @@ import static java.lang.Boolean.FALSE;
 import static java.lang.Boolean.TRUE;
 import static app.morphe.extension.shared.patches.AutoCaptionsPatch.AutoCaptionsStyle.BOTH_DISABLED;
 import static app.morphe.extension.shared.patches.AutoCaptionsPatch.AutoCaptionsStyle.BOTH_ENABLED;
+import static app.morphe.extension.shared.patches.AutoCaptionsPatch.AutoCaptionsStyle.INHERIT;
 import static app.morphe.extension.shared.patches.PatchStatus.PackageNameYouTubeMusic;
 import static app.morphe.extension.shared.settings.Setting.migrateFromOldPreferences;
 import static app.morphe.extension.shared.settings.Setting.migrateOldSettingToNew;
@@ -247,6 +248,8 @@ public class Settings extends SharedYouTubeSettings {
             BOTH_ENABLED,
             true
     );
+    public static final EnumSetting<AutoCaptionsStyle> SHORTS_AUTO_CAPTIONS_STYLE =
+            new EnumSetting<>("morphe_shorts_auto_captions_style", INHERIT);
     /**
      * Ensures the legacy disable-auto-captions switch is migrated only once without changing the
      * permanent default or overriding an explicitly selected auto-captions style.
@@ -355,6 +358,9 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_SECTION_HEADER_IN_FEED = new BooleanSetting("revanced_hide_section_header_in_feed", FALSE, true);
     public static final BooleanSetting UNGROUP_NOTIFICATIONS = new BooleanSetting("morphe_ungroup_notifications", FALSE);
     public static final BooleanSetting DISABLE_AUTO_FEED_REFRESH = new BooleanSetting("morphe_disable_auto_feed_refresh", FALSE);
+    public static final BooleanSetting RESTORE_HOME_FEED = new BooleanSetting("morphe_restore_home_feed", FALSE, true);
+    public static final BooleanSetting RESTORE_HOME_FEED_REDO =
+            new BooleanSetting("morphe_restore_home_feed_redo", TRUE, parent(RESTORE_HOME_FEED));
     public static final IntegerSetting PLAYBACK_IN_FEEDS = new IntegerSetting("morphe_playback_in_feeds", PlaybackInFeedsPatch.MODE_ALWAYS_ON, true);
     public static final BooleanSetting PLAYBACK_IN_FEEDS_IMPORTED =
             new BooleanSetting("morphe_playback_in_feeds_imported", FALSE, false, false);
@@ -542,6 +548,16 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting SET_TRANSCRIPT_COOKIES = new BooleanSetting("revanced_set_transcript_cookies", FALSE, true, "revanced_set_transcript_cookies_user_dialog_message");
     public static final BooleanSetting SET_TRANSCRIPT_COOKIES_ALL = new BooleanSetting("revanced_set_transcript_cookies_all", FALSE, true, parent(SET_TRANSCRIPT_COOKIES));
     public static final StringSetting TRANSCRIPT_COOKIES = new StringSetting("revanced_transcript_cookies", "", true, parent(SET_TRANSCRIPT_COOKIES));
+    public static final BooleanSetting TRANSCRIPT_SEARCH = new BooleanSetting("morphe_transcript_search", FALSE, true);
+    public static final BooleanSetting TRANSCRIPT_SEARCH_FLYOUT =
+            new BooleanSetting("morphe_transcript_search_flyout", TRUE, parent(TRANSCRIPT_SEARCH));
+    public static final BooleanSetting COPY_TRANSCRIPT = new BooleanSetting("morphe_transcript_copy", FALSE);
+    public static final BooleanSetting COPY_TRANSCRIPT_TIMESTAMPS =
+            new BooleanSetting("morphe_transcript_copy_timestamps", FALSE, parent(COPY_TRANSCRIPT));
+    public static final BooleanSetting COPY_TRANSCRIPT_CHAPTERS =
+            new BooleanSetting("morphe_transcript_copy_chapters", FALSE, parent(COPY_TRANSCRIPT));
+    public static final BooleanSetting COPY_TRANSCRIPT_SHORTS_FLYOUT =
+            new BooleanSetting("morphe_transcript_copy_shorts_flyout", FALSE, parent(COPY_TRANSCRIPT));
 
     public static final EnumSetting<FormFactor> CHANGE_FORM_FACTOR = new EnumSetting<>("revanced_change_form_factor", FormFactor.DEFAULT, true, "revanced_change_form_factor_user_dialog_message");
     private static final BooleanSetting DEPRECATED_TABLET_LAYOUT_IN_PLAYER =
@@ -1445,6 +1461,10 @@ public class Settings extends SharedYouTubeSettings {
             new BooleanSetting("morphe_playlist_long_press_drag", FALSE);
     public static final BooleanSetting RESTORE_OLD_PLAYLIST_BUTTON =
             new BooleanSetting("morphe_restore_old_playlist_button", FALSE, true);
+    public static final BooleanSetting PLAYLIST_SEARCH =
+            new BooleanSetting("morphe_playlist_search", FALSE);
+    public static final BooleanSetting SAVE_TO_PLAYLIST_SEARCH =
+            new BooleanSetting("morphe_save_to_playlist_search", FALSE);
 
     public static final BooleanSetting SAVE_TO_WATCH_LATER_BUTTON = new BooleanSetting("morphe_save_to_watch_later_button", FALSE);
     public static final BooleanSetting SWAP_SAVE_AND_QUEUE_ACTIONS = new BooleanSetting("morphe_swap_save_and_queue_actions", TRUE, true, parent(SAVE_TO_WATCH_LATER_BUTTON));

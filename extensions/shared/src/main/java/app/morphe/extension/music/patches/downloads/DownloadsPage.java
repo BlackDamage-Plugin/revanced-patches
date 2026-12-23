@@ -74,6 +74,9 @@ public final class DownloadsPage {
     private static final PageGeneration generation = new PageGeneration();
     private static final PageHosts hosts = new PageHosts();
     private static final AtomicBoolean refreshScheduled = new AtomicBoolean();
+    /** Whether the page that was built last has the Offline mixes row; null before any was built. */
+    @Nullable
+    private static volatile Boolean mixesShown;
 
     private DownloadsPage() {}
 
@@ -146,6 +149,10 @@ public final class DownloadsPage {
     public static void onPageStarted(Object controller, Object host) {
         try {
             hosts.started(controller, host);
+
+            // The setting changes in the settings screen, which covers the page: back on it, the row follows.
+            Boolean shown = mixesShown;
+            if (shown != null && shown.booleanValue() != Settings.OFFLINE_MIXES.get()) generation.changed();
             scheduleRefresh();
         } catch (Exception ex) {
             Logger.printException(() -> "DownloadsPage: page start", ex);
@@ -284,7 +291,8 @@ public final class DownloadsPage {
         private List<byte[]> copySections() {
             // This response was built by the stock local Downloads service, not returned by YouTube.
             boolean online = PlaybackConnectivity.reachable();
-            List<byte[]> items = sectionsOf(layout, online).items();
+            List<byte[]> items = layout == Layout.SONGS ? LibraryLanding.songRows(copiesGeneration())
+                    : sectionsOf(layout, online).items();
             Logger.printDebug(() -> "DownloadsPage: online=" + online + " sections=" + items.size());
             return items;
         }
@@ -298,9 +306,19 @@ public final class DownloadsPage {
         List<SourceRow> rows = sourceRows(layout);
         StreamLibrary library = new StreamLibrary();
         library.sort(rows);
-        return DownloadsPageLogic.sections(layout, online, rows,
-                layout == Layout.ALBUMS ? null : noPlaylistRow(), labels(library), TAPS, OfflineCopyStore::coverUrl,
-                DownloadsPage::ownsStreamSource);
+        SourceRow noPlaylist = layout == Layout.ALBUMS ? null : noPlaylistRow();
+        boolean showMixes = Settings.OFFLINE_MIXES.get();
+        if (layout == Layout.ALL) mixesShown = showMixes;
+        SourceRow mixes = layout == Layout.ALL && showMixes
+                ? OfflineLibraryLogic.mixesRow(OfflineReplay.MIXES, str("morphe_music_mixes_title"), rows, noPlaylist)
+                : null;
+        return DownloadsPageLogic.sections(layout, online, rows, noPlaylist, mixes, labels(library), TAPS,
+                OfflineCopyStore::coverUrl, DownloadsPage::ownsStreamSource);
+    }
+
+    static DownloadsPageLogic.Sections songSections() {
+        return DownloadsPageLogic.songSections(OfflineReplay.queueOf(OfflineReplay.LIBRARY_SONGS),
+                noPlaylistRow(), labels(new StreamLibrary()), TAPS, OfflineCopyStore::coverUrl);
     }
 
     /** The revision of the stream copies; every change of them counts it up. */
