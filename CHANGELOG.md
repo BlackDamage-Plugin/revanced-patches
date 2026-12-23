@@ -1,5 +1,21 @@
 ## Unreleased
 
+### Translations
+
+* **YouTube and YouTube Music – Translations:** Added 139 YouTube and 115 YouTube Music Turkish strings
+  covering the settings assistant, on-device AI search, RVX Runtime, casting, glass navigation bars, the
+  voice-over connection test and settings search tips, and refreshed five strings whose English source or
+  quoting style changed. Translation by BlackDamage-Plugin.
+* **YouTube and YouTube Music – Translations:** Added 23 YouTube and 13 YouTube Music Turkish strings
+  for the custom font picker, mark all settings as seen, Sign in to Google apps, the avatar zoom
+  transition toggle and Shorts view count. Translation by BlackDamage-Plugin.
+* **YouTube and YouTube Music – Translations:** Added 16 YouTube and 109 YouTube Music Turkish strings
+  for the video codec menu, queue autoplay, download speed limit, the feature flags manager, animated
+  artwork, full-screen player and stream download management. Translation by BlackDamage-Plugin.
+* **YouTube and YouTube Music – Translations:** Added 55 YouTube and 102 YouTube Music Turkish strings
+  for transcript search and copy, playlist search, restore Home feed, offline mixes, lyrics downloads,
+  start time and link sharing. Translation by BlackDamage-Plugin.
+
 ### Features
 
 * **YouTube Music – Offline mixes:** Open **Library → Downloads → Offline mixes** to play radio and mixes made
@@ -94,19 +110,6 @@
 * **YouTube Music – Home:** Fixed an error loading Home when Music goes offline.
 * **YouTube – Built-in downloader:** The quality picker opens again after returning from a separate
   Search activity (#216).
-
-### Translations
-
-* **YouTube and YouTube Music – Translations:** Added 139 YouTube and 115 YouTube Music Turkish strings
-  covering the settings assistant, on-device AI search, RVX Runtime, casting, glass navigation bars, the
-  voice-over connection test and settings search tips, and refreshed five strings whose English source or
-  quoting style changed. Translation by BlackDamage-Plugin.
-* **YouTube and YouTube Music – Translations:** Added 23 YouTube and 13 YouTube Music Turkish strings
-  for the custom font picker, mark all settings as seen, Sign in to Google apps, the avatar zoom
-  transition toggle and Shorts view count. Translation by BlackDamage-Plugin.
-* **YouTube and YouTube Music – Translations:** Added 16 YouTube and 109 YouTube Music Turkish strings
-  for the video codec menu, queue autoplay, download speed limit, the feature flags manager, animated
-  artwork, full-screen player and stream download management. Translation by BlackDamage-Plugin.
 
 ## [1.72.1](https://github.com/lavinhoque33/revanced-patches/compare/v1.72.0...v1.72.1) (2026-12-20)
 
