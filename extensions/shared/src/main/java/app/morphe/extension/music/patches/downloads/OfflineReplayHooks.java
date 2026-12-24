@@ -1,6 +1,7 @@
 /*
  * Copyright (C) 2026 lavinhoque33
  * Licensed under the GNU General Public License v3.0.
+ * Modified by lavin33, 2026-12-04.
  * Modified by lavinhoque33, 2026-11-27.
  * Modified by lavinhoque33, 2026-11-26.
  * Modified by lavinhoque33, 2026-11-14.
@@ -13,6 +14,7 @@ import static app.morphe.extension.shared.utils.StringRef.str;
 import android.app.Activity;
 import android.content.Context;
 import android.net.Uri;
+import android.widget.ImageView;
 
 import androidx.annotation.Nullable;
 
@@ -39,6 +41,10 @@ public final class OfflineReplayHooks {
         return false;
     }
 
+    public static void playerThumbnail(ImageView thumbnail) {
+        if (enabled()) OfflinePlayerCover.bind(thumbnail);
+    }
+
     /** Schedule index loading before a tap or automatic resume can reach the playback gate. */
     public static void warmPlayback(Activity activity) {
         try {
@@ -47,6 +53,7 @@ public final class OfflineReplayHooks {
             VideoCopyStore.warmUp();
             DownloadedMarkers.warmUp();
             PlaybackConnectivity.start();
+            DownloadSegments.install();
         } catch (Exception | LinkageError failure) {
             Logger.printException(() -> "OfflineReplay: playback warm-up failed", failure);
         }

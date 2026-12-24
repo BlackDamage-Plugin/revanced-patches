@@ -125,11 +125,39 @@ public class StreamSwapSourcesTest {
         assertEquals(400, audio.served.length());
     }
 
+    @Test public void pairedSongKeepsVideoAvailableAndNeverFallsBackToTheVideoSoundtrack() throws Exception {
+        var pair = copy();
+        var raw = raw();
+        for (String id : List.of(pair.videoId(), pair.songId())) {
+            var video = StreamSwapSources.issueVideo(id, pair, null);
+            var song = StreamSwapSources.issueSong(id, pair.songId(), raw);
+            var original = StreamSwapSources.issueVideoAudio(id, pair, "https://example.invalid/clip");
+            try {
+                StreamSwapSources.select(List.of(video, original));
+                assertEquals(pair.videoId(), StreamSwapSources.audioId(id));
+                StreamSwapSources.select(List.of(video, song));
+                assertEquals(pair.songId(), StreamSwapSources.audioId(id));
+                assertEquals(pair.videoId(), StreamSwapSources.selectedPairId(id));
+                assertFalse(StreamSwapSources.playsRaw(id));
+                assertEquals(raw.file(), lookup(song).served.file());
+                assertThrows(IOException.class, song::fallback);
+                assertSame(song, StreamSwapSources.issueSong(id, pair.songId(), raw));
+
+                StreamSwapSources.invalidateVideoPair(id);
+                assertFalse(song.available);
+                assertNull(StreamSwapSources.audioId(id));
+            } finally {
+                StreamSwapSources.invalidate(id);
+            }
+        }
+    }
+
     @Test public void theSongOwnsTheTokensForTheSelectedCopyWithoutClaimingTheVideoQueueItem() throws Exception {
         VideoCopyFiles.Entry copy = copy();
         String song = copy.songId();
         var video = StreamSwapSources.issueVideo(song, copy, null);
         var audio = StreamSwapSources.issueVideoAudio(song, copy, null);
+        video.songTitle = "Recording";
 
         try {
             StreamSwapSources.select(java.util.List.of(video, audio));
@@ -138,10 +166,13 @@ public class StreamSwapSourcesTest {
             assertEquals(copy.audio().file(), lookup(audio).served.file());
             assertEquals(copy.videoId(), StreamSwapSources.selectedPairId(song));
             assertNull(StreamSwapSources.selectedPairId(copy.videoId()));
+            assertEquals("Recording", StreamSwapSources.selectedSongTitle(song));
+            assertNull(StreamSwapSources.selectedSongTitle(copy.videoId()));
 
             StreamSwapSources.invalidateVideoPair(song);
 
             assertNull(StreamSwapSources.selectedPairId(song));
+            assertNull(StreamSwapSources.selectedSongTitle(song));
             assertFalse(video.available);
             assertFalse(audio.available);
         } finally {
