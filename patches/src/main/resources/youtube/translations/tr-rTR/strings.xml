@@ -4399,4 +4399,25 @@ Kapalıyken oynatma, kuyruğun başlattığı bir videonun sonunda durur ve kuyr
     <string name="morphe_transcript_search_title">Transkript aramasını etkinleştir</string>
     <string name="morphe_transcript_search_truncated">İlk %s dakikadaki eşleşmeler gösteriliyor (transkript boyut sınırına ulaşıldı)</string>
     <string name="morphe_transcript_translation">%1$s (%2$s dilinden çevrildi)</string>
+    <string name="morphe_disable_double_tap_seek_pill_summary">Zaman çubuğu tutamağının üzerindeki atlanan saniyeleri, çift dokunuşla atlamayı değiştirmeden gizler.</string>
+    <string name="morphe_disable_double_tap_seek_pill_title">Çift dokunuş atlama baloncuğunu devre dışı bırak</string>
+    <string name="morphe_hide_captions_on_fullscreen_drag_summary">Tam ekran oynatıcıyı sürüklerken altyazıları gizler; seçili parçayı değiştirmez.</string>
+    <string name="morphe_hide_captions_on_fullscreen_drag_title">Sürüklerken altyazıları gizle</string>
+    <string name="morphe_keep_playlist_panel_position_summary">Oynatıcının altındaki listede görünen bir videoya dokunduğunuzda listeyi yerinde tutar.</string>
+    <string name="morphe_keep_playlist_panel_position_title">Oynatma listesi panelinin konumunu koru</string>
+    <string name="morphe_move_you_button_to_toolbar_summary">Sen\'i gezinme çubuğu yerine araç çubuğunda gösterir</string>
+    <string name="morphe_move_you_button_to_toolbar_title">Sen\'i araç çubuğuna taşı</string>
+    <string name="morphe_restore_old_youtube_font_summary">YouTube Marquee yerine önceki yazı tipini kullanır</string>
+    <string name="morphe_restore_old_youtube_font_title">Eski YouTube yazı tipi</string>
+    <string name="morphe_show_full_feed_titles_summary">Uzun başlıkları kesmek yerine daha fazla satırda gösterir</string>
+    <string name="morphe_show_full_feed_titles_title">Akışlarda video başlıklarının tamamını göster</string>
+    <string name="revanced_overlay_buttons_order_item_dearrow">DeArrow</string>
+    <string name="revanced_overlay_buttons_order_item_pip">Resim içinde resim</string>
+    <string name="revanced_overlay_buttons_order_item_reload">Videoyu yeniden yükle</string>
+    <string name="revanced_overlay_buttons_order_item_sb_create">Bölüm oluştur</string>
+    <string name="revanced_overlay_buttons_order_item_sb_vote">Bölümlere oy ver</string>
+    <string name="revanced_overlay_buttons_order_item_video_delay">Video gecikmesi</string>
+    <string name="revanced_overlay_buttons_order_item_watch_later">Sonra izle</string>
+    <string name="revanced_overlay_order_bottom">Alt</string>
+    <string name="revanced_overlay_order_top">Üst</string>
 </resources>

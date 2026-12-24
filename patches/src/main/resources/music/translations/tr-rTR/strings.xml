@@ -2092,4 +2092,8 @@ E-posta ve parola ya da oturum açma koduyla giriş yapın. Google, Facebook vey
     <string name="morphe_music_start_time_dialog_message">m:ss veya h:mm:ss biçiminde bir zaman damgası girin, örneğin 1:23</string>
     <string name="morphe_music_start_time_save">Kaydet</string>
     <string name="morphe_music_start_time_saved">Başlangıç zamanı %s olarak ayarlandı</string>
+    <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm sevilen parçaları güncelleyemiyor. Scrobbling yine de çalışır.</string>
+    <string name="morphe_music_playlist_paused">Duraklatıldı</string>
+    <string name="morphe_music_playlist_saved_tracks">%1$d/%2$d parça</string>
+    <string name="morphe_music_playlist_saved_with_unavailable">%1$d/%2$d kaydedildi · %3$d kullanılamıyor</string>
 </resources>

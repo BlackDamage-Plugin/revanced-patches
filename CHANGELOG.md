@@ -8,9 +8,9 @@
 * **YouTube and YouTube Music – Translations:** Added 16 YouTube and 109 YouTube Music Turkish strings
   for the video codec menu, queue autoplay, download speed limit, the feature flags manager, animated
   artwork, full-screen player and stream download management. Translation by BlackDamage-Plugin.
-* **YouTube and YouTube Music – Translations:** Added 55 YouTube and 102 YouTube Music Turkish strings
+* **YouTube and YouTube Music – Translations:** Added 76 YouTube and 106 YouTube Music Turkish strings
   for transcript search and copy, playlist search, restore Home feed, offline mixes, lyrics downloads,
-  start time and link sharing. Translation by BlackDamage-Plugin.
+  start time, overlay button ordering, double-tap seek pill and link sharing. Translation by BlackDamage-Plugin.
 
 ## [1.74.0](https://github.com/lavinhoque33/revanced-patches/compare/v1.73.0...v1.74.0) (2026-12-24)
 
