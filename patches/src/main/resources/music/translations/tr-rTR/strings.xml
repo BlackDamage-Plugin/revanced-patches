@@ -2089,4 +2089,6 @@ Uygulamayı yeniden başlatın, davranışın mevcut olup olmadığına bakın, 
     <string name="morphe_music_playlist_paused">Duraklatıldı</string>
     <string name="morphe_music_playlist_saved_tracks">%1$d/%2$d parça</string>
     <string name="morphe_music_playlist_saved_with_unavailable">%1$d/%2$d kaydedildi · %3$d kullanılamıyor</string>
+    <string name="gms_core_dialog_not_installed_message">%1$s (%2$s) yüklü değil. Bu uygulama onsuz çalışamaz.\n\nYükleyin, ardından bu uygulamayı tekrar açın.</string>
+    <string name="gms_core_dialog_other_installed_message">%1$s (%2$s) yüklü ancak bu uygulama farklı bir GmsCore için yamalandı. Yukarıda belirtilen GmsCore\'u yükleyin veya uygulamayı yeniden yamalayıp \"GmsCore vendor group ID\" seçeneğinden yüklü olanı seçin.</string>
 </resources>

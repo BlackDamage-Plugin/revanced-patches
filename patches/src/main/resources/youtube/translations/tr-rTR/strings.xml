@@ -4417,4 +4417,8 @@ Short’un açıklamasını açmak için buna dokunun; Shorts menüsündeki Aç�
     <string name="revanced_overlay_buttons_order_item_watch_later">Sonra izle</string>
     <string name="revanced_overlay_order_bottom">Alt</string>
     <string name="revanced_overlay_order_top">Üst</string>
+    <string name="gms_core_dialog_not_installed_message">%1$s (%2$s) yüklü değil. Bu uygulama onsuz çalışamaz.\n\nYükleyin, ardından bu uygulamayı tekrar açın.</string>
+    <string name="gms_core_dialog_other_installed_message">%1$s (%2$s) yüklü ancak bu uygulama farklı bir GmsCore için yamalandı. Yukarıda belirtilen GmsCore\'u yükleyin veya uygulamayı yeniden yamalayıp \"GmsCore vendor group ID\" seçeneğinden yüklü olanı seçin.</string>
+    <string name="morphe_hide_playlist_shorts_hashtags_summary">3 dakikaya kadar uzunluktaki etiketli videolar için oynatma listesi Shorts\'ları belirtmediğinde YouTube\'u anonim olarak denetler. Tamamen hashtag\'lerden oluşan başlıkları korur.</string>
+    <string name="morphe_hide_playlist_shorts_hashtags_title">Oynatma listesindeki Shorts\'larda hashtag\'leri gizle</string>
 </resources>
