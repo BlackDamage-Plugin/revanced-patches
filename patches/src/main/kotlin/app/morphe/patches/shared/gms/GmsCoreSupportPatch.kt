@@ -67,10 +67,14 @@ import org.w3c.dom.Node
 private const val EXTENSION_CLASS_DESCRIPTOR =
     "$PATCHES_PATH/GmsCoreSupport;"
 
+private const val GMS_CORE_MISSING_ACTIVITY_CLASS_NAME =
+    "app.morphe.extension.shared.patches.GmsCoreMissingActivity"
+
 private const val PACKAGE_NAME_REGEX_PATTERN = "^[a-z]\\w*(\\.[a-z]\\w*)+\$"
 
 private const val GMS_CORE_ORIGINAL_VENDOR_GROUP_ID = "com.google"
 private const val GMS_CORE_REVANCED_VENDOR_GROUP_ID = "app.revanced"
+private const val GMS_CORE_MORPHE_VENDOR_GROUP_ID = "app.morphe"
 private const val GMS_CORE_VANCED_VENDOR_GROUP_ID = "com.mgoogle"
 private const val GMS_CORE_RESEAM_VENDOR_GROUP_ID = "app.reseam"
 private const val CLONE_PACKAGE_NAME_YOUTUBE = "bill.youtube"
@@ -234,6 +238,7 @@ fun gmsCoreSupportPatch(
         values =
             mapOf(
                 "ReVanced MicroG" to GMS_CORE_REVANCED_VENDOR_GROUP_ID,
+                "Morphe MicroG (8 or newer)" to GMS_CORE_MORPHE_VENDOR_GROUP_ID,
                 "Original MicroG" to GMS_CORE_ORIGINAL_VENDOR_GROUP_ID,
                 "Vanced MicroG" to GMS_CORE_VANCED_VENDOR_GROUP_ID,
                 "Reseam GmsCore" to GMS_CORE_RESEAM_VENDOR_GROUP_ID,
@@ -1078,8 +1083,27 @@ fun gmsCoreSupportResourcePatch(
             )
         }
 
+        /**
+         * Add the activity that is shown instead of the app while its GmsCore is not installed.
+         */
+        fun addGmsCoreMissingActivity() {
+            document("AndroidManifest.xml").use { document ->
+                document.getElementsByTagName("application").item(0).appendChild(
+                    document.createElement("activity").apply {
+                        setAttribute("android:name", GMS_CORE_MISSING_ACTIVITY_CLASS_NAME)
+                        setAttribute("android:exported", "false")
+                        // Closed when the user leaves it, so opening the app always checks GmsCore again.
+                        setAttribute("android:excludeFromRecents", "true")
+                        setAttribute("android:noHistory", "true")
+                        setAttribute("android:theme", "@android:style/Theme.Translucent.NoTitleBar")
+                    }
+                )
+            }
+        }
+
         patchManifest()
         addSpoofingMetadata()
+        addGmsCoreMissingActivity()
 
         executeBlock()
     }

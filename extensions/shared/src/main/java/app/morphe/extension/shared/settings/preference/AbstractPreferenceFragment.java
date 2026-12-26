@@ -703,12 +703,16 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
     /**
      * The item listener copies the settings path of selectable rows. The list view never reports a long press on
      * read-only rows, so {@link ReadOnlyPreferenceCopy} watches the touches of the list for those.
+     * <p>
+     * The pressed and focused states of the list can stay set after a tap, and keep a row lit.
+     * {@link PreferenceRowHighlight} lights the rows from the touches of the list instead.
      */
     private void attachLongClickListeners(ListView listView) {
         if (listView.getOnItemLongClickListener() != null) return;
 
         listView.setOnItemLongClickListener(this::onPreferenceLongClick);
-        ReadOnlyPreferenceCopy.attach(listView);
+        PreferenceRowHighlight.attach(listView, BaseThemeUtils.getAppForegroundColor(),
+                ReadOnlyPreferenceCopy.createListener(listView));
     }
 
     private boolean onPreferenceLongClick(AdapterView<?> parent, View view, int position, long id) {
