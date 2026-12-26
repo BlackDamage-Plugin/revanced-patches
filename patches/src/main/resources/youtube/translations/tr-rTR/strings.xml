@@ -4358,7 +4358,7 @@ Short’un açıklamasını açmak için buna dokunun; Shorts menüsündeki Aç�
     <string name="morphe_save_to_playlist_search_title">Listeye kaydet menüsünde ara</string>
     <string name="morphe_search_results_show_more">Daha fazla göster</string>
     <string name="morphe_shorts_auto_captions_style_entry_inherit">Normal videolarla aynı</string>
-    <string name="morphe_shorts_auto_captions_style_title">Shorts\ta otomatik altyazı görünürlüğü</string>
+    <string name="morphe_shorts_auto_captions_style_title">Shorts\'ta otomatik altyazı görünürlüğü</string>
     <string name="morphe_transcript_copied">Transkript panoya kopyalandı</string>
     <string name="morphe_transcript_copy_chapters_summary">Metin, her bölümün başlığını satırlarının önünde içerir</string>
     <string name="morphe_transcript_copy_chapters_title">Bölümleri dahil et</string>
