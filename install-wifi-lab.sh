@@ -73,7 +73,7 @@ if command -v hashcat >/dev/null 2>&1; then
   HS=$(hashcat -I 2>/dev/null | grep -i -E 'Name|Type' | head -6 || true)
   echo "$HS"
   echo "  Benchmark (WPA 22000, 20 sn)..."
-  if timeout 90 hashcat -b -m 22000 -d 1 -n 512 --hwmon-temp-abort=90 2>&1 | tail -4; then
+  if timeout 90 hashcat -b -m 22000 -d 1 -w 3 --hwmon-temp-abort=90 2>&1 | tail -4; then
     note "hashcat" "benchmark çalıştı (-d 1 -n 512)"
   else
     warn "benchmark -d 1 ile olmadı, -d 2 deniyorum"
@@ -152,8 +152,7 @@ write_s 02-adapter.sh <<'EOS'
 #!/usr/bin/env bash
 # Adaptörü bul, çipini tanı, monitor moda al, injection testi yap.
 set -uo pipefail
-USBIDS="0e8d:7612 MT7612U|0cf3:9271 AR9271|0bda:8812 RTL8812AU|0bda:8812 RTL8812AU|148f:3070 RT3070"
-mapa=""; line=""
+mapa=""
 for pat in "0e8d:7612:MT7612U" "0cf3:9271:AR9271" "0bda:8812:RTL8812AU" "148f:3070:RT3070"; do
   id=${pat%%:*}; rest=${pat#*:}; chip=${rest#*:}
   if lsusb 2>/dev/null | grep -qi "${id%%:*}:${id##*:}"; then mapa="${id} (${chip})"; break; fi
@@ -240,7 +239,7 @@ WL=${2:-/opt/wordlists/rockyou.txt}
 [ -s "$WL" ] || { echo "Kelime listesi yok: $WL"; exit 1; }
 export RUSTICL_ENABLE=radeonsi
 echo "hashcat -m 22000 -d 1 -n 512  (list: $WL)"
-hashcat -m 22000 -d 1 -n 512 --hwmon-temp-abort=90 -a 0 "$H" "$WL" --potfile-path "$HOME/wifi-test/hs/hashcat.pot" || true
+hashcat -m 22000 -d 1 -w 3 --hwmon-temp-abort=90 -a 0 "$H" "$WL" --potfile-path "$HOME/wifi-test/hs/hashcat.pot" || true
 echo "--- sonuç ---"
 hashcat -m 22000 --show --potfile-path "$HOME/wifi-test/hs/hashcat.pot" "$H" || true
 EOS
@@ -266,8 +265,6 @@ bash "$D/01-check.sh"
 bash "$D/02-adapter.sh" && bash "$D/03-scan.sh" || echo "Adaptör yok → tarama atlandı (beklenen)."
 EOS
 
-# 02-adapter.sh içindeki yardımcı satırı temizle (kullanılmayan değişkenler)
-sed -i '/^USBIDS=/d;/^mapa=""; line=""/d' "$S/02-adapter.sh" 2>/dev/null || true
 ok "7 script + run-all hazır: $S"
 note "scriptler" "01..07 + run-all ($S)"
 
@@ -281,7 +278,7 @@ RAP="$BASE/rapor"
   echo "## Varsayılan ağ geçidi: ${GW:-?}"
   echo "## Cihaz listesi (nmap -sn)"; sudo nmap -sn "$(echo ${GW:-192.168.1.1} | awk -F. '{print $1"."$2"."$3".0/24"}')" 2>/dev/null | grep -E 'Nmap scan report|MAC Address' | head -60
   echo; echo "## Modem (${GW:-192.168.1.1}) portları (nmap -sV ilk 100)"
-  sudo nmap -sV --top-ports 100 "$(echo ${GW:-192.168.1.1})" 2>/dev/null | head -40
+  sudo nmap -Pn -T4 -p 22,23,53,80,443,445,7547,8000,8080,8443,9000 "$(echo ${GW:-192.168.1.1})" 2>/dev/null | head -30
   echo; echo "## Modem web arayüzü"; curl -s -m 5 -o /dev/null -w "HTTP %{http_code}\n" "http://${GW:-192.168.1.1}/" || echo "yanıt yok"
 } > "$RAP/bugun-adaptorsuz.md" 2>&1
 ok "rapor: $RAP/bugun-adaptorsuz.md"
