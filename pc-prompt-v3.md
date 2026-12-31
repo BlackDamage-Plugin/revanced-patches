@@ -13,7 +13,7 @@ Komutları SEN çalıştır. Hata olursa SEN düzelt, gerekirse 3 kez farklı yo
   curl -fsSL -o install-wifi-lab.sh https://raw.githubusercontent.com/BlackDamage-Plugin/revanced-patches/arena/7ea64e4f-revanced-patches/install-wifi-lab.sh && bash install-wifi-lab.sh
 
 Not: curl çalışmazsa şunu kullan (giriş gerektirmez, herkese açık):
-  https://drive.google.com/uc?export=download&id=1xY0lMf8brOtvwQLotGgFE70Uk6OJI_kZ
+  https://drive.google.com/uc?export=download&id=1j8SAA5SaK4_nGKtXKXOnacltVdsR7X24
 
 Script bitince bana SADECE şunu ver:
   1) ÖZET TABLO (adım | TAMAM/ATLANDI | not)
