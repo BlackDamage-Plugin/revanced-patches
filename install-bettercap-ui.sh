@@ -32,6 +32,8 @@ fi
 
 ICON="network-wireless"
 mkdir -p "$HOME/.local/share/applications" "$HOME/Desktop"
+DESTDIR="$HOME/Desktop/WiFi-Araclari"
+mkdir -p "$DESTDIR"
 
 # --- Bettercap Web UI ikonu ---
 cat > "$HOME/.local/bin/bettercap-ui" <<'EOS'
@@ -48,7 +50,7 @@ sudo bettercap -iface "${IFACE}" -caplet http-ui
 EOS
 chmod 755 "$HOME/.local/bin/bettercap-ui"
 
-cat > "$HOME/Desktop/Bettercap-Web-UI.desktop" <<EOS
+cat > "$DESTDIR/1 - Bettercap Web UI.desktop" <<EOS
 [Desktop Entry]
 Type=Application
 Name=Bettercap Web UI
@@ -61,7 +63,7 @@ EOS
 
 # --- Airgeddon ikonu ---
 if [ -d "$HOME/airgeddon" ]; then
-cat > "$HOME/Desktop/Airgeddon.desktop" <<EOS
+cat > "$DESTDIR/2 - Airgeddon.desktop" <<EOS
 [Desktop Entry]
 Type=Application
 Name=Airgeddon
@@ -75,7 +77,7 @@ fi
 
 # --- Wifite2 ikonu ---
 if [ -d "$HOME/wifite2" ]; then
-cat > "$HOME/Desktop/Wifite2.desktop" <<EOS
+cat > "$DESTDIR/3 - Wifite2.desktop" <<EOS
 [Desktop Entry]
 Type=Application
 Name=Wifite2
@@ -87,15 +89,52 @@ Categories=Network;Security;
 EOS
 fi
 
-chmod 755 "$HOME/Desktop"/*.desktop 2>/dev/null
-command -v gio >/dev/null && for f in "$HOME/Desktop"/*.desktop; do gio set "$f" metadata::trusted true 2>/dev/null || true; done
+# WiFi Lab (zenity) varsa onun kısayolu da klasore
+if [ -f "$HOME/wifi-test/wifi-lab-gui.sh" ]; then
+cat > "$DESTDIR/0 - WiFi Lab.desktop" <<EOS
+[Desktop Entry]
+Type=Application
+Name=WiFi Lab
+Comment=Tikla-calistir menu (tarama, handshake, kirma, ag kesfi)
+Exec=bash $HOME/wifi-test/wifi-lab-gui.sh
+Icon=network-wireless
+Terminal=false
+Categories=Network;Security;
+EOS
+fi
+# script klasoru kısayolu
+if [ -d "$HOME/wifi-test/scripts" ]; then
+cat > "$DESTDIR/9 - Scriptler (klasor).desktop" <<EOS
+[Desktop Entry]
+Type=Link
+Name=Scriptler
+URL=file://$HOME/wifi-test/scripts
+Icon=folder
+EOS
+fi
+# rapor klasoru kısayolu
+if [ -d "$HOME/wifi-test/rapor" ]; then
+cat > "$DESTDIR/8 - Raporlar (klasor).desktop" <<EOS
+[Desktop Entry]
+Type=Link
+Name=Raporlar
+URL=file://$HOME/wifi-test/rapor
+Icon=folder
+EOS
+fi
+
+chmod 755 "$DESTDIR"/*.desktop 2>/dev/null
+command -v gio >/dev/null && for f in "$DESTDIR"/*.desktop; do gio set "$f" metadata::trusted true 2>/dev/null || true; done
 update-desktop-database "$HOME/.local/share/applications" >/dev/null 2>&1 || true
 
 echo
-echo "Bitti. Masaüstünde 3 ikon olur:"
-echo "  Bettercap Web UI  → tarayıcıda 127.0.0.1:8081 (tıkla-çalıştır)"
-echo "  Airgeddon         → numaralı menü (WPS, handshake, PMKID)"
-echo "  Wifite2           → otomatik tarama+dener"
+echo "Bitti. Masaüstünde 'WiFi-Araclari' klasörü olur, içinde:"
+echo "  0 - WiFi Lab            → tıkla-çalıştır menü"
+echo "  1 - Bettercap Web UI    → tarayıcıda 127.0.0.1:8081"
+echo "  2 - Airgeddon           → numaralı menü (WPS, handshake, PMKID)"
+echo "  3 - Wifite2             → otomatik tarama+dener"
+echo "  8 - Raporlar (klasör)"
+echo "  9 - Scriptler (klasör)"
 echo
 echo "Not: tarayıcı açılmazsa elle: http://127.0.0.1:8081"
 echo "     bettercap'i kapatmak: terminalde Ctrl+C"
